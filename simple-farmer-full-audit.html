@@ -119,11 +119,27 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
 <div class="page">
 
 <section class="sec" id="ch00">
-  <div class="sec-head"><span class="sec-num">00</span><h2>Current State — 2026-10-04 (read this first)</h2></div>
+  <div class="sec-head"><span class="sec-num">00</span><h2>Current State — updated 2026-11-27 (read this first)</h2></div>
 
   <div class="callout locked">
     <b>Chapters 01–22 below were written 2026-08-24 to 2026-08-30, when Simple Farmer had no wallet, no chain and almost no backend.</b>
     Their rules, numbers and screen descriptions are still a useful map, but wherever they say "simulated", "no backend", "no chain", "single-device" or "Math.random()", this chapter is the current truth. Chapter 01's snapshot table and Chapter 17's real-vs-simulated table have been corrected in place; the other chapters are kept as dated history.
+  </div>
+
+  <div class="callout warn">
+    <b>Update 2026-11-27 — changes since this chapter was written (live on devnet, override anything older in this document)</b>
+    <ul style="margin:6px 0 0 18px;line-height:1.6">
+      <li><b>Harvest uses up the card.</b> <code>farmer.harvest_plants</code> no longer returns the card; a clean harvest pays the pot and rolls once for a pack.</li>
+      <li><b>Harvest pack roll</b> (<code>HARVEST_BONUS_TABLE</code> + <code>farmer.pack_odds</code>): 15% Seed · 15% Mystery · 15% Boost · 55% nothing. Was 30/30/40 with no Boost option.</li>
+      <li><b>Toxic Area coin flip</b> (<code>garden_tiers.harvest_fail_pct = 50</code>, client <code>harvestFailPct</code>): a Toxic harvest loses its pot 50% of the time (burned, <code>end_reason = 'toxic_fail'</code>) with no pack roll. The 70% emissions stream is untouched.</li>
+      <li><b>Breeding always succeeds</b> (<code>BREED_BASE_SUCCESS = 100</code>; the <code>breed_success</code> 'fail' row is gone). Both parents are still used up — 2 cards in, 1 out — at unchanged fees. No consolation boost.</li>
+      <li><b>Season Pass switched off</b> (<code>SEASON_PASS_ON = false</code>; <code>season_config</code> free_on/prem_on = false). Welcome Tasks stay, redrawn as a prize ladder (35 pts/tier).</li>
+      <li><b>Daily Check-in (new)</b> — <code>farmer.checkin_*</code> tables + <code>checkin_claim</code>: one prize per game day (UTC midnight), no streaks, 28-day cycle that restarts, farm required, advisory lock + row lock against double claims, anon access revoked. 28 prizes set from Cody's list (2–3 tickets most days, Boost Pack days 3/10/17/24, Seed day 7, Mystery days 14/21, PRIMO day 28); admin-editable in the 📅 Check-in tab. Proven by <code>contracts/devnet-client/test-checkin-live.mjs</code> (7/7).</li>
+      <li><b>Admin free-packs counter</b> (<code>free_packs_stats</code>) on Overview: harvest bonus + check-in + raffle/lottery packs given away.</li>
+      <li><b>Farm upgrades take real time:</b> <code>TESTING_FAST_COOLDOWN = false</code> — 2 / 3 / 4 / 5 days. No testing settings remain.</li>
+      <li><b>Smaller:</b> raffle entry has a Confirm step; the lottery re-reads your tickets right after a buy; the Current Estimate ticks every second off the last chain read; polling cut to 60 s (farm) / 30 s (balances), paused in hidden tabs; Back on the invite screen clears retryable errors.</li>
+      <li><b>Backend:</b> GLG lottery runs in pot-wallet mode (switchable back to escrow); Simple Farmer launches in manual LP mode; keepers on their own droplet.</li>
+    </ul>
   </div>
 
   <h3>What is real now, with a wallet connected (devnet)</h3>
@@ -134,11 +150,11 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
     <tr><td>Entry is invite-only</td><td><span class="tag tag-real">REAL</span></td><td>A new account needs a referral code from a player who owns a farm (or a bootstrap code). Enforced in <code>farmer-account-link</code> and again inside <code>farm_create</code>.</td></tr>
     <tr><td>Emissions + claims</td><td><span class="tag tag-real">REAL</span></td><td>Simple Farmer's own on-chain program <code>farmer-emissions</code> (one program for the whole game). 200B pool, 0.05%/day, 2%/day hard ceiling. Claims carve the 3% / 1% / 0.01% referral cut on chain. The pool behind "pool left" is the chain's own (vault minus what is already owed).</td></tr>
     <tr><td>Farm, plants, cards, packs, breeding, upgrades, slots</td><td><span class="tag tag-real">REAL</span></td><td>Server-side in Simple Farmer's own Supabase schema (<code>farmer</code>), behind <code>farmer-farm</code>. Packs and breeds roll on the server from one published odds table. Paid items take a 5-minute hold before the wallet opens, so two taps can't pay twice for one item.</td></tr>
-    <tr><td>Grow time</td><td><span class="tag tag-real">REAL</span></td><td>A game-day is a real day (<code>game_config.day_secs = 86400</code>) since 2026-10-04. Only farm-upgrade cooldowns stay at 20 seconds — the one testing tool kept on purpose, same as GREEN LIFE's instant upgrades.</td></tr>
+    <tr><td>Grow time</td><td><span class="tag tag-real">REAL</span></td><td>A game-day is a real day (<code>game_config.day_secs = 86400</code>) since 2026-10-04. Farm-upgrade cooldowns are also real (2 / 3 / 4 / 5 days) since 2026-11-27 — previously 20 seconds as a testing tool, same as GREEN LIFE's instant upgrades.</td></tr>
     <tr><td>Marketplace</td><td><span class="tag tag-real">REAL</span></td><td>Real player listings; a buy pays 90% seller / 5% buyback-burn / 5% treasury in one transaction. A buyer can hold one listing for at most 20 minutes an hour, and an unsold listing returns after 7 days (with a 10-minute grace after any hold, so a late-landing payment isn't refused).</td></tr>
     <tr><td>Referrals</td><td><span class="tag tag-real">REAL</span></td><td>The real <code>farmer.referrals</code> graph; the keeper links each new player on chain within seconds. Referral earnings are paid by the chain, not by a server ledger (the old <code>farmer-credit-referral</code> / <code>farmer-referral-earnings</code> endpoints are retired).</td></tr>
     <tr><td>Gift a Farm + marketing codes</td><td><span class="tag tag-real">REAL</span></td><td>A real escrow purchase issues a server code any device can redeem; the keeper delivers the bonus from Simple Farmer's own Gift Wallet. Admin marketing codes are paid from the Raffle wallet.</td></tr>
-    <tr><td>Season Pass, Raffle, Rankings, Drops, Support tickets</td><td><span class="tag tag-real">REAL</span></td><td>All server-side. Tickets record whether the sender proved wallet ownership.</td></tr>
+    <tr><td>Daily Check-in, Welcome Tasks, Raffle, Rankings, Drops, Support tickets (Season Pass: built, switched off 2026-11-27)</td><td><span class="tag tag-real">REAL</span></td><td>All server-side. Tickets record whether the sender proved wallet ownership.</td></tr>
     <tr><td>GLG Lottery + Master Pass</td><td><span class="tag tag-real">REAL</span></td><td>The two systems shared with every GLG game (the <code>glg</code> schema).</td></tr>
     <tr><td>Swap</td><td><span class="tag tag-real">REAL</span></td><td>SOL ↔ $GREEN on the game's real Raydium pool. USDC/USDT are refused on devnet.</td></tr>
     <tr><td>Admin console</td><td><span class="tag tag-real">REAL</span></td><td>Only in the admin build, and only for a wallet the server lists as admin. The Pre-launch tab now also checks the game's own copies of crop stats, odds, upgrade costs, garden tiers and the SOL price against the server's and lists every difference.</td></tr>
@@ -152,7 +168,7 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
   <table>
     <tr><th>Item</th><th>Owner</th></tr>
     <tr><td>Compliance wording on the site and in-game</td><td>Cody / lawyer</td></tr>
-    <tr><td>Turn farm-upgrade cooldowns back to 2–5 days (<code>TESTING_FAST_COOLDOWN</code> + <code>fast_upgrade_secs</code>)</td><td>Before mainnet</td></tr>
+    <tr><td><s>Turn farm-upgrade cooldowns back to 2–5 days</s> — done 2026-11-27</td><td>Done</td></tr>
     <tr><td>Full launch rehearsal across all three games</td><td>Once Mother Lode's backend catches up</td></tr>
   </table>
   <p class="small">Sources: <code>FIX-LOG-2026-10-03.md</code>, <code>FARMER-BACKEND-BUILD-PLAN.md</code>, <code>farmer-constants.js</code> <code>SIM_FLAGS</code>, and 42 migrations under <code>supabase/migrations/</code>.</p>
@@ -187,7 +203,7 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
     <li><a href="#ch18">Doc-vs-Code Cross-Check</a></li>
     <li><a href="#ch19">Blind-Spot Findings</a></li>
     <li><a href="#ch20">Open Questions &amp; Items Needing Cody's Confirmation</a></li>
-    <li><a href="#ch21">Season Pass (added 2026-08-29)</a></li>
+    <li><a href="#ch21">Season Pass (added 2026-08-29, switched off 2026-11-27)</a></li>
     <li><a href="#ch22">World Rankings (added 2026-08-30)</a></li>
   </ol>
 </div>
@@ -450,8 +466,8 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
   </table>
   <p>No Legendary row — consistent with rule 2 (Legendary can never be a parent). Paid in $GREEN, <b>100% burned, no referral cut</b> — quoted directly: <i>"cross breeds should 100% burn green no refer fee."</i> Example: Epic+Common = $5.00 + $0.10 = $5.10. <span class="cite">farmer-constants.js:623-624; farmer-screen-breed.jsx:557-585</span></p>
 
-  <h3>Success chance — flat 50% for every pairing</h3>
-  <p><code>BREED_BASE_SUCCESS = 50</code>, regardless of rarity — "if breeding always worked, nobody would ever buy a pack." A fail consumes both parent cards and salvages exactly 1 boost card (<code>rollBoost()</code>). <span class="cite">farmer-constants.js:625, 969-973</span></p>
+  <h3>Success chance — always 100% (since 2026-11-27; was a flat 50%)</h3>
+  <p><code>BREED_BASE_SUCCESS = 100</code> since 2026-11-27 (was 50, with the reasoning "if breeding always worked, nobody would ever buy a pack"). Cody switched it to 100% while keeping the cost: both parents are always used up, so every breed is <b>two cards in, one out</b>, and fees are unchanged — packs remain the only way to add cards. There is no fail and no consolation boost any more.</p>
 
   <h3>On success — always exactly ONE card, plus a rarity-branch roll</h3>
   <div class="callout fix">

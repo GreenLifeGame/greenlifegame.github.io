@@ -232,6 +232,22 @@
     <p class="lede">Simple Farmer is a Solana-themed play-to-earn crop-farming web game — the second title on the GreenLifeGame (GLG) platform, and deliberately the simpler/easier one. Where GREEN LIFE is a deep cannabis-farming economy with Mythical breeding, a 3D world, PvP games, tournaments, weapons/defend, clans and a 22,000-line codebase, Simple Farmer strips the same core shape (buy a farm, plant cards, earn a token, breed, trade, refer friends) down to fewer systems and a flatter, more approachable economy — fruits and vegetables instead of strains, a 5-tier rarity ladder with no Mythical ceiling, and an overhead SVG farm map instead of a walkable 3D room.</p>
     <p><b>Current build status (2026-10-04):</b> the game runs two ways. <b>With a wallet connected</b>, it is real on Solana <b>devnet</b> — the landing screen says <i>"Connects your real Solana wallet (devnet). Every payment opens your wallet to approve — nothing moves without your signature."</i> The $25 buy-in, packs, plots, upgrades, Season Premium and raffle tickets are real payments; marketplace trades split 90/5/5 in one transaction; $GREEN is claimed on chain from Simple Farmer's own 200B pool with the 3% / 1% / 0.01% referral cut carved on chain; harvest pots are paid by a keeper service; and the farm, cards, market, referrals, Season Pass, raffle and support tickets live on a server, so they survive a refresh and work on any device. <b>Without a wallet</b>, the game is a local no-wallet demo: balances and payments are pretend and a refresh resets it. Game days are real days. The one testing tool kept on purpose is fast farm upgrades (20 seconds instead of days), to be turned off before mainnet. The game is <b>not on mainnet yet</b>. See §25 for the exact list of what is still demo-only, and §30 for how it became real.</p>
 
+  <div class="callout" style="border-color:#ffd70088;background:#ffd70010">
+    <b>📌 Updated 27 Nov 2026 — what changed today.</b> These rules are live on devnet and override anything older in this report:
+    <ul style="margin:8px 0 0 18px;line-height:1.6">
+      <li><b>Harvesting uses up the card.</b> You get the pot and a free pack roll; the crop card is gone. New cards come from packs, the market, breeding, the Daily Check-in and Welcome Tasks.</li>
+      <li><b>Harvest pack roll:</b> 15% Seed Pack · 15% Mystery Pack · 15% Boost Pack · 55% nothing (was 30% Seed / 30% Mystery / 40% nothing).</li>
+      <li><b>☢️ Toxic Area harvests are a 50/50 coin flip.</b> Win: the pot plus the pack roll. Lose: the pot is burned and there is no pack roll. The 70% the plant streamed while growing is never at risk.</li>
+      <li><b>Breeding always succeeds (100%).</b> Both parents are still used up — 2 cards in, 1 card out — and fees are unchanged. The gamble is the tier you land on; there is no more failed-breed boost.</li>
+      <li><b>📅 Daily Check-in (new).</b> Farm page: claim one prize per game day (UTC midnight reset), no streaks, 28-day card that restarts. Prizes: 2 raffle tickets most days in weeks 1–3, 3 tickets in week 4, a Boost Pack every day 3/10/17/24, and Seed (day 7) · Mystery (days 14, 21) · PRIMO (day 28).</li>
+      <li><b>Season Pass is switched off</b> (free and paid). <b>Welcome Tasks stay</b>, now shown as a prize ladder: 35 points per tier — Mystery Pack, 5 tickets, Boost Pack, 10 tickets, Seed Pack.</li>
+      <li><b>Farm upgrades take their real time:</b> 2 / 3 / 4 / 5 days for levels 2–5 (the 20-second testing timer is gone).</li>
+      <li>Smaller fixes: raffle entry has a Confirm step; the lottery shows your ticket right after you buy; the Current Estimate ticks every second; clearer invite and payment screens.</li>
+      <li><b>Admin:</b> a new 📅 Check-in tab edits the 28 prizes (each save signs); Overview shows a free-packs counter (harvest bonus packs + check-in packs + raffle/lottery packs given away).</li>
+      <li><b>Backend:</b> the GLG lottery runs in pot-wallet mode (switchable back to escrow); Simple Farmer launches in manual LP mode; polling cut to every 60 s (farm) / 30 s (balances), paused in hidden tabs.</li>
+    </ul>
+  </div>
+
     <h3>Core game loop</h3>
     <div class="flow">
       <span>Connect wallet (real on devnet; no wallet = demo)</span><span class="arrow">→</span>
@@ -555,7 +571,7 @@
     </table>
     <p>Exactly one boost item per rarity tier — <code>boostOfRarity(rarity)</code> is a direct 1:1 lookup, not a weighted pick. Duration = the host plant's own harvest cycle, never a fixed day count. Art: <code>/farmer-boosts/&lt;key&gt;.jpg</code>, a deliberately separate folder from GREEN LIFE's own boost art.</p>
     <h3>Consolation boost on a failed crossbreed</h3>
-    <p>A failed breed salvages exactly one boost card, drawn from the same pack tier-odds table as an ordinary Boost Pack pull — heavily weighted toward Common/Uncommon (42%/35%), only 2.5%/0.5% chance of Epic/Legendary.</p>
+    <p><b>Retired 27 Nov 2026.</b> Breeding now always succeeds, so there is no failed breed and no consolation boost.</p>
   </section>
 
   <!-- 09 -->
@@ -590,7 +606,7 @@
     <p>Paid in $GREEN, converted at <code>usdToGreen(usd) = usd / 0.00001</code> (i.e. USD × 100,000). Paid via <code>burnGreenFull()</code> — a straight 100% burn, <b>no referral cut</b>, matching the locked rule Cody stated for both games: <i>"cross breeds should 100% burn green no refer fee."</i></p>
 
     <h3>Success chance</h3>
-    <p><b>Flat 50%</b> for every pairing (<code>BREED_BASE_SUCCESS = 50</code>), regardless of rarity. The fail chance is deliberate: <i>"with breeding always succeeding there'd be no reason to buy a pack. A 50% fail keeps packs as the reliable way to get a card, and breeding as the risky way to climb."</i> On failure, both parent cards are consumed and the player salvages exactly one boost card (§08).</p>
+    <p><b>Always 100%</b> (<code>BREED_BASE_SUCCESS = 100</code>, changed 2026-11-27 — was a flat 50%). Cody: <i>"switch it to 100%"</i> — both parents are still used up, so every breed turns <b>two cards into one</b>, and fees are unchanged. Packs stay the way to add cards; breeding is the way to climb tiers. The risk is the tier the new card lands on (table below), not whether you get one.</p>
 
     <h3>Offspring rarity table (on success)</h3>
     <table>
@@ -1186,7 +1202,7 @@
       <tr><td>Farm Level Upgrade</td><td>Burn 100%, no cut</td><td>100% → LP curve, no cut</td></tr>
       <tr><td>Plot Upgrades (garden slots)</td><td>Burn 100%, no cut</td><td>100% → LP curve, no cut</td></tr>
       <tr><td>Toxic Garden Unlock (100× tier)</td><td>Burn 100%, no cut — <b>default currency</b> ($25-equivalent, same price as the existing 0.25 SOL)</td><td>100% → LP curve, no cut</td></tr>
-      <tr><td>Season Pass Premium</td><td>Burn 100%, no cut</td><td>100% → treasury, no LP credit</td></tr>
+      <tr><td>Season Pass Premium (switched off)</td><td>Burn 100%, no cut</td><td>100% → treasury, no LP credit</td></tr>
       <tr><td>GLG Master Pass</td><td class="num">Not built — see the open item below</td><td>100% → treasury, no LP credit</td></tr>
       <tr><td>Simple Farmer Raffle Tickets</td><td>Burn 100%, no cut</td><td>100% → treasury, no LP credit</td></tr>
       <tr><td>Breeding</td><td colspan="2">Always $GREEN, burn 100%, no cut — never has a SOL path</td></tr>
@@ -1246,7 +1262,7 @@
       <tr><td><code>MAX_FARM_LEVEL</code></td><td class="num">5</td></tr>
       <tr><td><code>UPGRADE_COST_USD</code> (Lv2–5)</td><td class="num">$10.00 flat each</td></tr>
       <tr><td><code>UPGRADE_COOLDOWN_DAYS</code></td><td class="num">2 / 3 / 4 / 5 days for Lv2 / 3 / 4 / 5</td></tr>
-      <tr><td><code>TESTING_FAST_COOLDOWN</code></td><td class="num">true → 20 seconds flat, client and server — the one testing tool kept on purpose; turn off before mainnet</td></tr>
+      <tr><td><code>TESTING_FAST_COOLDOWN</code></td><td class="num">OFF since 2026-11-27 — real 2 / 3 / 4 / 5 day upgrades, client and server</td></tr>
       <tr><td>Garden tiers &amp; multipliers</td><td class="num">1× / 2× / 5× / 10× / 100× — see §06 for the full table</td></tr>
     </table>
 
@@ -1279,7 +1295,7 @@
     <table>
       <tr><th>Constant</th><th>Value</th></tr>
       <tr><td><code>BREED_PARENT_MAX_RARITY</code></td><td class="num">Epic</td></tr>
-      <tr><td><code>BREED_BASE_SUCCESS</code></td><td class="num">50%</td></tr>
+      <tr><td><code>BREED_BASE_SUCCESS</code></td><td class="num">100% (since 2026-11-27, was 50%)</td></tr>
       <tr><td><code>BREED_PROMO_MAX_TIER</code></td><td class="num">Rare (index 2)</td></tr>
       <tr><td><code>BREED_COST_USD</code></td><td class="num">$0.10 / $0.25 / $1.00 / $5.00 (Common/Uncommon/Rare/Epic)</td></tr>
       <tr><td><code>BREED_COUNT_WEIGHTS</code></td><td class="num">Always exactly 1 card (<code>[[1,100]]</code>, changed 2026-08-28 from the retired 1/2/3-card 50%/35%/15% spread — see §09)</td></tr>
@@ -1352,7 +1368,7 @@
       <tr><td class="num">no-chain</td><td>No wallet / no chain</td><td>No-wallet demo only: balances, payments and signatures are local. With a wallet connected every payment is a real devnet transaction.</td></tr>
       <tr><td class="num">no-backend</td><td>No backend</td><td>No-wallet demo only: the farm lives in this browser and a refresh resets it. With a wallet connected the farm, cards, plants, market, referrals, Season Pass and raffle are server-side.</td></tr>
       <tr><td class="num">fast-grow</td><td>TESTING_FAST_GROW</td><td><b>Off since 2026-10-04</b> — a game day is a real day, in the demo and on the server. Kept on the list so it shows if anyone turns it back on.</td></tr>
-      <tr><td class="num">fast-cd</td><td>TESTING_FAST_COOLDOWN</td><td><b>Kept on purpose</b> — the one testing tool (same as GREEN LIFE's instant upgrades): farm upgrades take 20 seconds, not 2–5 days, on the client and the server. Must be turned off before mainnet.</td></tr>
+      <tr><td class="num">fast-cd</td><td>TESTING_FAST_COOLDOWN</td><td><b>Off since 2026-11-27</b> — farm upgrades take their real 2 / 3 / 4 / 5 days.</td></tr>
       <tr><td class="num">sim-market</td><td>Simulated marketplace</td><td>No-wallet demo only: the market shows invented sellers. With a wallet it is the real marketplace (90/5/5 in one transaction).</td></tr>
       <tr><td class="num">sim-market-sell</td><td>Your own listings sell via a dice roll</td><td>No-wallet demo only: listings "sell" on a random roll. With a wallet a listing sells only when a real buyer pays.</td></tr>
       <tr><td class="num">sim-network</td><td>Simulated network power</td><td>No-wallet demo only: other players' power is a constant. With a wallet your share uses the chain's own network total, and the earning rate and "pool left" use the chain's real pool (vault minus what is owed), not the 200B starting figure.</td></tr>
@@ -1498,7 +1514,8 @@
   <!-- 28 -->
   <section id="seasonpass">
     <div class="sec-num">28</div>
-    <h2>Season Pass (Added 2026-08-29)</h2>
+    <h2>Season Pass (Added 2026-08-29 · switched OFF 2026-11-27)</h2>
+    <div class="callout" style="border-color:#ffd70088">The Season Pass (free and Premium tracks) is <b>switched off</b> as of 2026-11-27 — hidden in the game (<code>SEASON_PASS_ON = false</code>) and closed on the server (<code>season_config</code> free_on/prem_on = false). The <b>Welcome</b> ladder below stays on, shown as a prize ladder (35 points per tier). The free daily prizes now come from the Daily Check-in (see the update box in §01). The rest of this section documents the system as built, in case it is switched back on.</div>
     <p class="lede">A real, playable reward-ladder system — Simple Farmer only, not ported to GREEN LIFE or Mother Lode. Three ladders read from one admin-editable registry, <code>SEASON_PASS</code>, mutated in place the same way <code>SHOP_CONFIG</code>/<code>MASTER_PASS</code>/<code>BADGE_LIBRARY</code> already are.</p>
 
     <h3>Three ladders</h3>
@@ -1596,7 +1613,7 @@
       <tr><td>Support</td><td>Support tickets are saved on the server and reach the admin; a "paid but nothing happened" error opens a ticket already filled in with the transaction signature.</td></tr>
       <tr><td>Admin console</td><td>Admin build only, server-checked; prices, floors, promos, the emissions dial, grants, drops, badges, rankings events, Season Pass and raffle edits all change the live game.</td></tr>
     </table>
-    <p><b>Still not real:</b> the no-wallet demo (local, resets on refresh) and the switched-off credit-card tools. <b>Still a testing setting:</b> fast farm upgrades (20 seconds), to be turned off before mainnet.</p>
+    <p><b>Still not real:</b> the no-wallet demo (local, resets on refresh) and the switched-off credit-card tools. Fast farm upgrades were turned off on 2026-11-27 — no testing settings remain.</p>
 
     <h3>The 2026-10-04 audit round</h3>
     <p>Step one of "bring Simple Farmer up to GREEN LIFE's level" (fix #22): game days became real days on both the server and the screen (the screen now reads the day length from the server, so the two can't disagree); the public website build no longer contains the admin console at all; and the test sites, a month out of date, were redeployed from the real build.</p>
