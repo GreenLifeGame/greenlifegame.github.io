@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick Your Game — GreenLifeGame</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Four play-to-earn games on Solana, one token. Compare Simple Farmer, Mother Lode, GREEN LIFE: 420 Edition and Dino Island — raids, PvP, breeding, maintenance and risk — and pick the one that fits how you play.">
+<meta property="og:title" content="4 Games. 1 Token. Pick Your Style. — GreenLifeGame">
+<meta property="og:description" content="Easy and low-risk, or raids, PvP and battles. Compare all four GreenLifeGame titles side by side.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#08080c; --bg2:#0d0d13; --panel:#14141c; --panel2:#191922;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --ink:#eef0f5; --mut:#9a9aa8; --mut2:#6d6d7a;
+    --p:#c86bff; --b:#4da6ff; --g:#52e300; --gold:#ffd700; --red:#ff5a5a; --amber:#ffb42a;
+    --grad:linear-gradient(115deg,#c86bff,#4da6ff,#52e300);
+    --disp:"Arial Black","Archivo Black",Archivo,system-ui,sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1200px 700px at 50% -10%, #1a1030 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, #071c14 0%, transparent 55%),
+      radial-gradient(900px 500px at 0% 40%, #10122e 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink); font-family:var(--body); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  a{color:var(--b);text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:1.05;letter-spacing:.01em;margin:0;text-wrap:balance}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(8,8,12,.72);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:10px clamp(16px,4vw,40px);display:flex;align-items:center;gap:16px}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:16px;letter-spacing:.02em;color:var(--ink)}
+  .nav-logo img{width:30px;height:30px;border-radius:8px}
+  .nav-links{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:700}
+  .nav-links a{color:var(--mut)} .nav-links a:hover{color:var(--ink)}
+  @media (max-width:640px){.nav-links{display:none}}
+
+  .hero{text-align:center;padding:clamp(48px,8vw,88px) 0 clamp(20px,4vw,36px)}
+  .hero .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+  .hero h1{font-size:clamp(38px,8vw,76px);margin-top:14px}
+  .hero p{color:var(--mut);max-width:56ch;margin:16px auto 0;font-size:clamp(15px,2vw,17px)}
+  .spectrum{display:flex;align-items:center;gap:12px;max-width:640px;margin:30px auto 0;font-size:13px;font-weight:800;color:var(--mut)}
+  .spectrum .bar{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--amber),var(--red))}
+
+  /* game cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line2);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+  .card .art{position:relative;height:190px;overflow:hidden}
+  .card .art img.bg{width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+  .card .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(13,13,19,.95))}
+  .card .art img.logo{position:absolute;left:16px;bottom:12px;z-index:2;width:62px;height:62px;border-radius:16px;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+  .card .art img.logo.raw{border-radius:0;object-fit:contain;width:64px;height:78px;box-shadow:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.9))}
+  .card .art .launch{position:absolute;right:14px;top:14px;z-index:2;font-family:var(--disp);font-size:13px;padding:6px 12px;border-radius:12px;color:#07120a;background:var(--g)}
+  .card .art .launch.later{background:var(--b);color:#07101c}
+  .card .art .launch.tba{background:var(--gold)}
+  .card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card h3{font-size:22px}
+  .card .vibe{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:-6px}
+  .meters{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:12px;font-weight:800;color:var(--mut)}
+  .meter{display:flex;gap:4px} .meter i{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.1)}
+  .meter.low i:nth-child(-n+1){background:var(--g)}
+  .meter.med i:nth-child(-n+2){background:var(--amber)}
+  .meter.high i:nth-child(-n+3){background:var(--red)}
+  .meters .lvl{color:var(--ink)}
+  .card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px}
+  .card li{display:flex;gap:9px;align-items:flex-start} .card li b{flex:none;width:18px;text-align:center}
+  .card .play{margin-top:auto;font-size:13px;font-weight:800;color:var(--mut)}
+  .card .play a{font-weight:900}
+
+  section{padding:clamp(40px,7vw,70px) 0 0}
+  .sec-head{text-align:center} .sec-head h2{font-size:clamp(28px,5vw,44px)} .sec-head p{color:var(--mut);margin:10px auto 0;max-width:56ch}
+
+  /* compare table */
+  .table-wrap{margin-top:26px;overflow-x:auto;border:1px solid var(--line2);border-radius:20px;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+  th,td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{font-family:var(--disp);font-size:14px;background:var(--panel2);position:sticky;top:0}
+  thead th span{display:block;font-family:var(--body);font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.06em;margin-top:3px}
+  tbody th{text-align:left;font-weight:800;color:var(--mut);white-space:nowrap;position:sticky;left:0;background:var(--panel)}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  .y{color:var(--g);font-weight:900} .n{color:var(--mut2);font-weight:800}
+  .tag{display:inline-block;font-size:12px;font-weight:900;padding:3px 10px;border-radius:99px}
+  .tag.low{background:rgba(82,227,0,.15);color:var(--g)} .tag.med{background:rgba(255,180,42,.15);color:var(--amber)} .tag.high{background:rgba(255,90,90,.15);color:var(--red)}
+  td small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+
+  /* pick */
+  .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+  .pick > div{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:18px}
+  .pick .q{font-weight:800;color:var(--mut);font-size:14px}
+  .pick .a{font-family:var(--disp);font-size:20px;margin-top:6px}
+
+  .shared{margin:clamp(40px,7vw,70px) 0 0;text-align:center;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line2);border-radius:24px;padding:clamp(24px,4vw,40px)}
+  .shared h2{font-size:clamp(24px,4vw,36px)}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+  .chips span{font-size:13px;font-weight:800;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+  footer{text-align:center;color:var(--mut2);font-size:13px;padding:40px 0 50px}
+  footer b{color:var(--mut)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html"><img src="img/glg/glg-icon.png" alt=""><span>GREENLIFEGAME</span></a>
+    <div class="nav-links">
+      <a href="index.html#glgHub">🎮 All Games</a>
+      <a href="simple-farmer.html">🌾 Simple Farmer</a>
+      <a href="mother-lode.html">⛏️ Mother Lode</a>
+      <a href="green-life.html">🌿 GREEN LIFE</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">GreenLifeGame · Gen 1 lineup</div>
+    <h1>4 GAMES. 1 TOKEN.<br><span class="gt">PICK YOUR STYLE.</span></h1>
+    <p>Every game earns the same <b>$GREEN</b>. Some are chill and set-and-forget, some are raids, PvP and battles. Same token, very different ways to play.</p>
+    <div class="spectrum"><span>CHILL</span><div class="bar"></div><span>HARDCORE</span></div>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <div class="art"><img class="bg" src="img/farmer-crops/yubari.jpg" alt=""><img class="logo" src="img/farmer-brand/simple-farmer-icon.png" alt="Simple Farmer"><span class="launch">OPENS FIRST</span></div>
+      <div class="body">
+        <h3>SIMPLE FARMER</h3>
+        <div class="vibe">The chill one · easiest to play</div>
+        <div class="meters">
+          <span>Maintenance</span><div class="meter low"><i></i><i></i><i></i></div><span class="lvl">Low</span>
+          <span>Risk</span><div class="meter low"><i></i><i></i><i></i></div><span class="lvl">Low</span>
+        </div>
+        <ul>
+          <li><b>🌱</b>Rip packs, plant crops, harvest and earn</li>
+          <li><b>🛡️</b>No raids, no PvP. Nobody can take your stuff</li>
+          <li><b>🧬</b>Breed crops into rarer ones</li>
+          <li><b>🎲</b>Optional Toxic Area: a 50/50 coin flip on the harvest</li>
+        </ul>
+        <div class="play">Best for: casual players and first-timers</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art"><img class="bg" src="img/rigs/rassor.jpg" alt=""><img class="logo" src="img/mother-lode-brand/mother-lode-icon.jpg" alt="Mother Lode"><span class="launch later">DEC 6</span></div>
+      <div class="body">
+        <h3>MOTHER LODE</h3>
+        <div class="vibe">The grinder · mine Earth &amp; the Moon</div>
+        <div class="meters">
+          <span>Maintenance</span><div class="meter med"><i></i><i></i><i></i></div><span class="lvl">Medium</span>
+          <span>Risk</span><div class="meter high"><i></i><i></i><i></i></div><span class="lvl">High</span>
+        </div>
+        <ul>
+          <li><b>⛏️</b>Deploy rigs on 4 Earth sites and the Moon</li>
+          <li><b>⚔️</b>Raids: a win takes 20% of what the target is holding</li>
+          <li><b>🛡️</b>Shields to protect your stash</li>
+          <li><b>💥</b>Crit strikes pay out jackpots on the pull</li>
+          <li><b>⏱️</b>Claim every 3 hours, and pull finished rigs within 7 days</li>
+        </ul>
+        <div class="play">Best for: grinders who like a fight</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art"><img class="bg" src="img/strains/fireasf.jpg" alt=""><img class="logo" src="img/logo.png" alt="GREEN LIFE"><span class="launch later">DEC 20</span></div>
+      <div class="body">
+        <h3>GREEN LIFE: 420 EDITION</h3>
+        <div class="vibe">The hardcore one · the full experience</div>
+        <div class="meters">
+          <span>Maintenance</span><div class="meter high"><i></i><i></i><i></i></div><span class="lvl">High</span>
+          <span>Risk</span><div class="meter high"><i></i><i></i><i></i></div><span class="lvl">High</span>
+        </div>
+        <ul>
+          <li><b>🌿</b>Grow, water, cook and breed up to Mythicals</li>
+          <li><b>🔫</b>Raids with weapons and shields</li>
+          <li><b>🎲</b>PvP games: Spin the Bong, Rock Paper Scissors, Closest to the Bud, Greedy Smoker</li>
+          <li><b>🏆</b>Tournaments</li>
+          <li><b>🚚</b>Route/Sell your harvest: play it safe or gamble for more</li>
+          <li><b>💧</b>Plants need water and die if neglected</li>
+        </ul>
+        <div class="play">Best for: players who want everything</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art"><img class="bg" src="img/dino/trex.jpg" alt=""><img class="logo raw" src="img/dino/dino-island-logo.png" alt="Dino Island"><span class="launch tba">TBA</span></div>
+      <div class="body">
+        <h3>DINO ISLAND</h3>
+        <div class="vibe">The collector &amp; battler</div>
+        <div class="meters">
+          <span>Maintenance</span><div class="meter med"><i></i><i></i><i></i></div><span class="lvl">Medium</span>
+          <span>Risk</span><div class="meter low"><i></i><i></i><i></i></div><span class="lvl">Low</span>
+        </div>
+        <ul>
+          <li><b>🦖</b>Collect 27 species + 6 Mythicals</li>
+          <li><b>🥚</b>Hatch eggs in incubators and breed</li>
+          <li><b>⚔️</b>3D PvP battles against other players</li>
+          <li><b>🛡️</b>No raids, no jackpots</li>
+          <li><b>📅</b>Claim daily, because missed days lower your earn rate</li>
+        </ul>
+        <div class="play">Best for: collectors and battlers</div>
+      </div>
+    </article>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>SIDE BY SIDE</h2><p>Swipe the table on mobile.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Simple Farmer<span>OPENS FIRST</span></th><th>Mother Lode<span>DEC 6</span></th><th>GREEN LIFE: 420<span>DEC 20</span></th><th>Dino Island<span>TBA</span></th></tr></thead>
+        <tbody>
+          <tr><th>Maintenance</th><td><span class="tag low">LOW</span></td><td><span class="tag med">MEDIUM</span></td><td><span class="tag high">HIGH</span></td><td><span class="tag med">MEDIUM</span></td></tr>
+          <tr><th>Risk</th><td><span class="tag low">LOW</span></td><td><span class="tag high">HIGH</span></td><td><span class="tag high">HIGH</span></td><td><span class="tag low">LOW</span></td></tr>
+          <tr><th>Raids</th><td class="n">✕ None</td><td class="y">✓<small>20% of what's held</small></td><td class="y">✓<small>weapons + shields</small></td><td class="n">✕ None</td></tr>
+          <tr><th>PvP games</th><td class="n">✕</td><td class="n">✕</td><td class="y">✓<small>4 games + tournaments</small></td><td class="n">✕</td></tr>
+          <tr><th>PvP battles</th><td class="n">✕</td><td class="n">✕</td><td class="n">✕</td><td class="y">✓<small>3D dino battles</small></td></tr>
+          <tr><th>Breeding</th><td class="y">✓</td><td class="n">✕</td><td class="y">✓<small>up to Mythicals</small></td><td class="y">✓</td></tr>
+          <tr><th>Jackpots</th><td class="y">✓<small>optional Toxic coin flip</small></td><td class="y">✓<small>crit strikes</small></td><td class="y">✓<small>Route/Sell gamble</small></td><td class="n">✕ None</td></tr>
+          <tr><th>Packs / chests</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th>Player marketplace</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th>Earning pool</th><td>200B $GREEN</td><td>200B $GREEN</td><td>250B $GREEN</td><td>250B $GREEN</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>WHICH ONE IS <span class="gt">YOU?</span></h2></div>
+    <div class="pick">
+      <div><div class="q">"I want easy, and I don't want to get robbed."</div><div class="a">🌾 Simple Farmer</div></div>
+      <div><div class="q">"I like grinding and raiding people."</div><div class="a">⛏️ Mother Lode</div></div>
+      <div><div class="q">"Give me everything: PvP, raids, tournaments."</div><div class="a">🌿 GREEN LIFE: 420</div></div>
+      <div><div class="q">"I collect things and I like to battle."</div><div class="a">🦖 Dino Island</div></div>
+    </div>
+  </section>
+
+  <div class="shared">
+    <h2>EVERY GAME, <span class="gt">ONE TOKEN</span></h2>
+    <div class="chips">
+      <span>💚 All earn $GREEN</span><span>🔒 1T fixed supply, minted once</span><span>🔥 Spent in-game = burned forever</span>
+      <span>🛒 Player-to-player marketplace</span><span>🎟️ GLG Lotto &amp; Raffle</span><span>🎫 One Master Pass for every game</span>
+      <span>⛓️ Built on Solana</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>@GreenLifeGame</b> · Only trust the contract address posted by @GreenLifeGame. Anything else is a scam.<br>
+  Games are entertainment. Nothing here is financial advice.
+</footer>
+</body>
+</html>
