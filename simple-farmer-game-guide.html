@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Farmer — Pro Game Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Archivo',sans-serif;background:#fff;color:#141416;line-height:1.66;font-size:15px;}
+
+  /* Cover */
+  .cover{background:linear-gradient(160deg,#0d1108,#1a2410 55%,#141416);color:#f2f5ee;padding:80px 40px 60px;text-align:center;}
+  .cover h1{font-size:44px;font-weight:900;letter-spacing:3px;color:#52e300;text-shadow:0 0 40px rgba(82,227,0,0.45);margin:20px 0 6px;}
+  .cover .doc-type{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:#52e300;opacity:0.75;text-transform:uppercase;margin-bottom:4px;}
+  .cover .tagline{font-size:17px;color:#c7cdc0;max-width:600px;margin:0 auto 40px;}
+  .cover-pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .cover-pill{background:rgba(82,227,0,0.12);border:1px solid rgba(82,227,0,0.3);color:#9adf6a;border-radius:99px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.5px;}
+
+  /* Body */
+  .body{max-width:780px;margin:0 auto;padding:56px 28px 100px;}
+
+  /* Honesty banner */
+  .honest{border:1px solid #ffd70066;border-left:4px solid #ffd700;background:#fffaea;border-radius:0 10px 10px 0;padding:16px 20px;margin:0 0 28px;font-size:14px;color:#3a3320;}
+  .honest b{color:#9a6f00;}
+  .honest.green{border-color:#52e30066;border-left-color:#52e300;background:#f4faf0;color:#233420;}
+  .honest.green b{color:#2f8a00;}
+
+  /* TOC */
+  .toc{border:1px solid #dfe3da;border-radius:12px;padding:26px 30px;margin-bottom:56px;background:#f9fbf7;column-count:2;column-gap:28px;}
+  .toc-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#7a8a6a;text-transform:uppercase;margin-bottom:14px;column-span:all;}
+  .toc-row{margin-bottom:2px;break-inside:avoid;}
+  .toc-row a{display:flex;align-items:baseline;gap:8px;width:100%;text-decoration:none;color:#141416;font-size:13.5px;padding:3px 0;}
+  .toc-row a:hover .toc-title{color:#2f8a00;}
+  .toc-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a8a6a;min-width:20px;}
+  .toc-title{font-weight:700;}
+
+  /* Sections */
+  .sec{margin-bottom:64px;scroll-margin-top:24px;}
+  .sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#52e300;text-transform:uppercase;margin-bottom:8px;}
+  .sec h2{font-size:23px;font-weight:900;letter-spacing:.2px;border-bottom:3px solid #52e300;padding-bottom:10px;margin-bottom:18px;text-wrap:balance;}
+  h3{font-size:15px;font-weight:800;margin:26px 0 10px;color:#141416;}
+  h4{font-size:13.5px;font-weight:800;margin:18px 0 8px;color:#2f8a00;}
+  p{margin-bottom:13px;color:#2b2e28;}
+  ul,ol{margin:0 0 15px 20px;color:#2b2e28;}
+  li{margin-bottom:6px;}
+  strong{color:#141416;}
+  a{color:#2f8a00;}
+  code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:#f0f2ec;border-radius:4px;padding:1px 5px;color:#2f5a1a;}
+
+  /* Tip / callout boxes */
+  .tip{border-left:4px solid #52e300;background:#f4faf0;border-radius:0 10px 10px 0;padding:13px 18px;margin:16px 0;font-size:13.5px;color:#2b2e28;}
+  .tip b{color:#2f8a00;}
+  .tip.warn{border-left-color:#c8960a;background:#fdf8ec;}
+  .tip.warn b{color:#9a6f00;}
+  .tip.danger{border-left-color:#cc3322;background:#fdf0ee;}
+  .tip.danger b{color:#aa2211;}
+  .tip.purple{border-left-color:#c86bff;background:#faf4ff;}
+  .tip.purple b{color:#8a3fc0;}
+  .tip.sim{border-left-color:#9a9aab;background:#f4f4f6;}
+  .tip.sim b{color:#5a5a6a;}
+
+  /* Tables */
+  .twrap{overflow-x:auto;margin:14px 0 22px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;background:#141416;color:#eef2ea;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;padding:8px 11px;font-weight:700;white-space:nowrap;}
+  td{padding:8px 11px;border-bottom:1px solid #e8ece4;vertical-align:top;}
+  tr:nth-child(even) td{background:#f9fbf7;}
+  .mono{font-family:'JetBrains Mono',monospace;font-weight:700;font-variant-numeric:tabular-nums;}
+
+  /* Rarity badges */
+  .r-common{color:#8a6a45;font-weight:800;}
+  .r-uncommon{color:#2f8a44;font-weight:800;}
+  .r-rare{color:#2a6bb8;font-weight:800;}
+  .r-epic{color:#7a3aac;font-weight:800;}
+  .r-legendary{color:#9a7000;font-weight:800;}
+
+  /* Stat pills */
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;}
+  .pill{border-radius:99px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.3px;}
+  .pill-green{background:#e4f7d8;color:#2f8a00;border:1px solid #b8e0a0;}
+  .pill-gold{background:#fdf3d0;color:#9a6f00;border:1px solid #f0d896;}
+  .pill-purple{background:#f3e8ff;color:#7a3aac;border:1px solid #d4a8f0;}
+  .pill-cyan{background:#e0fbfa;color:#0a7a75;border:1px solid #8aeae5;}
+  .pill-grey{background:#eef0eb;color:#5a5f57;border:1px solid #d8ddd2;}
+
+  /* Card grid */
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:16px 0 24px;}
+  .g-card{border:1px solid #dfe3da;border-radius:10px;padding:13px 15px;}
+  .g-card.accent{border-color:#52e30055;background:#f4faf0;}
+  .g-name{font-weight:800;font-size:14px;margin-bottom:3px;}
+  .g-sub{font-size:12px;color:#5a5f57;margin-bottom:6px;}
+  .g-price{font-size:11px;color:#7a8a6a;font-family:'JetBrains Mono',monospace;}
+
+  /* Walkthrough steps */
+  .steps{display:flex;flex-direction:column;gap:0;margin:16px 0 24px;}
+  .step{display:flex;gap:16px;}
+  .step-left{display:flex;flex-direction:column;align-items:center;width:32px;flex-shrink:0;}
+  .step-num{width:32px;height:32px;border-radius:50%;background:#52e300;color:#0c1404;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-line{width:2px;flex:1;background:#e8ece4;min-height:16px;}
+  .step-body{padding:0 0 24px 0;}
+  .step-title{font-weight:800;font-size:15px;margin-bottom:4px;padding-top:5px;}
+  .step-desc{font-size:13.5px;color:#5a5f57;}
+
+  /* SIM_FLAGS reference table */
+  .simtable td:first-child{white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a8a6a;}
+
+  /* Footer */
+  .footer{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#9a9aa0;padding:40px 0;border-top:1px solid #e8ece4;margin-top:40px;}
+
+  @media print{
+    @page{margin:18mm 16mm;size:A4;}
+    body{font-size:12px;}
+    .cover{padding:50px 28px 40px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .body{padding:32px 0 60px;}
+    .toc{page-break-after:always;column-count:1;}
+    .sec{page-break-inside:avoid;}
+    h2,h3{page-break-after:avoid;}
+    .tip{background:#f5f5f5!important;border-left-color:#1a6600!important;}
+    .tip.warn{border-left-color:#b8860b!important;}
+    .tip.danger{border-left-color:#cc2200!important;}
+    th{background:#222!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <svg width="52" height="52" viewBox="0 0 40 40">
+    <rect x="4" y="4" width="32" height="32" rx="8" fill="#52e300"/>
+    <path d="M20 32 L20 18" stroke="#0c1404" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M20 22 C14 22 11 18 11 12 C17 12 20 15 20 22Z" fill="#0c1404"/>
+    <path d="M20 19 C26 19 29 15 29 10 C23 10 20 13 20 19Z" fill="#0c1404" opacity="0.75"/>
+  </svg>
+  <div class="doc-type" style="margin-top:16px;">Pro Game Guide</div>
+  <h1>SIMPLE FARMER</h1>
+  <p class="tagline">A complete, system-by-system walkthrough of every mechanic in the game — what actually happens when you plant, breed, trade, and grind, told with real numbers and real formulas, straight from the live source.</p>
+  <div class="cover-pills">
+    <div class="cover-pill">🌾 Garden &amp; Harvest</div>
+    <div class="cover-pill">🧬 CrossBreed</div>
+    <div class="cover-pill">🏪 Marketplace</div>
+    <div class="cover-pill">📅 Daily Check-in</div>
+    <div class="cover-pill">👥 Referrals</div>
+    <div class="cover-pill">🎫 Master Pass</div>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="honest">
+    <b>Fact-checked against the live game on 28 Nov 2026.</b> Every price, odds table, cooldown, and formula here is pulled from the game's own rules and the live server tables. <b>With a wallet connected, everything in this guide is real</b>: payments are real Solana transactions, and the marketplace, referrals, raffle, lottery, check-in and leaderboards all run on the server against real players. Simple Farmer is on Solana <b>devnet</b> (the test network) until mainnet launch. Without a wallet you get a practice demo that runs in your browser only — §16 lists the few things the demo fakes.
+  </div>
+  <div class="honest green">
+    <b>On timing.</b> The numbers in this guide are <b>real production pacing</b> — actual calendar days and the real 2–5 day farm-upgrade builds. The testing clock shortcuts (fast grow and 20-second upgrades) are both switched off.
+  </div>
+
+  <div class="honest" style="border-color:#ffd70088;background:#ffd70010">
+    <b>📌 Updated 27 Nov 2026 — what changed today.</b> These rules are live and override anything older below:
+    <ul style="margin:8px 0 0 18px;line-height:1.6">
+      <li><b>Harvesting uses up the card.</b> You get the pot and a free pack roll; the crop card is gone. New cards come from packs, the market, breeding, the Daily Check-in and Welcome Tasks.</li>
+      <li><b>Harvest pack roll:</b> 15% Seed Pack · 15% Mystery Pack · 15% Boost Pack · 55% nothing (was 30% Seed / 30% Mystery / 40% nothing).</li>
+      <li><b>☢️ Toxic Area harvests are a 50/50 coin flip.</b> Win: the pot plus the pack roll. Lose: the pot is burned and there is no pack roll. The 70% the plant streamed while growing is never at risk.</li>
+      <li><b>Breeding always succeeds (100%).</b> Both parents are still used up — 2 cards in, 1 card out — and fees are unchanged. The gamble is the tier you land on; there is no more failed-breed boost.</li>
+      <li><b>📅 Daily Check-in (new).</b> Farm page: claim one prize per game day (UTC midnight reset), no streaks, 28-day card that restarts. Prizes: 2 raffle tickets most days in weeks 1–3, 3 tickets in week 4, a Boost Pack every day 3/10/17/24, and Seed (day 7) · Mystery (days 14, 21) · PRIMO (day 28).</li>
+      <li><b>Season Pass is switched off</b> (free and paid). <b>Welcome Tasks stay</b>, now shown as a prize ladder: 35 points per tier — Mystery Pack, 5 tickets, Boost Pack, 10 tickets, Seed Pack.</li>
+      <li><b>Daily pack limits are flat at every farm level:</b> 25 Seed, 15 Mystery, 5 Boost (Boost had no limit before), 1 PRIMO. Was Seed/Mystery 25–50 and PRIMO 1–5 by farm level.</li>
+      <li><b>Farm entry is a flat 0.25 SOL</b> (≈ $18 at today's SOL price; was $25). Gift a Farm is 0.25 SOL, or 0.30 SOL with the 0.05 SOL top-up. Every new farm still gets $5 of $GREEN. The game now prices SOL at <b>$72</b> (was $100), so dollar prices paid in SOL convert at $72 — older "$25" or "$100/SOL" mentions below are superseded.</li>
+      <li><b>Farm upgrades take their real time:</b> 2 / 3 / 4 / 5 days for levels 2–5 (the 20-second testing timer is gone).</li>
+      <li>Smaller fixes: raffle entry has a Confirm step; the lottery shows your ticket right after you buy; the Current Estimate ticks every second; clearer invite and payment screens.</li>
+    </ul>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-label">Contents</div>
+    <div class="toc-row"><a href="#s1"><span class="toc-n">1</span><span class="toc-title">The First Five Minutes — Invite, Mint, Starter Kit</span></a></div>
+    <div class="toc-row"><a href="#s2"><span class="toc-n">2</span><span class="toc-title">The Garden — Plots, Multipliers &amp; the Toxic Area</span></a></div>
+    <div class="toc-row"><a href="#s3"><span class="toc-n">3</span><span class="toc-title">Planting, Harvesting &amp; the Early-Pull Death Rule</span></a></div>
+    <div class="toc-row"><a href="#s4"><span class="toc-n">4</span><span class="toc-title">Boost Cards</span></a></div>
+    <div class="toc-row"><a href="#s5"><span class="toc-n">5</span><span class="toc-title">Packs — Seed, Mystery, Boost &amp; PRIMO</span></a></div>
+    <div class="toc-row"><a href="#s6"><span class="toc-n">6</span><span class="toc-title">CrossBreed</span></a></div>
+    <div class="toc-row"><a href="#s7"><span class="toc-n">7</span><span class="toc-title">The Marketplace</span></a></div>
+    <div class="toc-row"><a href="#s8"><span class="toc-n">8</span><span class="toc-title">Farm Levels &amp; Progression</span></a></div>
+    <div class="toc-row"><a href="#s9"><span class="toc-n">9</span><span class="toc-title">The Referral System</span></a></div>
+    <div class="toc-row"><a href="#s10"><span class="toc-n">10</span><span class="toc-title">Daily Check-in &amp; Welcome Tasks</span></a></div>
+    <div class="toc-row"><a href="#s11"><span class="toc-n">11</span><span class="toc-title">Simple Farmer Raffle</span></a></div>
+    <div class="toc-row"><a href="#s12"><span class="toc-n">12</span><span class="toc-title">GLG Lottery</span></a></div>
+    <div class="toc-row"><a href="#s13"><span class="toc-n">13</span><span class="toc-title">GLG Master Pass</span></a></div>
+    <div class="toc-row"><a href="#s14"><span class="toc-n">14</span><span class="toc-title">My Stuff &amp; Open Now</span></a></div>
+    <div class="toc-row"><a href="#s15"><span class="toc-n">15</span><span class="toc-title">World Rankings</span></a></div>
+    <div class="toc-row"><a href="#s16"><span class="toc-n">16</span><span class="toc-title">Wallet vs. Demo — What the Demo Fakes</span></a></div>
+    <div class="toc-row"><a href="#s17"><span class="toc-n">17</span><span class="toc-title">Quick-Reference Numbers</span></a></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 1. FIRST FIVE MINUTES -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s1">
+    <div class="sec-eyebrow">System 01</div>
+    <h2>The First Five Minutes — Invite, Mint, Starter Kit</h2>
+
+    <p>Simple Farmer is the second GLG-platform game, built deliberately simpler than its sibling GREEN LIFE: no 3D room, no avatar walking a warehouse floor, no watering chore. It's a flat card-and-plot interface — tap a plot, plant a card, wait, harvest. That "no watering" choice is a real design decision, not a missing feature: the game's own crop table has no water mechanic anywhere in it. Plant and harvest is the whole loop.</p>
+
+    <h3>Access is invite-only, with no skip</h3>
+    <p>You cannot mint a farm without an invite code at least 4 characters long (the field itself accepts up to 12, widened specifically so a code can hold something readable like a handle). There's no "I don't have one" button that lets you past the gate — only a <strong>🎲 referral roulette</strong> button that matches you to a real active grower. An invite link (<code>…/?ref=CODE</code>) fills the code in for you.</p>
+
+    <div class="tip"><b>How roulette works:</b> tapping it shows <strong>3 real active growers</strong>, drawn fresh on every re-roll (the team can also pin a grower to the top). Each one shows how many referrals they already have — the design nudges you toward the one with the fewest ("you'd be their first") instead of the biggest name. Whoever you pick becomes your real, permanent referrer; the game refuses any code that doesn't belong to a real player who owns a farm.</div>
+
+    <h3>Paying in — a flat 0.25 SOL</h3>
+    <p>Entry costs a flat <strong>0.25 SOL</strong> (since 27 Nov 2026; about $18 at the game's <code>SOL_USD = $72</code> — that constant is one number the whole game agrees on and only changes when it's deliberately reset). With a real wallet you pay in SOL, approving it in your own wallet before anything moves — every payment in this game works this way.</p>
+
+    <p>That single 0.25 SOL does four things at once:</p>
+    <ul>
+      <li><strong>Mints a Level 1 farm</strong> with <strong>10 free plots already unlocked</strong>, spread across four of the five garden tiers: 4 in the 1X Garden, 3 in the 2X, 2 in the 5X, 1 in the 10X. The fifth tier — the ☢️ Toxic Area — is never free, at any farm level; it's always a separate, one-time buy (see §2).</li>
+      <li>Grants <strong>$5.00 of $GREEN</strong>, bought at the live price the moment your farm mints (so the token count depends on the price that day). This comes <em>out of</em> the 0.25 SOL, not on top of it — it's a real market buy inside your own entry transaction (SOL in, $GREEN out).</li>
+      <li>Auto-opens <strong>one Starter Pack</strong> — no sealed tile to hunt for first. The Starter Pack is deliberately <strong>always a crop card</strong> (it skips the Mystery-style 60/40 boost-or-crop roll every other mixed pack uses), specifically so a day-one farm always has something plantable. It still rolls the full 5-tier rarity table (Common 42% / Uncommon 35% / Rare 20% / Epic 2.5% / Legendary 0.5%) — no guaranteed floor, unlike PRIMO.</li>
+      <li>Sets your <strong>permanent referral code</strong> (4 letters + 3 digits, e.g. <code>VIBE482</code> — the letter pool skips I and O so nobody misreads a code against 1 and 0) and records whichever code you typed or picked as your referrer.</li>
+    </ul>
+
+    <div class="tip">The $5 $GREEN bonus and the 10 free starter plots exist for the same reason: a brand-new player should have something real to <em>do</em> on day one — plant, breed, or buy a cheap pack — rather than sit staring at an empty garden waiting for a first claim to trickle in.</div>
+
+    <h3>Planting is a stage-then-sign batch, not a per-card action</h3>
+    <p>Tap a card into an empty plot and it sits as <em>pending</em> — not earning yet, freely un-tappable to pull back out with no cost either way. Only one <strong>Confirm &amp; Sign</strong> commits the whole batch at once, so staging six cards across five gardens costs exactly one signature, not six. This mirrors the Heisted-style staging pattern GREEN LIFE also uses.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 2. THE GARDEN -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s2">
+    <div class="sec-eyebrow">System 02</div>
+    <h2>The Garden — Plots, Multipliers &amp; the Toxic Area</h2>
+
+    <p>There are five garden tiers. Each one multiplies a planted card's power and divides its grow cycle by the exact same factor — the single most important piece of arithmetic in the entire game, and the one thing worth understanding before you buy a single extra plot.</p>
+
+    <div class="twrap"><table>
+      <tr><th>Tier</th><th>Multiplier</th><th>Free at start (Lv1)</th><th>Grows per level</th><th>Price / slot</th></tr>
+      <tr><td>1X Garden</td><td class="mono">1×</td><td class="mono">4</td><td class="mono">+4 (free, auto)</td><td>Free forever</td></tr>
+      <tr><td>2X Garden</td><td class="mono">2×</td><td class="mono">3</td><td class="mono">+3 / level</td><td class="mono">0.025 SOL ($1.80)</td></tr>
+      <tr><td>5X Garden</td><td class="mono">5×</td><td class="mono">2</td><td class="mono">+2 / level</td><td class="mono">0.05 SOL ($3.60)</td></tr>
+      <tr><td>10X Garden</td><td class="mono">10×</td><td class="mono">1</td><td class="mono">+1 / level</td><td class="mono">0.1 SOL ($7.20)</td></tr>
+      <tr><td>☢️ Toxic Area</td><td class="mono">100×</td><td class="mono">0</td><td class="mono">never — flat 1, ever</td><td class="mono">0.25 SOL (≈ $18.00)</td></tr>
+    </table></div>
+    <div class="tip warn"><b>☢️ Toxic Area harvests are a 50/50 coin flip.</b> Win and you collect the pot plus the free pack roll. Lose and the whole pot is burned and there is no pack roll. The 70% the plant streamed to your Claim while it grew is never at risk, and the card is used up either way.</div>
+
+    <h3>The multiplier math — why a bigger tier isn't a bigger payout</h3>
+    <p>A garden's multiplier scales a planted card's farm power <strong>up</strong> by that factor and divides its harvest cycle <strong>down</strong> by the same factor. Those cancel exactly: one full harvest pays the <strong>identical total</strong> whichever tier it grew in. What a higher tier actually buys is <strong>throughput</strong> — more completed cycles in the same stretch of real time — so total earnings over a fixed window scale linearly with the multiplier, but only if you're actually there to harvest and replant on schedule.</p>
+
+    <p>Worked example — a Potato (Common, 100 base power, a 10-day base cycle):</p>
+    <div class="twrap"><table>
+      <tr><th>Planted in</th><th>Power</th><th>Cycle length</th><th>Harvests / 10 real days</th></tr>
+      <tr><td>1X Garden</td><td class="mono">100</td><td class="mono">10 days</td><td class="mono">1</td></tr>
+      <tr><td>2X Garden</td><td class="mono">200</td><td class="mono">5 days</td><td class="mono">2</td></tr>
+      <tr><td>5X Garden</td><td class="mono">500</td><td class="mono">2 days</td><td class="mono">5</td></tr>
+      <tr><td>10X Garden</td><td class="mono">1,000</td><td class="mono">1 day</td><td class="mono">10</td></tr>
+      <tr><td>☢️ Toxic (100×)</td><td class="mono">10,000</td><td class="mono">2.4 hours</td><td class="mono">≈100</td></tr>
+    </table></div>
+
+    <p>Every row above earns the <em>same total</em> $GREEN per completed harvest — a 10X plot just finishes ten harvests in the time a 1X plot finishes one. Each harvest uses up the card, so a fast plot also goes through cards ten times faster. That means the real value of a high-multiplier plot is almost entirely about attention: a plant that's already 100%-grown stops earning the moment it's ready, so a 100× Toxic plant left sitting unharvested for even a few hours is wasting the single fastest-cycling asset in the game. A 1X plot, by contrast, can sit ready for days with comparatively little lost, since it wasn't going to cycle again soon anyway.</p>
+
+    <div class="tip warn"><b>The Toxic Area has no farm-level gate at all.</b> Every other tier's cap scales with farm level (<code>capPerLevel × farmLevel</code>), but Toxic is a flat single plot, buyable at Farm Level 1 for the same 0.25 SOL it costs at Farm Level 5. Nothing stops a day-one player from buying it immediately — the only real gate is having 0.25 SOL (or the same value in $GREEN — see below) on hand.</div>
+
+    <h3>Plots: pay in SOL or $GREEN</h3>
+    <p>Every plot tier — 2X, 5X, 10X, and the Toxic Area — lets you choose at checkout: <strong>SOL</strong> (goes to liquidity — see §8) or the <strong>same dollar value in $GREEN</strong> at the live price (burned forever). Either way a plot carries no referral cut. The Toxic plot's 0.25 SOL is about $18, so its $GREEN price is $18 worth at the live price.</p>
+
+    <p>Full plot caps at a maxed Level 5 farm: <strong>20 / 15 / 10 / 5 / 1 = 51 total plots</strong> across all five tiers — the ceiling this game has, period. Buying a slot never plants anything in it; it only raises how many plots you're allowed to own in that tier. And crucially: <strong>a farm level never grants a plot for free</strong> beyond the starter 10 — you always buy the slot separately, even after levelling up unlocks the cap to buy it.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 3. PLANTING / HARVEST / DEATH -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s3">
+    <div class="sec-eyebrow">System 03</div>
+    <h2>Planting, Harvesting &amp; the Early-Pull Death Rule</h2>
+
+    <h3>Emissions — where the $GREEN actually comes from</h3>
+    <p>Simple Farmer's own slice of the platform's fixed 1-trillion-token $GREEN supply is a dedicated <strong>200,000,000,000-token pool</strong>, decaying at a default <strong>0.05% per day</strong> (an admin-adjustable dial, hard-capped at 2%/day forever — the dial can speed up how fast the already-fixed pool empties, never mint past it). Of whatever you earn, <strong>70% streams into your claimable balance every second</strong> while a plant grows; the remaining <strong>30% accrues into that plant's own held-back pot</strong>, paid only when you harvest it. This split is what makes a plant worth carrying to maturity instead of just watching the ticker.</p>
+
+    <p>Your share of the pool's daily emission is your <strong>earning power divided by the whole network's</strong> — every real farm's power, read straight from the chain. Only plants still growing count toward your earning share; a finished plant stops earning until you harvest it.</p>
+
+    <div class="tip"><b>Early farms get bigger slices.</b> While the network is small, a strong card in a fast garden can be a big share of the whole day's release — a Legendary (up to 750,000 base power) in the 100× Toxic Area is up to 75,000,000 earning power. As more farms join, the same card is a smaller share; the pool is also at its largest at launch. That's why the early weeks reward keeping every plot planted and harvested on time.</div>
+
+    <h3>Harvesting</h3>
+    <p>A fully-grown (100%+) plant harvests cleanly: you get its pot in full, and a full-screen reveal shows each crop's result, counts up the $GREEN it paid (it lands in your claimable within about 15 seconds), and drops in any bonus pack you won. <strong>The card is used up</strong> — harvesting consumes it, so every replant needs a fresh card from a pack, the market, or breeding. <strong>Harvest All</strong> works on any multi-select batch the same way, one action for the lot.</p>
+
+    <h4>The free harvest-bonus pack roll</h4>
+    <p>Every plant that harvests <em>without dying</em> rolls once, for free, on a simple table: <strong>15% a Seed Pack, 15% a Mystery Pack, 15% a Boost Pack, 55% nothing.</strong> A won pack lands sealed in My Stuff → Open Now (see §14) — never auto-revealed, so Harvest All on a dozen ready plants doesn't chain a dozen reveal cinematics in a row.</p>
+
+    <h3>Pulling a plant early — the death and penalty windows</h3>
+    <p>You can harvest a plant before it's finished, but the consequences are real and expressed as a <strong>fraction of that plant's own cycle</strong>, not a fixed day count — deliberately, because a garden multiplier can compress a 30-day base cycle down to a few hours, and a fixed-day rule would misfire badly against that.</p>
+
+    <div class="twrap"><table>
+      <tr><th>How far grown</th><th>Outcome</th></tr>
+      <tr><td>Under <strong>73.3%</strong> of its cycle</td><td>💀 <strong>Death.</strong> Card and pot both lost, entirely.</td></tr>
+      <tr><td>73.3% – 100%</td><td>⚠️ <strong>Penalty.</strong> Pays out (card used up as with any harvest); the loss scales linearly from <strong>80%</strong> of the pot at the 73.3% line down to zero at 100% (whole percents: 30-day crop ≈ 80% day 22 · 60% day 24 · 40% day 26 · 20% day 28 · 10% day 29).</td></tr>
+      <tr><td>100% – 100% + 7 days</td><td>🌾 <strong>Full payout.</strong> No penalty — but the clock is running.</td></tr>
+      <tr><td>Finished + more than 7 days</td><td>💀 <strong>Neglect death.</strong> A finished plant never harvested within 7 days dies: pot burned, no pack roll.</td></tr>
+    </table></div>
+
+    <p>Both rules were aligned with the sibling game on 2026-10-02: the penalty curve used to start at a <em>full</em> loss at the 73.3% line (it now starts at 80%, matching GREEN LIFE exactly), and the 7-day neglect rule matches GREEN LIFE's own. GREEN LIFE's <em>other</em> way to lose a plant, watering, deliberately stays a GREEN LIFE-only mechanic; Simple Farmer has none. A game day is a real day.</p>
+
+    <p>(73.3% is exactly <code>22/30</code>, carried over from the sibling game's "day 22 of 30" rule but expressed as a fraction of the plant's <em>own</em> cycle so it scales correctly at every garden multiplier — a Toxic-tier plant pulled before 73.3% of its 2.4-hour cycle dies exactly the same way a 1X plant pulled before day 22 of 30 would.)</p>
+
+    <div class="tip danger">This is, without exaggeration, the single most punishing mistake available in this game. There is no partial-credit "oops" window below 73.3% — it's a full loss of the card and everything it had accrued. The sign sheet warns you explicitly ("⚠️ Pulling early — plants will die") and requires a second confirm ("Pull anyway") before it lets you proceed.</div>
+
+    <h3>The referral cut applies to harvest pots too</h3>
+    <p>A harvest pot pays into your claimable balance, so if you were referred, the same 3-level, 4.01%-total cut that applies to claims is taken when you claim it — clean, penalized, or Toxic-win alike. If nobody referred you, you get the full amount.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 4. BOOSTS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s4">
+    <div class="sec-eyebrow">System 04</div>
+    <h2>Boost Cards</h2>
+
+    <p>Boosts use the identical 5-tier rarity odds as crop cards — <strong>the same tier table, one flat boost per tier</strong> — but land far gentler numbers than the garden multipliers already provide the heavy lifting on power:</p>
+
+    <div class="twrap"><table>
+      <tr><th>Boost</th><th>Rarity</th><th>Effect</th></tr>
+      <tr><td>🪱 Compost</td><td class="r-common">Common</td><td class="mono">+1% power</td></tr>
+      <tr><td>👒 Scarecrow</td><td class="r-uncommon">Uncommon</td><td class="mono">+3% power</td></tr>
+      <tr><td>💧 Drip Line</td><td class="r-rare">Rare</td><td class="mono">+5% power</td></tr>
+      <tr><td>🐝 Beehive</td><td class="r-epic">Epic</td><td class="mono">+10% power</td></tr>
+      <tr><td>☀️ Solar Array</td><td class="r-legendary">Legendary</td><td class="mono">+20% power</td></tr>
+    </table></div>
+
+    <ul>
+      <li><strong>One active boost per plant, ever</strong> — no stacking, and no cancelling once applied.</li>
+      <li><strong>A boost's duration is the plant's own harvest cycle</strong>, not a fixed number of days. The same Legendary Solar Array that comfortably covers a 30-day 1X crop is fully consumed in 2.4 hours on the same crop planted in the Toxic Area. Keeping a Toxic plot boosted continuously would need a fresh Rare-or-better boost roughly every couple of hours — a real, ongoing cost the flat per-card price doesn't communicate on its own.</li>
+      <li>A boost that's already applied to a 100%-ready plant is functionally wasted — a finished plant has stopped earning, so applying anything to it does nothing useful. Apply boosts to plants that still have real cycle left.</li>
+    </ul>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 5. PACKS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s5">
+    <div class="sec-eyebrow">System 05</div>
+    <h2>Packs — Seed, Mystery, Boost &amp; PRIMO</h2>
+
+    <p>Every ordinary pack in this game — paid or free — hands over <strong>exactly one card</strong>. That's deliberate: it keeps each pull a single clean moment, and it keeps the printed odds meaning exactly what they say (0.5% Legendary is 0.5% per pack, never diluted across a multi-card bundle).</p>
+
+    <div class="twrap"><table>
+      <tr><th>Pack</th><th>Price</th><th>Currency</th><th>Contents</th><th>Daily limit</th></tr>
+      <tr><td>🌱 Seed Pack</td><td class="mono">$1.50</td><td>$GREEN (burned)</td><td>1 crop card, full tier odds</td><td>25 a day</td></tr>
+      <tr><td>❓ Mystery Pack</td><td class="mono">$1.00</td><td>$GREEN (burned)</td><td>1 card — 60% boost / 40% crop</td><td>15 a day</td></tr>
+      <tr><td>✨ Boost Pack</td><td class="mono">$0.50</td><td>$GREEN (burned)</td><td>1 boost card, full tier odds</td><td>5 a day</td></tr>
+      <tr><td>📦 PRIMO Pack</td><td class="mono">$7.99</td><td>SOL by default</td><td>1 card — Rare/Epic/Legendary only</td><td>1 a day</td></tr>
+    </table></div>
+
+    <h3>The rarity tier table (Seed / Mystery / Boost)</h3>
+    <div class="twrap"><table>
+      <tr><th>Rarity</th><th>Pack odds</th></tr>
+      <tr><td class="r-common">Common</td><td class="mono">42%</td></tr>
+      <tr><td class="r-uncommon">Uncommon</td><td class="mono">35%</td></tr>
+      <tr><td class="r-rare">Rare</td><td class="mono">20%</td></tr>
+      <tr><td class="r-epic">Epic</td><td class="mono">2.5%</td></tr>
+      <tr><td class="r-legendary">Legendary</td><td class="mono">0.5%</td></tr>
+    </table></div>
+
+    <h3>A genuinely unusual mechanic: in-tier odds are power-inverse-weighted</h3>
+    <p>Once a pack lands on a rarity tier, which specific card you get inside that tier isn't a flat coin flip among the tier's cards — it's weighted by <strong>1 ÷ that card's power</strong>, normalized across the tier. Cheaper, weaker cards in a tier are pulled far more often than the strongest card in that same tier. Worked example, the four Commons (Potato 100 / Banana 250 / Carrot 500 / Orange 700 power):</p>
+    <div class="twrap"><table>
+      <tr><th>Card</th><th>Power</th><th>Chance <em>within</em> Common</th></tr>
+      <tr><td>🥔 Potato</td><td class="mono">100</td><td class="mono">57.4%</td></tr>
+      <tr><td>🍌 Banana</td><td class="mono">250</td><td class="mono">23.0%</td></tr>
+      <tr><td>🥕 Carrot</td><td class="mono">500</td><td class="mono">11.5%</td></tr>
+      <tr><td>🍊 Orange</td><td class="mono">700</td><td class="mono">8.2%</td></tr>
+    </table></div>
+    <p>Multiply by the tier's own 42% for a card's true end-to-end pack odds — a Potato is genuinely the single most likely pull of any pack in the game. Fruit and veggie cards share one pool per tier (a Common roll picks among all four Commons at once, not separately by type).</p>
+
+    <h3>The 16 crop cards</h3>
+    <div class="twrap"><table>
+      <tr><th>Card</th><th>Type</th><th>Rarity</th><th>Base cycle</th><th>Base power (1X)</th></tr>
+      <tr><td>🥔 Potato</td><td>Veggie</td><td class="r-common">Common</td><td class="mono">10d</td><td class="mono">100</td></tr>
+      <tr><td>🍌 Banana</td><td>Fruit</td><td class="r-common">Common</td><td class="mono">10d</td><td class="mono">250</td></tr>
+      <tr><td>🥕 Carrot</td><td>Veggie</td><td class="r-common">Common</td><td class="mono">12.5d</td><td class="mono">500</td></tr>
+      <tr><td>🍊 Orange</td><td>Fruit</td><td class="r-common">Common</td><td class="mono">12.5d</td><td class="mono">700</td></tr>
+      <tr><td>🥒 Cucumber</td><td>Veggie</td><td class="r-uncommon">Uncommon</td><td class="mono">15d</td><td class="mono">1,000</td></tr>
+      <tr><td>🍎 Apple</td><td>Fruit</td><td class="r-uncommon">Uncommon</td><td class="mono">15d</td><td class="mono">1,500</td></tr>
+      <tr><td>🍅 Tomato</td><td>Veggie</td><td class="r-uncommon">Uncommon</td><td class="mono">17.5d</td><td class="mono">5,000</td></tr>
+      <tr><td>🥭 Mango</td><td>Fruit</td><td class="r-uncommon">Uncommon</td><td class="mono">17.5d</td><td class="mono">7,500</td></tr>
+      <tr><td>🥬 Brussels Sprouts</td><td>Veggie</td><td class="r-rare">Rare</td><td class="mono">20d</td><td class="mono">10,000</td></tr>
+      <tr><td>🥝 Kiwano</td><td>Fruit</td><td class="r-rare">Rare</td><td class="mono">20d</td><td class="mono">20,000</td></tr>
+      <tr><td>🥦 Romanesco Broccoli</td><td>Veggie</td><td class="r-rare">Rare</td><td class="mono">22.5d</td><td class="mono">50,000</td></tr>
+      <tr><td>🐉 Dragon Fruit</td><td>Fruit</td><td class="r-rare">Rare</td><td class="mono">22.5d</td><td class="mono">75,000</td></tr>
+      <tr><td>🌶️ Ghost Pepper</td><td>Veggie</td><td class="r-epic">Epic</td><td class="mono">25d</td><td class="mono">100,000</td></tr>
+      <tr><td>🍍 Pink Pineapple</td><td>Fruit</td><td class="r-epic">Epic</td><td class="mono">25d</td><td class="mono">200,000</td></tr>
+      <tr><td>🌽 Glass Gem Corn</td><td>Veggie</td><td class="r-legendary">Legendary</td><td class="mono">30d</td><td class="mono">500,000</td></tr>
+      <tr><td>🍈 Yubari King Melon</td><td>Fruit</td><td class="r-legendary">Legendary</td><td class="mono">30d</td><td class="mono">750,000</td></tr>
+    </table></div>
+    <p class="tip" style="margin-top:2px;">There is <strong>no Mythical tier</strong> here — Legendary is the hard ceiling for a normally-acquired card in this game, full stop.</p>
+
+    <h3>Daily pack limits — the same at every farm level</h3>
+    <div class="twrap"><table>
+      <tr><th>Seed Pack</th><th>Mystery Pack</th><th>Boost Pack</th><th>PRIMO Pack</th></tr>
+      <tr><td class="mono">25 / day</td><td class="mono">15 / day</td><td class="mono">5 / day</td><td class="mono">1 / day</td></tr>
+    </table></div>
+    <p>Limits reset at midnight UTC and are enforced on the server. (Since 27 Nov 2026 — they used to scale with farm level, and Boost had no limit.)</p>
+
+    <h3>PRIMO Pack — the premium daily pull</h3>
+    <p>PRIMO is this game's answer to a "premium" pack: a gold banner above the ordinary pack carousel, <strong>one card, floored at Rare</strong> — no Common, no Uncommon possible:</p>
+    <div class="twrap"><table>
+      <tr><th>Rarity</th><th>Odds</th></tr>
+      <tr><td class="r-rare">Rare</td><td class="mono">25%</td></tr>
+      <tr><td class="r-epic">Epic</td><td class="mono">50%</td></tr>
+      <tr><td class="r-legendary">Legendary</td><td class="mono">25%</td></tr>
+    </table></div>
+    <p>Priced at <strong>$7.99</strong> (marked down from an $11.99 base), paid in SOL by default — deliberate, since at launch nobody will hold enough $GREEN yet, and forcing a burn purchase would spike a thin pool. Admin can flip it to $GREEN or "both" once the LP is deeper. There's also an admin-togglable <strong>Buy-1-Get-1-Free promo</strong> — when it's live, your very first PRIMO purchase of the day (only the first) hands back one extra free card, and the bonus card never counts against your daily cap.</p>
+
+    <div class="tip warn"><b>An acknowledged, still-open balance concern.</b> With only <strong>two possible Legendary cards in the entire game</strong>, a 25%-per-pull Legendary rate on a pack you can buy once a day at every farm level mints Legendaries far faster than the ordinary 0.5% pack rate does. The game's own source comments flag this explicitly as a known, deliberately-unresolved concern (kept for numeric parity with the sibling game's own PRIMO rate) — not a bug, but worth knowing before you assume Legendaries are meant to feel as rare here as the 0.5% base rate implies. In practice, because there are only 8 possible cards at Rare-and-above total (4 Rare / 2 Epic / 2 Legendary), regular PRIMO buying produces heavy duplication well before it produces variety.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 6. CROSSBREED -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s6">
+    <div class="sec-eyebrow">System 06</div>
+    <h2>CrossBreed</h2>
+
+    <p>Breeding here is <strong>destructive</strong> — both parent cards are consumed on every attempt, win or lose. There's no cooldown-based genetics system and no "breed count remaining" the way some GameFi titles do it; breeding is a card <strong>sink</strong>, not a multiplier.</p>
+
+    <h3>The rules</h3>
+    <ul>
+      <li><strong>Category-gated:</strong> Veggie × Veggie or Fruit × Fruit only. A veggie can never breed with a fruit.</li>
+      <li><strong>Legendary can never be a parent</strong> — the parent-rarity ceiling is Epic. A Legendary can absolutely come <em>out</em> of a breed, just never go back <em>in</em>.</li>
+      <li>Two distinct physical cards are required (you can't feed the same card into both slots), though two separate copies of the same crop are legal parents for each other.</li>
+    </ul>
+
+    <h3>Cost</h3>
+    <p>A breed's price is the <strong>sum of both parents' tier costs</strong>, paid 100% in $GREEN and <strong>100% burned — no referral cut</strong>, the same exemption farm-level upgrades get.</p>
+    <div class="twrap"><table>
+      <tr><th>Parent tier</th><th>Cost</th></tr>
+      <tr><td class="r-common">Common</td><td class="mono">$0.10</td></tr>
+      <tr><td class="r-uncommon">Uncommon</td><td class="mono">$0.25</td></tr>
+      <tr><td class="r-rare">Rare</td><td class="mono">$1.00</td></tr>
+      <tr><td class="r-epic">Epic</td><td class="mono">$5.00</td></tr>
+    </table></div>
+    <p>So Common+Common = $0.20, Rare+Rare = $2.00, Epic+Epic = $10.00, and so on — just the two costs added together.</p>
+
+    <h3>Success — always 100% (since 27 Nov 2026)</h3>
+    <p>Every breed works and returns exactly <strong>1 card</strong>. Both parents are always used up, so a breed always turns <strong>two cards into one</strong> — the risk is which tier the new card lands on (table below), not whether you get one. There is no failed-breed boost card any more.</p>
+
+    <h3>On success: always exactly 1 offspring, weighted by a 4-branch table</h3>
+    <div class="twrap"><table>
+      <tr><th>Branch</th><th>Base weight</th><th>Resolves to</th></tr>
+      <tr><td>Lower parent's rarity</td><td class="mono">55%</td><td>whichever parent is the cheaper tier</td></tr>
+      <tr><td>Higher parent's rarity</td><td class="mono">25%</td><td>whichever parent is the pricier tier</td></tr>
+      <tr><td>One tier below the lower</td><td class="mono">12%</td><td>floors at Common — never lower</td></tr>
+      <tr><td>One tier above the higher</td><td class="mono">8%</td><td>the <em>only</em> way to reach a tier neither parent had</td></tr>
+    </table></div>
+
+    <h3>The same-rarity bonus — the single most important number for a serious breeder</h3>
+    <p>When both parents share a rarity, the "higher parent's rarity" branch is literally identical to "lower parent's rarity" — it can never be a distinct outcome for that pair — so its whole <strong>25-point weight redirects onto "one tier above" instead</strong>. Base 8% + redirected 25% = <strong>33% combined chance of tiering up</strong>, on any same-rarity pair:</p>
+    <ul>
+      <li><strong>Common × Common:</strong> 67% stays Common, 33% becomes Uncommon (the "one below" branch collapses back onto Common, since there's no tier under it).</li>
+      <li><strong>Uncommon × Uncommon:</strong> 55% Uncommon / 12% Common / <strong>33% Rare</strong>.</li>
+      <li><strong>Rare × Rare:</strong> 55% Rare / 12% Uncommon / <strong>33% Epic</strong>.</li>
+      <li><strong>Epic × Epic:</strong> 55% Epic / 12% Rare / <strong>33% Legendary</strong> — this is the <em>only</em> intentional route to manufacture a Legendary through breeding.</li>
+    </ul>
+    <p>Cross-tier pairs (a mismatched rarity pairing) don't get this bonus — the "above" branch stays at its base 8% regardless of how cheap the other parent is.</p>
+
+    <h3>The Guaranteed Breed promo — an admin toggle, capped at Rare</h3>
+    <p>Admin can turn on a promo that makes any breed where <strong>both parents are Common, Uncommon, or Rare</strong> a guaranteed success — <em>only</em> the coin-flip is skipped; the offspring rarity table above still runs completely normally, so it removes the sting of a fail without inflating what comes out the other end. <em>Now that every breed succeeds, this promo has no effect.</em> It's <strong>hard-capped at Rare on purpose</strong> — any pair involving an Epic parent is always above the cap, so there is <strong>no free/insured path to a Legendary chase, ever</strong>, promo or not.</p>
+
+    <h3>The math a serious breeder should actually run before burning an Epic</h3>
+    <p>Plugging in marketplace floor prices (Epic $10.80, Rare $3.60, Legendary $18 at $72/SOL — see §7), an Epic×Epic breed returns on average <code>0.55×$10.80 + 0.12×$3.60 + 0.33×$18 = $12.31</code> of card value, against two Epics ($21.60) plus the $10 fee going in — a loss in pure floor terms. The pull is the Legendary: a <strong>33%</strong> chance per Epic×Epic breed, about one Legendary per 3 breeds (6 Epics). By earning power (Epic ≈ 200k, Legendary 500k–750k) you keep roughly 80% of your power on average per breed.</p>
+    <div class="tip">Every breed trades two cards for one, so at every tier the card value out is less than the two cards in (Common×Common keeps about 75% at floor prices, Rare×Rare about 80%). <strong>The practical rule: breed spares you'd otherwise sit on, and chase Legendaries with Epics you got from packs or earlier breeds.</strong></div>
+
+    <h3>Breeding has no daily cap and no cooldown</h3>
+    <p>Unlike packs, breeding has zero level-based limit — the only real throttle is how fast you can generate legal same-category card pairs and $GREEN to spend. This is a deliberate difference from every capped pack in the game.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 7. MARKETPLACE -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s7">
+    <div class="sec-eyebrow">System 07</div>
+    <h2>The Marketplace</h2>
+
+    <h3>Floor prices — a hard minimum, not a suggestion</h3>
+    <p>Crop and boost cards each have their own floor ladder, one flat price per rarity (no scaling within a tier). Listing under the floor is structurally impossible — the price field goes red and the submit button disables in the UI, and the actual listing function clamps to the floor server-side too, so there's no way around it even by forcing a call.</p>
+    <div class="twrap"><table>
+      <tr><th>Rarity</th><th>Crop floor</th><th>Boost floor</th></tr>
+      <tr><td class="r-common">Common</td><td class="mono">0.01 SOL ($0.72)</td><td class="mono">0.005 SOL ($0.36)</td></tr>
+      <tr><td class="r-uncommon">Uncommon</td><td class="mono">0.025 SOL ($1.80)</td><td class="mono">0.01 SOL ($0.72)</td></tr>
+      <tr><td class="r-rare">Rare</td><td class="mono">0.05 SOL ($3.60)</td><td class="mono">0.025 SOL ($1.80)</td></tr>
+      <tr><td class="r-epic">Epic</td><td class="mono">0.15 SOL ($10.80)</td><td class="mono">0.05 SOL ($3.60)</td></tr>
+      <tr><td class="r-legendary">Legendary</td><td class="mono">0.25 SOL ($18.00)</td><td class="mono">0.10 SOL ($7.20)</td></tr>
+    </table></div>
+    <p>These floors are pinned deliberately to match GREEN LIFE's own — since both games share the same $GREEN and the same LP, an Epic crop here and an Epic strain there being worth wildly different SOL would be a real arbitrage, not just an inconsistency.</p>
+
+    <h3>Listing — 10% fee, 7 days, no cancel, ever</h3>
+    <p>Listing any card costs <strong>10% at sale</strong> (5% auto buyback-and-burn + 5% to treasury; you net 90%). A listing runs for <strong>7 real days</strong> and — same locked rule as every GLG game — <strong>cannot be cancelled once signed.</strong> If nothing buys it inside 7 days, it auto-returns unsold, no loss beyond the time it sat idle.</p>
+
+    <h3>A real player-to-player market</h3>
+    <p>Every listing is a real player's card — there's no house stock. Browse shows one tile per card (art, stats, the lowest live price and how many are listed); tap it to pick a price tier and quantity and buy the lot in one transaction. That transaction pays all three legs at once — <strong>90% straight to the seller's wallet, 5% to the buyback-burn wallet, 5% to the treasury</strong> — and the server checks each leg on chain before the card changes hands.</p>
+
+    <h3>Selling</h3>
+    <p>Listing is free and needs no signature — your card is held in escrow for 7 days. It sells only when a real buyer pays, and your 90% lands in your wallet in that same transaction. Price close to the lowest live listing for a quick sale; the cheapest copy of a card is the one buyers reach first. Every sale also counts toward your Market Mogul total on the World Rankings (§15).</p>
+
+
+    <p>You can never buy your own listing back.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 8. FARM LEVELS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s8">
+    <div class="sec-eyebrow">System 08</div>
+    <h2>Farm Levels &amp; Progression</h2>
+
+    <p>Farm entry mints you at <strong>Level 1</strong>. The cap is <strong>Level 5</strong>. Every level after 1 costs a <strong>flat $10</strong> — unlike the sibling game's climbing SOL ladder, this stays flat all the way to the cap — but the <strong>cooldown</strong> grows by a day per level:</p>
+
+    <div class="twrap"><table>
+      <tr><th>Level</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><td>Cost</td><td class="mono">$10</td><td class="mono">$10</td><td class="mono">$10</td><td class="mono">$10</td></tr>
+      <tr><td>Build cooldown</td><td class="mono">2 days</td><td class="mono">3 days</td><td class="mono">4 days</td><td class="mono">5 days</td></tr>
+    </table></div>
+
+    <p>You can only queue one upgrade at a time — the fastest possible route from Level 1 to Level 5 is a fixed <strong>14 real days</strong> (2+3+4+5) and <strong>$40 total</strong>, and nothing shortens the wait; only the next tier's cost can be paid early, not the clock.</p>
+
+    <div class="tip"><b>Upgrades are paid in SOL.</b> With a real wallet, a farm-level upgrade is $10 of SOL at the live SOL price, routed through the LP-phase split below, with no referral cut. (The no-wallet demo charges pretend $GREEN instead.)</div>
+
+    <p>Levelling up raises the <em>cap</em> on every paid garden tier (see §2's table) — it never grants a plot outright beyond the free starter allotment, and never grants extra pack allowance beyond the daily-limit tables in §5 (which are themselves keyed off farm level).</p>
+
+    <h3>Where SOL actually goes</h3>
+    <p>SOL paid for farm entry, upgrades, and plots routes through the LP-phase table, based on <strong>total pool depth</strong>, not market cap. (PRIMO and Raffle tickets bought with SOL go 100% to the treasury instead.)</p>
+    <div class="twrap"><table>
+      <tr><th>Pool depth</th><th>Routing</th></tr>
+      <tr><td>Under $25,000</td><td>100% to LP depth</td></tr>
+      <tr><td>$25,000 – $100,000</td><td>75% LP / 25% treasury</td></tr>
+      <tr><td>$100,000+</td><td>50% LP / 50% treasury</td></tr>
+    </table></div>
+    <p>Early on, every dollar goes to deepening the pool, since a thin pool is what lets a single large buy move the price several times over. During this launch phase the liquidity share goes to the project's liquidity wallet, which adds it to the pool by hand, in the open on chain. $GREEN-paid purchases never touch this table at all — those tokens are simply burned.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 9. REFERRALS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s9">
+    <div class="sec-eyebrow">System 09</div>
+    <h2>The Referral System</h2>
+
+    <h3>The math — 3 levels, then it stops</h3>
+    <p>If you were referred, every claim (harvest pots included, since they pay into your claimable) and every <strong>pack bought with $GREEN</strong> carves off <strong>4.01% total</strong> — split <strong>3% direct referrer / 1% their referrer / 0.01% one level further</strong> — and the walk stops dead there. A 4th-level ancestor gets nothing, ever.</p>
+
+    <div class="tip"><b>Whose pocket the cut comes out of.</b> The cut is charged against <em>your own</em> payout, only if <em>you</em> were referred — never a tax on the shared emissions pool, and never anything taken from a player with no referrer. If nobody referred you, every claim and harvest pays you the full gross amount.</div>
+
+    <h3>What's exempt — and it's not a uniform rule</h3>
+    <table>
+      <tr><th>Carries the 4.01% cut (only if you have a referrer)</th><th>Never carries it, referrer or not</th></tr>
+      <tr><td>Claiming your farmed $GREEN</td><td>Breeding (100% burn, always)</td></tr>
+      <tr><td>Harvest pots (they pay into your claimable, so the cut is taken when you claim)</td><td>Farm-level upgrades</td></tr>
+      <tr><td>Buying a Seed, Mystery, or Boost Pack with $GREEN</td><td>Garden plot / Toxic Area purchases</td></tr>
+      <tr><td></td><td>PRIMO Pack (paid in SOL, 100% to treasury)</td></tr>
+      <tr><td></td><td>Master Pass</td></tr>
+      <tr><td></td><td>Season Pass Premium (switched off)</td></tr>
+      <tr><td></td><td>Simple Farmer Raffle tickets</td></tr>
+      <tr><td></td><td>GLG Lottery tickets</td></tr>
+      <tr><td></td><td>Marketplace fees and sales (a completely separate 10% fee)</td></tr>
+    </table>
+
+    <h3>How a referrer relationship gets established</h3>
+    <p>The code you type, pick from roulette, or arrive with in an invite link is checked against the server when you mint — it must belong to a real player with a farm, or the mint is refused. That relationship is then permanent. Activation (the moment your referrer's count goes up) happens at real farm-mint time, whether the farm was paid for or redeemed from a Gift-a-Farm code.</p>
+
+    <h3>The bootstrap chain</h3>
+    <p>Five seeded codes exist purely so the earliest real players never hit a dead end walking 3 levels up: <code>SFROOT1 (burn seed) ← SFROOT2 (dev seed) ← SFROOT3 ← SFROOT4 ← SFROOT5</code>. A share that walks all the way up to SFROOT1 is <strong>genuinely burned</strong>, not paid to anyone. SFROOT1 and SFROOT2 never appear on the referral roulette.</p>
+
+    <h3>The real backend — genuinely live, not just designed</h3>
+    <p>Unlike the roulette candidates, the actual crediting mechanism is a real, deployed Supabase backend (its own schema, isolated from every other GLG game's referral graph) with edge functions that link a wallet to a permanent account, record who referred them, and fire activation — the one moment that actually credits the referrer — at real farm-mint time. Every backend call fails silently, so a network hiccup never blocks a mint or a spend; the game just falls back to local-only numbers until the next successful sync. Referral earnings land in a completely separate pot from your own farmed balance (claimed via its own button, its own atomic server-side claim), specifically so nothing that could ever touch your farm balance can ever reach it.</p>
+
+    <div class="tip sim">A dev-tools-gated "simulate a friend joining" test button exists for QA (My Stuff → Invite, hidden from a production build). It credits a purely local number that the real backend correctly refuses to pay out on Claim — a genuine safety property, but a strange thing to watch happen if you don't already know it's a test-only tool.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 10. SEASON PASS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s10">
+    <div class="sec-eyebrow">System 10</div>
+    <h2>Daily Check-in &amp; Welcome Tasks</h2>
+    <h3>📅 Daily Check-in</h3>
+    <p>A box at the top of the Farm page: <strong>🎁 Claim daily prize</strong> with today's prize beside it, and <strong>📆 Check Progress</strong> for the 28-day card. Each claim ticks the next box; one claim per game day (UTC midnight, the same reset as pack limits). No streaks — missed days cost nothing — and after day 28 it starts over. A farm is required. The server decides the day and the prize; two claims at the same instant give exactly one prize.</p>
+    <div class="twrap"><table>
+      <tr><th>Days</th><th>Prize</th></tr>
+      <tr><td>1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 18, 19, 20</td><td class="mono">2 raffle tickets</td></tr>
+      <tr><td>22, 23, 25, 26, 27</td><td class="mono">3 raffle tickets</td></tr>
+      <tr><td>3, 10, 17, 24</td><td>✨ Boost Pack</td></tr>
+      <tr><td>7</td><td>🌱 Seed Pack</td></tr>
+      <tr><td>14, 21</td><td>❓ Mystery Pack</td></tr>
+      <tr><td>28</td><td>📦 PRIMO Pack</td></tr>
+    </table></div>
+    <p>Prizes are admin-editable (Admin → 📅 Check-in); the in-game calendar always shows the current ones.</p>
+    <h3>🌱 Welcome Tasks</h3>
+    <p>A one-time onboarding ladder (My Profile → 🌱 Welcome Tasks). One-time actions — mint your farm (20), plant your first card (15), plant multiple at once (15), harvest your first ready plant (20), Harvest All on 2+ (20), apply a boost (20), list something (20), share your invite code (15), buy a Seed Pack (50) and a Mystery Pack (50) — earn points; every 35 points unlocks a prize: <strong>Mystery Pack, 5 raffle tickets, Boost Pack, 10 raffle tickets, Seed Pack</strong> (175 points for all five). Each prize row shows its own progress and a Claim button when ready.</p>
+    <div class="tip sim">The <strong>Season Pass</strong> (12-tier Free track and the $4.99 Premium track) is <strong>switched off</strong> as of 27 Nov 2026 — hidden in the game and closed on the server. Welcome Tasks and the Daily Check-in are the free ways to earn packs and tickets.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 11. SIMPLE FARMER RAFFLE -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s11">
+    <div class="sec-eyebrow">System 11</div>
+    <h2>Simple Farmer Raffle</h2>
+
+    <p>Three pools — Daily, Weekly, Monthly — each entirely funded by GLG/treasury, never by other players' antes. You get one universal <strong>Raffle Ticket</strong> from the Daily Check-in or Welcome Tasks, or buy one for <strong>$0.25</strong> (pay in $GREEN, burned 100%, or SOL, 100% to treasury), then spend tickets entering whichever pool you like. More tickets in a pool improve your odds proportionally; a weighted random draw picks the winner when the pool's clock hits zero. Current prizes: Daily 1× Mystery Pack · Weekly 1× PRIMO Pack · Monthly 3× PRIMO Pack — an admin sets them, and a pool's prize can be $GREEN, packs, or named crop cards.</p>
+
+    <div class="tip">With a wallet, your tickets, entries and wins are saved on the server, draws run automatically on the server, and prizes land in Open Now. Simple Farmer's raffle is its own — it never shares pools with GREEN LIFE's or Mother Lode's. Easy to confuse with the GLG Lottery below; the naming is deliberately different for exactly this reason.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 12. GLG LOTTERY -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s12">
+    <div class="sec-eyebrow">System 12</div>
+    <h2>GLG Lottery</h2>
+
+    <p>Four standing pools, genuinely <strong>shared across every live GLG game</strong> — a ticket bought here and a ticket bought in GREEN LIFE or Mother Lode land in the exact same pool:</p>
+    <div class="twrap"><table>
+      <tr><th>Pool</th><th>Ticket price</th><th>Period</th></tr>
+      <tr><td>🎟️ Daily $GREEN</td><td class="mono">$0.10</td><td class="mono">24h</td></tr>
+      <tr><td>🎫 Weekly $GREEN</td><td class="mono">$0.25</td><td class="mono">7 days</td></tr>
+      <tr><td>◎ Daily SOL</td><td class="mono">0.005 SOL</td><td class="mono">24h</td></tr>
+      <tr><td>💎 Weekly SOL</td><td class="mono">0.015 SOL</td><td class="mono">7 days</td></tr>
+    </table></div>
+    <p>This is a real, player-funded wager pool — more tickets held, better odds, a weighted draw takes the whole pot when the round ends. A flat <strong>5% fee goes entirely to treasury</strong> (no burn split — deliberate, it funds future giveaways), unlike almost everything else in this game's fee structure.</p>
+
+    <div class="tip"><b>Real tickets, real draw, real payout.</b> Each ticket is one payment from your own wallet — the pot share to the lottery's pot wallet and the 5% to the treasury — checked on chain before the ticket counts. The draw runs on the GLG server when the clock hits zero, and the winner is paid from the pot wallet automatically.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 13. MASTER PASS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s13">
+    <div class="sec-eyebrow">System 13</div>
+    <h2>GLG Master Pass</h2>
+
+    <p>A <strong>cross-game, non-transferable, one-per-wallet-for-life</strong> pass, shared across all three live GLG games from one server-side counter. It replaced an earlier tradeable-NFT design specifically because non-transferability kills any resale/speculation angle.</p>
+
+    <h3>Pricing — rises with sales, capped at $100</h3>
+    <p>Starts at <strong>$25</strong>, rises <strong>+$5 every 100 sold</strong>, and stops at <strong>$100</strong> — every pass after that costs the same $100. There's no supply cap: it's one per wallet, each with its own serial number, and the earlier you buy, the less you pay. Paid 100% in SOL, all to the project treasury.</p>
+
+    <h3>Perks</h3>
+    <ul>
+      <li>Bonus packs, reviewed by hand and sent out (not on a set schedule) across the GLG games you play — the more GLG games you're active in, the more that counts.</li>
+      <li>The founder board channel — off-game community access.</li>
+      <li>Early access to special deals, new features and avatars.</li>
+      <li>A permanent Master Pass badge on your profile in every GLG game.</li>
+    </ul>
+
+    <div class="tip"><b>Bonus packs are hand-picked.</b> The team sees every real pass holder and sends bonus packs by hand — the pass says so itself. It's a supporter pass with real perks, not an income product: it doesn't pay a yield and it isn't a share of anything.</div>
+
+    <p>Buying one, and the price/serial you get, is genuinely backed by a real cross-game Supabase table — not a local simulation. Every purchase gets a real serial number, and a fresh price check happens right before your sign sheet shows, since the shared counter can move between other players' purchases and your own tap.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 14. MY STUFF / OPEN NOW -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s14">
+    <div class="sec-eyebrow">System 14</div>
+    <h2>My Stuff &amp; Open Now</h2>
+
+    <p>Anything handed to you outside a purchase's own instant reveal — a harvest-bonus pack, an event drop, a support grant, a Daily Check-in or Welcome Tasks prize — lands sealed in <strong>My Stuff → Open Now</strong> rather than firing a cinematic at a screen you might not be watching. It sits there, tap to open (or Open All for the whole batch), rolling through the exact same odds table the pack would use if bought directly.</p>
+
+    <div class="tip"><b>The no-sell rule, and why it's structural, not just a UI restriction.</b> A sealed item in Open Now is stored in a completely separate data structure from your regular inventory — every marketplace listing path only ever reads from inventory, so a pending pack is <strong>literally impossible to list</strong> while sealed, not just discouraged from it. This preserves a property the whole game relies on: there is no such thing as an unopened-pack item you can flip for tokens anywhere in Simple Farmer.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 15. WORLD RANKINGS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s15">
+    <div class="sec-eyebrow">System 15</div>
+    <h2>World Rankings</h2>
+
+    <p>Six leaderboard categories, each with a permanent lifetime board (always live) plus an optional event-scoped board an admin can start/reset independently per category — several can run at once.</p>
+    <div class="twrap"><table>
+      <tr><th>Board</th><th>Tracks</th></tr>
+      <tr><td>🏆 Farm Power</td><td>Total power across every plot, right now</td></tr>
+      <tr><td>💰 Lifetime Harvest</td><td>Total $GREEN ever claimed (your on-chain total)</td></tr>
+      <tr><td>🧬 Breeding Legacy</td><td>Total breeds completed</td></tr>
+      <tr><td>💎 Rarest Collection</td><td>Epic + Legendary cards currently owned</td></tr>
+      <tr><td>🤝 Top Recruiter</td><td>Referred players who actually activated a farm</td></tr>
+      <tr><td>🏪 Market Mogul</td><td>Total SOL earned from marketplace sales</td></tr>
+    </table></div>
+
+    <div class="tip">With a wallet, <strong>every board ranks every real Simple Farmer farm</strong>, server-side, on the same definition as your own number. An admin event resets a board's counter to zero for everyone at the same instant (your lifetime total keeps counting underneath), so a new player and a veteran start an event even.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 16. SIM_FLAGS -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s16">
+    <div class="sec-eyebrow">System 16</div>
+    <h2>Wallet vs. Demo — What the Demo Fakes</h2>
+    <p>With a wallet connected, <strong>nothing in Simple Farmer is simulated</strong> — every system in this guide is real. The game keeps one always-current list of what the <strong>no-wallet practice demo</strong> fakes instead, so you can try the game without spending anything:</p>
+    <div class="twrap"><table>
+      <tr><th>In the demo only</th><th>With a wallet</th></tr>
+      <tr><td>Balances, payments and signatures are local to your browser.</td><td>Every payment is a real Solana transaction you approve in your wallet.</td></tr>
+      <tr><td>Your farm lives in this browser; a refresh resets it.</td><td>Farm, cards, plants, market, referrals, check-in, Welcome Tasks and raffle are saved on the server.</td></tr>
+      <tr><td>The market shows invented sellers, and your listings "sell" on a dice roll.</td><td>Real player-to-player market; a listing sells only when a real buyer pays (90/5/5 in one transaction).</td></tr>
+      <tr><td>Other players' power is a fixed number.</td><td>Your share uses the chain's real network total and the real pool.</td></tr>
+      <tr><td>The liquidity split runs against a pretend 120 SOL pool.</td><td>The split reads the real pool's depth from chain.</td></tr>
+      <tr><td>World Rankings show 10 made-up rivals; events start on your device.</td><td>Every real farm is ranked server-side; events start at one instant for everyone.</td></tr>
+    </table></div>
+    <p>The Season Pass is switched off (since 27 Nov 2026); Welcome Tasks and the Daily Check-in are the free ways to earn packs and tickets. Testing clock shortcuts are off — a game day is a real day, and upgrades take their real 2–5 days.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 17. QUICK REFERENCE -->
+  <!-- ============================================================ -->
+  <div class="sec" id="s17">
+    <div class="sec-eyebrow">System 17</div>
+    <h2>Quick-Reference Numbers</h2>
+
+    <h3>Core economy</h3>
+    <div class="pill-row">
+      <span class="pill pill-green">$GREEN = live market price</span>
+      <span class="pill pill-green">SOL = $72 (game constant)</span>
+      <span class="pill pill-gold">Farm entry = 0.25 SOL</span>
+      <span class="pill pill-cyan">Emissions pool = 200B $GREEN</span>
+      <span class="pill pill-cyan">Decay = 0.05%/day (cap 2%)</span>
+      <span class="pill pill-purple">70% instant / 30% pot</span>
+    </div>
+
+    <h3>Marketplace fee</h3>
+    <div class="pill-row">
+      <span class="pill pill-grey">10% total</span>
+      <span class="pill pill-grey">5% buyback-burn</span>
+      <span class="pill pill-grey">5% treasury</span>
+      <span class="pill pill-grey">7-day listings, no cancel</span>
+    </div>
+
+    <h3>Referral</h3>
+    <div class="pill-row">
+      <span class="pill pill-purple">4.01% total cut</span>
+      <span class="pill pill-purple">3% / 1% / 0.01%</span>
+      <span class="pill pill-purple">3 levels, then stops</span>
+    </div>
+
+    <h3>Death / penalty window</h3>
+    <div class="pill-row">
+      <span class="pill pill-gold">Under 73.3% of cycle = death</span>
+      <span class="pill pill-gold">73.3%–100% = 80%→0% penalty</span>
+      <span class="pill pill-green">100%+ = full pot</span>
+      <span class="pill pill-gold">Unharvested 7 days after 100% = death</span>
+    </div>
+
+    <h3>Farm progression</h3>
+    <div class="pill-row">
+      <span class="pill pill-cyan">Levels: $10 flat / level</span>
+      <span class="pill pill-cyan">Cooldowns: 2/3/4/5 days</span>
+      <span class="pill pill-cyan">Max Level 5, 51 total plots</span>
+    </div>
+
+    <h3>Breed</h3>
+    <div class="pill-row">
+      <span class="pill pill-purple">100% success · 2 cards → 1</span>
+      <span class="pill pill-purple">55/25/12/8 rarity table</span>
+      <span class="pill pill-purple">Same-rarity → 33% up-tier</span>
+      <span class="pill pill-purple">Always exactly 1 offspring</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    SIMPLE FARMER — PRO GAME GUIDE · Fact-checked against the live game and server on 28 Nov 2026 · Real with a wallet — see §16 for what the no-wallet demo fakes
+  </div>
+
+</div>
+</body>
+</html>
