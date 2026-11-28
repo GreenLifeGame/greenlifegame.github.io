@@ -1,0 +1,9 @@
+{
+  "name": "GREEN Shine Test",
+  "symbol": "GRNSHINE",
+  "description": "Devnet test of the animated $GREEN logo (GreenLifeGame). Not a real token.",
+  "image": "https://greenlifegame.com/token-test/green-shine.gif",
+  "external_url": "https://greenlifegame.com",
+  "properties": { "files": [ { "uri": "https://greenlifegame.com/token-test/green-shine.gif", "type": "image/gif" } ], "category": "image" },
+  "extensions": { "website": "https://greenlifegame.com", "twitter": "https://x.com/GreenLifeGame", "telegram": "https://t.me/GreenLifeGame" }
+}
