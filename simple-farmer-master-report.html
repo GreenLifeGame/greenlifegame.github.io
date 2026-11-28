@@ -249,7 +249,7 @@
       <li><b>Hosting:</b> Supabase upgraded to <b>Pro + Micro compute</b> (covers the one "Green Life Game" project, which holds every game's schema); the old, unused standalone "simple-farmer" project is paused.</li>
       <li><b>Launch pool plan (devnet-rehearsed):</b> one transaction creates the Raydium CLMM pool at $0.000001 with a <b>full-range</b> position (100M $GREEN + $100 of SOL, no price ceiling ever) and makes Cody's $300 first buy (≈75% of the pool, price ≈16×); Cody then adds the bought coins back by hand. Both positions are locked with <b>Raydium Burn &amp; Earn</b>, Fee Key NFT to Treasury. Rehearsed at 1/20 scale on devnet: the launch transaction fit in one transaction (1,159 / 1,232 bytes), took 75.0% of the pool, price 15.9×. green-liquidity and the range-guard keeper float are no longer needed for launch.</li>
       <li><b>Pack reveal:</b> card names no longer flash behind face-up cards during a multi-card deal — they all appear once the deal finishes.</li>
-      <li><b>Backend:</b> the GLG lottery runs in pot-wallet mode (switchable back to escrow); Simple Farmer launches in manual LP mode; polling cut to every 60 s (farm) / 30 s (balances), paused in hidden tabs.</li>
+      <li><b>Backend:</b> the GLG lottery runs in pot-wallet mode (switchable back to escrow); Simple Farmer LP is added automatically; polling cut to every 60 s (farm) / 30 s (balances), paused in hidden tabs.</li>
     </ul>
   </div>
 
