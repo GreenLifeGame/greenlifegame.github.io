@@ -136,8 +136,12 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
       <li><b>Season Pass switched off</b> (<code>SEASON_PASS_ON = false</code>; <code>season_config</code> free_on/prem_on = false). Welcome Tasks stay, redrawn as a prize ladder (35 pts/tier).</li>
       <li><b>Daily Check-in (new)</b> — <code>farmer.checkin_*</code> tables + <code>checkin_claim</code>: one prize per game day (UTC midnight), no streaks, 28-day cycle that restarts, farm required, advisory lock + row lock against double claims, anon access revoked. 28 prizes set from Cody's list (2–3 tickets most days, Boost Pack days 3/10/17/24, Seed day 7, Mystery days 14/21, PRIMO day 28); admin-editable in the 📅 Check-in tab. Proven by <code>contracts/devnet-client/test-checkin-live.mjs</code> (7/7).</li>
       <li><b>Admin free-packs counter</b> (<code>free_packs_stats</code>) on Overview: harvest bonus + check-in + raffle/lottery packs given away.</li>
+      <li><b>Entry is a flat 0.25 SOL</b> (<code>FARM_ENTRY_SOL</code>; was $25 pegged through SOL_USD). Gift a Farm 0.25 SOL / +0.05 SOL top-up. <code>SOL_USD</code> = 72 (was 100), matched by <code>farmer.game_config.sol_usd</code>; the buy-in and gift transaction builders and the farmer-buyin / farmer-gift-farm servers use the same fixed lamports. Proven live: a fresh devnet wallet paid exactly 250,000,000 lamports.</li>
       <li><b>Farm upgrades take real time:</b> <code>TESTING_FAST_COOLDOWN = false</code> — 2 / 3 / 4 / 5 days. No testing settings remain.</li>
       <li><b>Smaller:</b> raffle entry has a Confirm step; the lottery re-reads your tickets right after a buy; the Current Estimate ticks every second off the last chain read; polling cut to 60 s (farm) / 30 s (balances), paused in hidden tabs; Back on the invite screen clears retryable errors.</li>
+      <li><b>Hosting:</b> Supabase upgraded to <b>Pro + Micro compute</b> (covers the one "Green Life Game" project, which holds every game's schema); the old, unused standalone "simple-farmer" project is paused.</li>
+      <li><b>Launch pool plan (devnet-rehearsed):</b> one transaction creates the Raydium CLMM pool at $0.000001 with a <b>full-range</b> position (100M $GREEN + $100 of SOL, no price ceiling ever) and makes Cody's $300 first buy (≈75% of the pool, price ≈16×); Cody then adds the bought coins back by hand. Both positions are locked with <b>Raydium Burn &amp; Earn</b>, Fee Key NFT to Treasury. Rehearsed at 1/20 scale on devnet: the launch transaction fit in one transaction (1,159 / 1,232 bytes), took 75.0% of the pool, price 15.9×. green-liquidity and the range-guard keeper float are no longer needed for launch.</li>
+      <li><b>Pack reveal:</b> card names no longer flash behind face-up cards during a multi-card deal — they all appear once the deal finishes.</li>
       <li><b>Backend:</b> GLG lottery runs in pot-wallet mode (switchable back to escrow); Simple Farmer launches in manual LP mode; keepers on their own droplet.</li>
     </ul>
   </div>
@@ -146,7 +150,7 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
   <table>
     <tr><th>System</th><th>State</th><th>How it works</th></tr>
     <tr><td>Wallet + sign-in</td><td><span class="tag tag-real">REAL</span></td><td>Phantom (or any Wallet Standard wallet) connects; connecting is the login. Every payment is a real devnet transaction and the wallet's own popup is the confirm screen.</td></tr>
-    <tr><td>$25 farm entry</td><td><span class="tag tag-real">REAL</span></td><td>One transaction: the $5 $GREEN bonus is a real swap on the game's Raydium pool, the rest runs through the LP-phase split. Verified server-side by <code>farmer-buyin</code>; the SOL price it checks against is read from the server per request, so the game and the server can't disagree about what $25 is.</td></tr>
+    <tr><td>0.25 SOL farm entry</td><td><span class="tag tag-real">REAL</span></td><td>One transaction: the $5 $GREEN bonus is a real swap on the game's Raydium pool, the rest runs through the LP-phase split. Verified server-side by <code>farmer-buyin</code>; the SOL price it checks against is read from the server per request, so the game and the server can't disagree about the SOL price.</td></tr>
     <tr><td>Entry is invite-only</td><td><span class="tag tag-real">REAL</span></td><td>A new account needs a referral code from a player who owns a farm (or a bootstrap code). Enforced in <code>farmer-account-link</code> and again inside <code>farm_create</code>.</td></tr>
     <tr><td>Emissions + claims</td><td><span class="tag tag-real">REAL</span></td><td>Simple Farmer's own on-chain program <code>farmer-emissions</code> (one program for the whole game). 200B pool, 0.05%/day, 2%/day hard ceiling. Claims carve the 3% / 1% / 0.01% referral cut on chain. The pool behind "pool left" is the chain's own (vault minus what is already owed).</td></tr>
     <tr><td>Farm, plants, cards, packs, breeding, upgrades, slots</td><td><span class="tag tag-real">REAL</span></td><td>Server-side in Simple Farmer's own Supabase schema (<code>farmer</code>), behind <code>farmer-farm</code>. Packs and breeds roll on the server from one published odds table. Paid items take a 5-minute hold before the wallet opens, so two taps can't pay twice for one item.</td></tr>
@@ -234,7 +238,7 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
     <tr><td>Boost cards</td><td>5 total, one per rarity tier</td><td class="cite">farmer-constants.js:211-217</td></tr>
     <tr><td>Garden tiers</td><td>5 (1X / 2X / 5X / 10X / ☢️ Toxic 100X)</td><td class="cite">farmer-constants.js:245-259</td></tr>
     <tr><td>Farm levels</td><td>1–5, <code>MAX_FARM_LEVEL = 5</code></td><td class="cite">farmer-constants.js:272</td></tr>
-    <tr><td>Entry price</td><td>$25.00 (0.25 SOL at SOL_USD=100)</td><td class="cite">farmer-constants.js:273-274</td></tr>
+    <tr><td>Entry price</td><td>flat 0.25 SOL (since 2026-11-27; was $25 at SOL_USD=100)</td><td class="cite">farmer-constants.js:273-274</td></tr>
     <tr><td>Emissions pool</td><td>200,000,000,000 $GREEN, decaying 0.05%/day, hard-capped 2%/day forever</td><td class="cite">farmer-constants.js:90-105</td></tr>
     <tr><td>Referral cut</td><td>3% / 1% / 0.01% over 3 levels = 4.01% total, then stops</td><td class="cite">farmer-constants.js:735-736</td></tr>
     <tr><td>Marketplace fee</td><td>10% total → 90% seller / 5% burn / 5% treasury (design target)</td><td class="cite">farmer-constants.js:672-674</td></tr>
@@ -313,8 +317,8 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
   <h3>What a fresh mint actually grants</h3>
   <table>
     <tr><th>Item</th><th>Value</th><th>Citation</th></tr>
-    <tr><td>Entry cost</td><td>$25.00 = 0.25 SOL (SOL_USD=100)</td><td class="cite">farmer-constants.js:273-274</td></tr>
-    <tr><td>Starter $GREEN bonus</td><td>$5.00 → 500,000 $GREEN — comes OUT of the $25, not added on top</td><td class="cite">farmer-constants.js:291; farmer-game.jsx:652-653</td></tr>
+    <tr><td>Entry cost</td><td>flat 0.25 SOL (≈ $18 at SOL_USD=72)</td><td class="cite">farmer-constants.js:273-274</td></tr>
+    <tr><td>Starter $GREEN bonus</td><td>$5.00 → 500,000 $GREEN — comes OUT of the 0.25 SOL, not added on top</td><td class="cite">farmer-constants.js:291; farmer-game.jsx:652-653</td></tr>
     <tr><td>Free starting plots</td><td>10 total: 4(1X) + 3(2X) + 2(5X) + 1(10X) + 0(Toxic)</td><td class="cite">farmer-constants.js:246-255</td></tr>
     <tr><td>Welcome kit</td><td>Exactly 1 Seed Pack (<code>STARTER_PACKS</code>), auto-opens the instant the farm mints — nothing else, no pre-rolled cards, no boost</td><td class="cite">farmer-constants.js:275-292; farmer-game.jsx:673-686</td></tr>
     <tr><td>Pay-with</td><td>SOL, USDC, or USDT — stablecoins auto-swap to SOL in the same tx</td><td class="cite">farmer-constants.js:534-547</td></tr>
@@ -327,7 +331,7 @@ ul.tight li, ol.tight li{margin-bottom:6px;}
   </div>
 
   <h3>Free-farm claim path</h3>
-  <p><code>giftFarm(withSol)</code> lets any player buy a gift code for a friend ($25 plain, or $30 with a $5 SOL top-up). <code>checkClaimCode(raw)</code> validates against demo lists (<code>DEMO_CLAIM_CODES</code> = FREEFARM/GREENGIFT/WELCOME420, <code>DEMO_CLAIM_CODES_SOL</code> = FARM5SOL/GIFT5SOL), the player's own locally-generated codes, or admin marketing codes — <b>there is no shared/cross-device backend for these codes</b>, a code only redeems on the device that generated it, plus the fixed demo list. <code>claimFreeFarm(code, inviteCode)</code> calls <code>mintFarm(inviteCode, false)</code> — <code>paid=false</code>, so the LP/treasury credit above is correctly skipped. <span class="cite">farmer-game.jsx:749-816</span></p>
+  <p><code>giftFarm(withSol)</code> lets any player buy a gift code for a friend (0.25 SOL plain, or 0.30 SOL with a 0.05 SOL top-up). <code>checkClaimCode(raw)</code> validates against demo lists (<code>DEMO_CLAIM_CODES</code> = FREEFARM/GREENGIFT/WELCOME420, <code>DEMO_CLAIM_CODES_SOL</code> = FARM5SOL/GIFT5SOL), the player's own locally-generated codes, or admin marketing codes — <b>there is no shared/cross-device backend for these codes</b>, a code only redeems on the device that generated it, plus the fixed demo list. <code>claimFreeFarm(code, inviteCode)</code> calls <code>mintFarm(inviteCode, false)</code> — <code>paid=false</code>, so the LP/treasury credit above is correctly skipped. <span class="cite">farmer-game.jsx:749-816</span></p>
 </section>
 
 <!-- ============================================================ -->

@@ -230,7 +230,7 @@
     <div class="sec-num">01</div>
     <h2>Executive Summary</h2>
     <p class="lede">Simple Farmer is a Solana-themed play-to-earn crop-farming web game — the second title on the GreenLifeGame (GLG) platform, and deliberately the simpler/easier one. Where GREEN LIFE is a deep cannabis-farming economy with Mythical breeding, a 3D world, PvP games, tournaments, weapons/defend, clans and a 22,000-line codebase, Simple Farmer strips the same core shape (buy a farm, plant cards, earn a token, breed, trade, refer friends) down to fewer systems and a flatter, more approachable economy — fruits and vegetables instead of strains, a 5-tier rarity ladder with no Mythical ceiling, and an overhead SVG farm map instead of a walkable 3D room.</p>
-    <p><b>Current build status (2026-10-04):</b> the game runs two ways. <b>With a wallet connected</b>, it is real on Solana <b>devnet</b> — the landing screen says <i>"Connects your real Solana wallet (devnet). Every payment opens your wallet to approve — nothing moves without your signature."</i> The $25 buy-in, packs, plots, upgrades, Season Premium and raffle tickets are real payments; marketplace trades split 90/5/5 in one transaction; $GREEN is claimed on chain from Simple Farmer's own 200B pool with the 3% / 1% / 0.01% referral cut carved on chain; harvest pots are paid by a keeper service; and the farm, cards, market, referrals, Season Pass, raffle and support tickets live on a server, so they survive a refresh and work on any device. <b>Without a wallet</b>, the game is a local no-wallet demo: balances and payments are pretend and a refresh resets it. Game days are real days. The one testing tool kept on purpose is fast farm upgrades (20 seconds instead of days), to be turned off before mainnet. The game is <b>not on mainnet yet</b>. See §25 for the exact list of what is still demo-only, and §30 for how it became real.</p>
+    <p><b>Current build status (2026-10-04):</b> the game runs two ways. <b>With a wallet connected</b>, it is real on Solana <b>devnet</b> — the landing screen says <i>"Connects your real Solana wallet (devnet). Every payment opens your wallet to approve — nothing moves without your signature."</i> The 0.25 SOL buy-in, packs, plots, upgrades, Season Premium and raffle tickets are real payments; marketplace trades split 90/5/5 in one transaction; $GREEN is claimed on chain from Simple Farmer's own 200B pool with the 3% / 1% / 0.01% referral cut carved on chain; harvest pots are paid by a keeper service; and the farm, cards, market, referrals, Season Pass, raffle and support tickets live on a server, so they survive a refresh and work on any device. <b>Without a wallet</b>, the game is a local no-wallet demo: balances and payments are pretend and a refresh resets it. Game days are real days. The one testing tool kept on purpose is fast farm upgrades (20 seconds instead of days), to be turned off before mainnet. The game is <b>not on mainnet yet</b>. See §25 for the exact list of what is still demo-only, and §30 for how it became real.</p>
 
   <div class="callout" style="border-color:#ffd70088;background:#ffd70010">
     <b>📌 Updated 27 Nov 2026 — what changed today.</b> These rules are live on devnet and override anything older in this report:
@@ -241,9 +241,13 @@
       <li><b>Breeding always succeeds (100%).</b> Both parents are still used up — 2 cards in, 1 card out — and fees are unchanged. The gamble is the tier you land on; there is no more failed-breed boost.</li>
       <li><b>📅 Daily Check-in (new).</b> Farm page: claim one prize per game day (UTC midnight reset), no streaks, 28-day card that restarts. Prizes: 2 raffle tickets most days in weeks 1–3, 3 tickets in week 4, a Boost Pack every day 3/10/17/24, and Seed (day 7) · Mystery (days 14, 21) · PRIMO (day 28).</li>
       <li><b>Season Pass is switched off</b> (free and paid). <b>Welcome Tasks stay</b>, now shown as a prize ladder: 35 points per tier — Mystery Pack, 5 tickets, Boost Pack, 10 tickets, Seed Pack.</li>
+      <li><b>Farm entry is a flat 0.25 SOL</b> (≈ $18 at today's SOL price; was $25). Gift a Farm is 0.25 SOL, or 0.30 SOL with the 0.05 SOL top-up. Every new farm still gets $5 of $GREEN. The game now prices SOL at <b>$72</b> (was $100), so dollar prices paid in SOL convert at $72 — older "$25" or "$100/SOL" mentions below are superseded.</li>
       <li><b>Farm upgrades take their real time:</b> 2 / 3 / 4 / 5 days for levels 2–5 (the 20-second testing timer is gone).</li>
       <li>Smaller fixes: raffle entry has a Confirm step; the lottery shows your ticket right after you buy; the Current Estimate ticks every second; clearer invite and payment screens.</li>
       <li><b>Admin:</b> a new 📅 Check-in tab edits the 28 prizes (each save signs); Overview shows a free-packs counter (harvest bonus packs + check-in packs + raffle/lottery packs given away).</li>
+      <li><b>Hosting:</b> Supabase upgraded to <b>Pro + Micro compute</b> (covers the one "Green Life Game" project, which holds every game's schema); the old, unused standalone "simple-farmer" project is paused.</li>
+      <li><b>Launch pool plan (devnet-rehearsed):</b> one transaction creates the Raydium CLMM pool at $0.000001 with a <b>full-range</b> position (100M $GREEN + $100 of SOL, no price ceiling ever) and makes Cody's $300 first buy (≈75% of the pool, price ≈16×); Cody then adds the bought coins back by hand. Both positions are locked with <b>Raydium Burn &amp; Earn</b>, Fee Key NFT to Treasury. Rehearsed at 1/20 scale on devnet: the launch transaction fit in one transaction (1,159 / 1,232 bytes), took 75.0% of the pool, price 15.9×. green-liquidity and the range-guard keeper float are no longer needed for launch.</li>
+      <li><b>Pack reveal:</b> card names no longer flash behind face-up cards during a multi-card deal — they all appear once the deal finishes.</li>
       <li><b>Backend:</b> the GLG lottery runs in pot-wallet mode (switchable back to escrow); Simple Farmer launches in manual LP mode; polling cut to every 60 s (farm) / 30 s (balances), paused in hidden tabs.</li>
     </ul>
   </div>
@@ -252,7 +256,7 @@
     <div class="flow">
       <span>Connect wallet (real on devnet; no wallet = demo)</span><span class="arrow">→</span>
       <span>Invite code (roulette matches you if you have none)</span><span class="arrow">→</span>
-      <span>$25 buy-in (SOL with a real wallet; SOL/USDC/USDT in the demo)</span><span class="arrow">→</span>
+      <span>0.25 SOL buy-in (SOL with a real wallet; SOL/USDC/USDT in the demo)</span><span class="arrow">→</span>
       <span>Farm mints + $5 $GREEN bonus + 1 Starter Pack auto-opens</span><span class="arrow">→</span>
       <span>Plant &amp; earn every second</span><span class="arrow">→</span>
       <span>Rip packs / crossbreed / boost</span><span class="arrow">→</span>
@@ -364,7 +368,7 @@
     <h3>The "How to Play" modal — 7 steps, every number read live</h3>
     <p>Every figure in this modal is computed from the actual live constants at render time (never hand-typed) specifically so it can never drift from what the game really charges — though the source itself documents that this exact promise was still caught failing once (a hardcoded currency label slipped through the 2026-08-24 audit; see §26).</p>
     <div class="stepper">
-      <div class="step"><div class="step-title">1 · Connect &amp; enter</div><div class="step-body">Connect a wallet, enter an invite code, pay the $25.00 entry to mint your Level 1 farm. It opens itself right away.</div></div>
+      <div class="step"><div class="step-title">1 · Connect &amp; enter</div><div class="step-body">Connect a wallet, enter an invite code, pay the 0.25 SOL entry to mint your Level 1 farm. It opens itself right away.</div></div>
       <div class="step"><div class="step-title">2 · Plant &amp; earn every second</div><div class="step-body">70% of your farmed $GREEN streams the instant it's earned; the other 30% holds in a pot that only pays out at harvest.</div></div>
       <div class="step"><div class="step-title">3 · Rip packs</div><div class="step-body">Seed $1.50 · Mystery $1.00 · Boost $0.50 (all $GREEN today) — at the live price and currency, whatever they're currently set to. No daily limit on any of them.</div></div>
       <div class="step"><div class="step-title">4 · Upgrade</div><div class="step-body">Spend $GREEN to level your farm (Lv2–5, $10.00 flat each): more garden plots, higher pack limits. Each level has its own build-time cooldown.</div></div>
@@ -394,8 +398,8 @@
     <p>Everything about what you get, what it costs, and how you pay lives here exclusively.</p>
     <table>
       <tr><th>Item</th><th>Value</th></tr>
-      <tr><td>Entry price</td><td class="num">$25.00 USD = 0.25 SOL (at SOL_USD = 100)</td></tr>
-      <tr><td>Starter $GREEN bonus</td><td class="num">$5.00 → 500,000 $GREEN (comes out of the $25, not added on top)</td></tr>
+      <tr><td>Entry price</td><td class="num">flat 0.25 SOL (≈ $18 at SOL_USD = 72; was $25 until 2026-11-27)</td></tr>
+      <tr><td>Starter $GREEN bonus</td><td class="num">$5.00 → 500,000 $GREEN (comes out of the 0.25 SOL, not added on top)</td></tr>
       <tr><td>Welcome kit contents</td><td>Farm Level 1 + exactly 1 Starter Pack — <i>nothing else.</i> "Nothing here promises a starter boost or pre-rolled cards."</td></tr>
       <tr><td>Free starting plots</td><td class="num">10 total — 4 (1X) + 3 (2X) + 2 (5X) + 1 (10X) + 0 (Toxic) — summed live off the garden tier table</td></tr>
       <tr><td>Pay-with options</td><td>With a real wallet: SOL only (USDC/USDT can't settle on devnet). In the no-wallet demo: SOL, USDC, or USDT</td></tr>
@@ -409,7 +413,7 @@
       <tr><td>$100,000+</td><td class="num">50% Liquidity Pool · 50% Treasury</td></tr>
     </table>
     <p>Bottom disclosure, exact. With a wallet: <i>"Real devnet payment — your wallet shows the exact transaction before you approve it. Your referral code is recorded on the server."</i> In the no-wallet demo: <i>"Simulated build — no real SOL leaves any wallet, and the code you use is stored locally."</i></p>
-    <p>With a real wallet the $25 is a real devnet transaction: the $5 $GREEN bonus is a real swap on the shared pool, the rest routes to the liquidity pool by the table above, and the server then creates the farm and opens the Starter Pack. The 500,000 figure above is the demo's fixed-price amount; a real buy-in gets whatever $5 buys at the live pool price.</p>
+    <p>With a real wallet the 0.25 SOL is a real devnet transaction: the $5 $GREEN bonus is a real swap on the shared pool, the rest routes to the liquidity pool by the table above, and the server then creates the farm and opens the Starter Pack. The 500,000 figure above is the demo's fixed-price amount; a real buy-in gets whatever $5 buys at the live pool price.</p>
   </section>
 
   <!-- 05 -->
@@ -980,8 +984,8 @@
     <h3>Gift-a-Farm — always on, never gated</h3>
     <table>
       <tr><th>Product</th><th>Price</th><th>Grants</th></tr>
-      <tr><td>🎁 Gift a Farm</td><td class="num">$25.00</td><td>Free Level 1 farm + $5.00 $GREEN</td></tr>
-      <tr><td>🎁 Gift a Farm + SOL</td><td class="num">$30.00</td><td>Free Level 1 farm + $5.00 $GREEN + $5.00 SOL</td></tr>
+      <tr><td>🎁 Gift a Farm</td><td class="num">0.25 SOL</td><td>Free Level 1 farm + $5.00 $GREEN</td></tr>
+      <tr><td>🎁 Gift a Farm + SOL</td><td class="num">0.30 SOL</td><td>Free Level 1 farm + $5.00 $GREEN + 0.05 SOL</td></tr>
     </table>
     <p>The +SOL version is framed for someone new to web3 — "real spending money to play with while they learn the swap widget." Gasless claiming means either version redeems on a zero-SOL wallet regardless. Codes are generated in the format <code>GIFT-XXXX-XX</code>. <b>Always available, regardless of the credit-card on/off switch below</b> — a locked rule carried over unchanged from GREEN LIFE.</p>
 
@@ -1195,13 +1199,13 @@
     <h3>Every purchase, where its money goes (Cody's 2026-08-31 buy sheet)</h3>
     <table>
       <tr><th>Purchase</th><th>$GREEN path</th><th>SOL/USDC/USDT path</th></tr>
-      <tr><td>Mint Farm ($25)</td><td colspan="2">$5 is a real market-buy of $GREEN for the player (bought before the remainder is routed, never a hardcoded "$20" — derived by subtraction so it self-corrects if the split ever changes); the true remainder → LP curve.</td></tr>
+      <tr><td>Mint Farm (0.25 SOL)</td><td colspan="2">$5 is a real market-buy of $GREEN for the player (bought before the remainder is routed, never a hardcoded "$20" — derived by subtraction so it self-corrects if the split ever changes); the true remainder → LP curve.</td></tr>
       <tr><td>Gift-a-Farm</td><td colspan="2">Same shape as Mint Farm: the $5 $GREEN (+ $5 SOL for the paid tier) the redeemer gets at claim time is bought/set aside at PURCHASE time, excluded from the split; only the true remainder → LP curve. (Not a literal separate escrow ledger — "escrowed" here means price-locked at purchase, same as the code's own long-standing comment already said; the redeemer gets it via the same unconditional bonus grant every mint gets.)</td></tr>
       <tr><td>Pack Buying (Seed/Mystery/Boost)</td><td>Referral cut off top → burn remainder</td><td>Referral cut off top (converted to $GREEN) → remainder → LP curve</td></tr>
       <tr><td>PRIMO Pack</td><td class="num" colspan="2"><b>SOL-only by default</b> — referral cut off top (converted to $GREEN) → remainder → <b>treasury</b> (not the LP curve — the one pack that routes differently). Briefly shipped as "(All Payments)" per an earlier read of Cody's buy sheet, reverted 2026-08-31 when Cody corrected it live: PRIMO isn't buyable in $GREEN. Still admin-adjustable via the Items tab's per-item currency picker (unchanged, was never new) if that's ever wanted later — only the shipped default reverted.</td></tr>
       <tr><td>Farm Level Upgrade</td><td>Burn 100%, no cut</td><td>100% → LP curve, no cut</td></tr>
       <tr><td>Plot Upgrades (garden slots)</td><td>Burn 100%, no cut</td><td>100% → LP curve, no cut</td></tr>
-      <tr><td>Toxic Garden Unlock (100× tier)</td><td>Burn 100%, no cut — <b>default currency</b> ($25-equivalent, same price as the existing 0.25 SOL)</td><td>100% → LP curve, no cut</td></tr>
+      <tr><td>Toxic Garden Unlock (100× tier)</td><td>Burn 100%, no cut — <b>default currency</b> (0.25 SOL converted at SOL_USD — ≈ $18 of $GREEN at $72)</td><td>100% → LP curve, no cut</td></tr>
       <tr><td>Season Pass Premium (switched off)</td><td>Burn 100%, no cut</td><td>100% → treasury, no LP credit</td></tr>
       <tr><td>GLG Master Pass</td><td class="num">Not built — see the open item below</td><td>100% → treasury, no LP credit</td></tr>
       <tr><td>Simple Farmer Raffle Tickets</td><td>Burn 100%, no cut</td><td>100% → treasury, no LP credit</td></tr>
@@ -1244,9 +1248,9 @@
     <h3>Onboarding &amp; entry</h3>
     <table>
       <tr><th>Constant</th><th>Value</th></tr>
-      <tr><td><code>FARM_ENTRY_USD</code></td><td class="num">$25.00</td></tr>
+      <tr><td><code>FARM_ENTRY_SOL</code></td><td class="num">0.25 (flat, since 2026-11-27; FARM_ENTRY_USD is derived = $18)</td></tr>
       <tr><td><code>FARM_ENTRY_SOL</code></td><td class="num">25 / 100 = 0.25 SOL</td></tr>
-      <tr><td><code>SOL_USD</code></td><td class="num">100</td></tr>
+      <tr><td><code>SOL_USD</code></td><td class="num">72 (since 2026-11-27, was 100; must match farmer.game_config.sol_usd)</td></tr>
       <tr><td><code>GREEN_USD</code></td><td class="num">0.00001</td></tr>
       <tr><td><code>STARTER_GREEN_USD</code></td><td class="num">$5.00 → 500,000 $GREEN</td></tr>
       <tr><td><code>STARTER_PACKS</code></td><td>1× Starter Pack, auto-opened</td></tr>
@@ -1336,7 +1340,7 @@
       <tr><th>Constant</th><th>Value</th></tr>
       <tr><td><code>REF_RATES</code></td><td class="num">[3, 1, 0.01]</td></tr>
       <tr><td><code>REF_CHAIN_TOTAL_PCT</code></td><td class="num">4.01%</td></tr>
-      <tr><td><code>GIFT_FARM_USD</code></td><td class="num">$25.00</td></tr>
+      <tr><td><code>GIFT_FARM_SOL</code> / <code>GIFT_SOL_BONUS_SOL</code></td><td class="num">0.25 / 0.05 SOL (since 2026-11-27)</td></tr>
       <tr><td><code>GIFT_SOL_BONUS_USD</code></td><td class="num">$5.00</td></tr>
       <tr><td><code>GREEN_GIFTCARD_DENOMS</code></td><td class="num">$5 / $10 / $25 / $100</td></tr>
     </table>
@@ -1602,7 +1606,7 @@
     <table>
       <tr><th>System</th><th>What happens</th></tr>
       <tr><td>Wallet &amp; login</td><td>Real wallet connect; connecting is the login. Every payment opens the wallet to approve it.</td></tr>
-      <tr><td>Entry</td><td>Invite-only: the code must belong to a player with a farm or a bootstrap seed — no code, no account. $25 buy-in (0.25 SOL at $100/SOL), with a real $5 $GREEN bonus swap and the rest routed to the liquidity pool.</td></tr>
+      <tr><td>Entry</td><td>Invite-only: the code must belong to a player with a farm or a bootstrap seed — no code, no account. 0.25 SOL buy-in (flat; ≈ $18 at $72/SOL), with a real $5 $GREEN bonus swap and the rest routed to the liquidity pool.</td></tr>
       <tr><td>Farming</td><td>Plants, harvests, boosts and packs run on the server. Game days are real days.</td></tr>
       <tr><td>Earning</td><td>$GREEN claimed on chain from the 200B pool; harvest pots paid by the keeper; referral cut carved on chain; referrers collect their own pot on chain.</td></tr>
       <tr><td>Purchases</td><td>Packs, plots, farm upgrades, Season Premium and raffle tickets are real payments; $GREEN spends are really burned (packs pay referrers first).</td></tr>
