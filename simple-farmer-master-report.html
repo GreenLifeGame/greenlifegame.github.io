@@ -241,6 +241,7 @@
       <li><b>Breeding always succeeds (100%).</b> Both parents are still used up — 2 cards in, 1 card out — and fees are unchanged. The gamble is the tier you land on; there is no more failed-breed boost.</li>
       <li><b>📅 Daily Check-in (new).</b> Farm page: claim one prize per game day (UTC midnight reset), no streaks, 28-day card that restarts. Prizes: 2 raffle tickets most days in weeks 1–3, 3 tickets in week 4, a Boost Pack every day 3/10/17/24, and Seed (day 7) · Mystery (days 14, 21) · PRIMO (day 28).</li>
       <li><b>Season Pass is switched off</b> (free and paid). <b>Welcome Tasks stay</b>, now shown as a prize ladder: 35 points per tier — Mystery Pack, 5 tickets, Boost Pack, 10 tickets, Seed Pack.</li>
+      <li><b>Daily pack limits are flat at every farm level:</b> 25 Seed, 15 Mystery, 5 Boost (Boost had no limit before), 1 PRIMO. Was Seed/Mystery 25–50 and PRIMO 1–5 by farm level.</li>
       <li><b>Farm entry is a flat 0.25 SOL</b> (≈ $18 at today's SOL price; was $25). Gift a Farm is 0.25 SOL, or 0.30 SOL with the 0.05 SOL top-up. Every new farm still gets $5 of $GREEN. The game now prices SOL at <b>$72</b> (was $100), so dollar prices paid in SOL convert at $72 — older "$25" or "$100/SOL" mentions below are superseded.</li>
       <li><b>Farm upgrades take their real time:</b> 2 / 3 / 4 / 5 days for levels 2–5 (the 20-second testing timer is gone).</li>
       <li>Smaller fixes: raffle entry has a Confirm step; the lottery shows your ticket right after you buy; the Current Estimate ticks every second; clearer invite and payment screens.</li>
@@ -645,12 +646,12 @@
     <p class="lede"><b>One card per pack, always</b> — Cody, 2026-08-18: <i>"buying a seed and boost pack only get 1 card per pack."</i> Every ordinary pull is a single clean moment, and it makes the tier odds mean exactly what they say (0.5% Legendary is 0.5% per pack, not per card in a bundle). <b>Seed Pack and Mystery Pack are now level-scaled daily caps, matching GREEN LIFE's own scale (2026-08-27)</b> — Cody: "make sure simple farmer has the same scale for the plant, boost, mystyer pack." They had been running fully uncapped; only Boost Pack keeps no daily limit, the same deliberate exception GREEN LIFE's Booster Pack has.</p>
     <table>
       <tr><th>Pack id</th><th>Name</th><th>Cards</th><th>Roll</th><th>Daily cap</th></tr>
-      <tr><td class="num">plant</td><td>🌱 Seed Pack</td><td class="num">1</td><td>Always a crop card, full tier odds</td><td class="num">25–50, by farm level (<code>PACK_LIMIT_BY_LEVEL</code>)</td></tr>
-      <tr><td class="num">boost</td><td>✨ Boost Pack</td><td class="num">1</td><td>Always a boost card, full tier odds</td><td>None — the one pack left uncapped</td></tr>
-      <tr><td class="num">mystery</td><td>❓ Mystery Pack</td><td class="num">1</td><td>60% boost / 40% crop, then normal tier odds</td><td class="num">25–50, by farm level, on PAID purchases only — the free daily pull is a separate uncapped clock</td></tr>
+      <tr><td class="num">plant</td><td>🌱 Seed Pack</td><td class="num">1</td><td>Always a crop card, full tier odds</td><td class="num">25 a day (flat since 2026-11-27, <code>PACK_DAILY_LIMIT</code>)</td></tr>
+      <tr><td class="num">boost</td><td>✨ Boost Pack</td><td class="num">1</td><td>Always a boost card, full tier odds</td><td class="num">5 a day (flat since 2026-11-27 — was uncapped)</td></tr>
+      <tr><td class="num">mystery</td><td>❓ Mystery Pack</td><td class="num">1</td><td>60% boost / 40% crop, then normal tier odds</td><td class="num">15 a day (flat since 2026-11-27), on PAID purchases only — the free daily pull is a separate uncapped clock</td></tr>
       <tr><td class="num">starter</td><td>🎁 Starter Pack</td><td class="num">1</td><td>Always a crop card, full tier odds — never subject to the 60/40 roll</td><td>Once, at onboarding, auto-opened</td></tr>
     </table>
-    <p><code>PACK_LIMIT_BY_LEVEL = { 1: 25, 2: 30, 3: 35, 4: 40, 5: 50 }</code>, read via <code>packLimit(farmLevel)</code> — Seed and Mystery share one allowance number at a given level, but each pack id ticks its own counter against it, so buying 25 Seed Packs doesn't touch how many Mystery Packs are still buyable that day. The free daily Mystery pull (<code>openFreePack</code>) runs on its own 24h clock entirely outside this cap.</p>
+    <p><b>Since 2026-11-27:</b> <code>PACK_DAILY_LIMIT = { plant: 25, mystery: 15, boost: 5 }</code> + PRIMO 1, flat at every farm level, read via <code>packLimit(farmLevel, packId)</code> and enforced on the server by <code>farmer.shop_daily_cap</code>. (Before: <code>PACK_LIMIT_BY_LEVEL = { 1: 25, 2: 30, 3: 35, 4: 40, 5: 50 }</code> — Seed and Mystery shared one allowance number at a given level, but each pack id ticks its own counter against it, so buying 25 Seed Packs doesn't touch how many Mystery Packs are still buyable that day. The free daily Mystery pull (<code>openFreePack</code>) runs on its own 24h clock entirely outside this cap.</p>
     <p>The carousel's own note was reworded 2026-08-28 to lead with what's capped rather than what isn't, built off the same pack tables so a rename still propagates: <i>"Seed Pack, Mystery Pack and PRIMO Pack are capped. Your farm level sets how many you get each day. No daily limit on Boost Pack — buy as many as you like."</i> (names substituted live from the pack tables; PRIMO was already capped by its own separate daily allowance, §11, but is now named alongside Seed and Mystery instead of tacked on at the end of the sentence.)</p>
 
     <h3>Live shop prices — the actual dial (SHOP_CONFIG)</h3>
@@ -1289,7 +1290,7 @@
       <tr><td>Mystery Pack</td><td class="num">$1.00</td><td class="num">$GREEN</td></tr>
       <tr><td>Boost Pack</td><td class="num">$0.50</td><td class="num">$GREEN</td></tr>
       <tr><td>PRIMO Pack</td><td class="num">$7.99 (base $11.99)</td><td class="num">SOL</td></tr>
-      <tr><td><code>PACK_LIMIT_BY_LEVEL</code></td><td colspan="2">25 / 30 / 35 / 40 / 50 by farm Lv1–5 — Seed &amp; Mystery only, Boost stays uncapped (2026-08-27)</td></tr>
+      <tr><td><code>PACK_DAILY_LIMIT</code></td><td colspan="2">Seed 25 · Mystery 15 · Boost 5 · PRIMO 1 — flat at every level (2026-11-27; was 25–50 by level, Boost uncapped)</td></tr>
       <tr><td><code>FREE_PACK_ID</code></td><td colspan="2">"mystery" — legacy identity marker only since the 2026-08-30 Daily-block removal; groups Mystery Pack with Seed Pack under the shared daily-allowance shape, no longer grants anything free</td></tr>
       <tr><td><code>MYSTERY_TYPE_ODDS</code></td><td colspan="2">60% boost / 40% crop</td></tr>
       <tr><td><code>MAX_QTY_PER_BUY</code></td><td colspan="2">99 (a UI safety rail, not a game rule)</td></tr>
