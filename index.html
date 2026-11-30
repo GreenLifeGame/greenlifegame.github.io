@@ -43,6 +43,12 @@
   .nav-links a{color:var(--mut);font-size:13px;font-weight:600}
   .nav-links a:hover{color:var(--ink)}
   @media(max-width:760px){.nav-links{display:none}}
+  /* X + Telegram icons, top right across from the wordmark (Cody 2026-11-29). Always shown, phone too. */
+  .nav-social{display:flex;gap:10px;align-items:center;flex:none}
+  .nav-social a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03);transition:border-color .15s,background .15s}
+  .nav-social a:hover,.nav-social a:focus-visible{border-color:#52e300;background:rgba(82,227,0,.08);outline:none}
+  .nav-social svg{width:17px;height:17px;fill:currentColor}
+  @media(max-width:760px){.nav-social{margin-left:auto}}
 
   /* wallet connect */
   .wallet-wrap{position:relative;margin-left:14px}
@@ -375,6 +381,10 @@
       <a href="simple-farmer.html">🌾 Simple Farmer</a>
       <a href="mother-lode.html">⛏️ Mother Lode</a>
       <a href="green-life.html">🌿 GREEN LIFE</a>
+    </div>
+    <div class="nav-social">
+      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.44-1.65L1.24 10.8c-1.37.53-1.35 1.3-.23 1.65l5.13 1.6L18.05 6.6c.56-.37 1.07-.17.65.2z"/></svg></a>
     </div>
   </div>
 </nav>
