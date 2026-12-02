@@ -162,7 +162,7 @@
       <li><b>Harvest pack roll:</b> 15% Seed Pack · 15% Mystery Pack · 15% Boost Pack · 55% nothing (was 30% Seed / 30% Mystery / 40% nothing).</li>
       <li><b>☢️ Toxic Area harvests are a 50/50 coin flip.</b> Win: the pot plus the pack roll. Lose: the pot is burned and there is no pack roll. The 70% the plant streamed while growing is never at risk.</li>
       <li><b>Breeding always succeeds (100%).</b> Both parents are still used up — 2 cards in, 1 card out — and fees are unchanged. The gamble is the tier you land on; there is no more failed-breed boost.</li>
-      <li><b>📅 Daily Check-in (new).</b> Farm page: claim one prize per game day (UTC midnight reset), no streaks, 28-day card that restarts. Prizes: 2 raffle tickets most days in weeks 1–3, 3 tickets in week 4, a Boost Pack every day 3/10/17/24, and Seed (day 7) · Mystery (days 14, 21) · PRIMO (day 28).</li>
+      <li><b>📅 Daily Check-in (new).</b> Farm page: claim one prize per game day (UTC midnight reset), no streaks, 28-day card that restarts. Prizes: 2 raffle tickets most days in weeks 1–3, 3 tickets in week 4, and a 🎡 Pack Wheel spin twice a week (days 3, 7, 10, 14, 17, 21, 24, 28) that lands on a Seed, Mystery, Boost or PRIMO Pack — or Better Luck Next Time. The server picks and grants the pack before the wheel animates; the odds are not published.</li>
       <li><b>Season Pass is switched off</b> (free and paid). <b>Welcome Tasks stay</b>, now shown as a prize ladder: 35 points per tier — Mystery Pack, 5 tickets, Boost Pack, 10 tickets, Seed Pack.</li>
       <li><b>Daily pack limits are flat at every farm level:</b> 25 Seed, 15 Mystery, 5 Boost (Boost had no limit before), 1 PRIMO. Was Seed/Mystery 25–50 and PRIMO 1–5 by farm level.</li>
       <li><b>Farm entry is a flat 0.25 SOL</b> (≈ $18 at today's SOL price; was $25). Gift a Farm is 0.25 SOL, or 0.30 SOL with the 0.05 SOL top-up. Every new farm still gets $5 of $GREEN. The game now prices SOL at <b>$72</b> (was $100), so dollar prices paid in SOL convert at $72 — older "$25" or "$100/SOL" mentions below are superseded.</li>
@@ -274,7 +274,7 @@
     <h2>Planting, Harvesting &amp; the Early-Pull Death Rule</h2>
 
     <h3>Emissions — where the $GREEN actually comes from</h3>
-    <p>Simple Farmer's own slice of the platform's fixed 1-trillion-token $GREEN supply is a dedicated <strong>200,000,000,000-token pool</strong>, decaying at a default <strong>0.05% per day</strong> (an admin-adjustable dial, hard-capped at 2%/day forever — the dial can speed up how fast the already-fixed pool empties, never mint past it). Of whatever you earn, <strong>70% streams into your claimable balance every second</strong> while a plant grows; the remaining <strong>30% accrues into that plant's own held-back pot</strong>, paid only when you harvest it. This split is what makes a plant worth carrying to maturity instead of just watching the ticker.</p>
+    <p>Simple Farmer's own slice of the platform's fixed 1-trillion-token $GREEN supply is a dedicated <strong>200,000,000,000-token pool</strong>, decaying at <strong>0.025% per day</strong> — the floor, raised as the game grows or doubled for promo weekends (an admin-adjustable dial, hard-capped at 2%/day forever — the dial can speed up how fast the already-fixed pool empties, never mint past it). Of whatever you earn, <strong>70% streams into your claimable balance every second</strong> while a plant grows; the remaining <strong>30% accrues into that plant's own held-back pot</strong>, paid only when you harvest it. This split is what makes a plant worth carrying to maturity instead of just watching the ticker.</p>
 
     <p>Your share of the pool's daily emission is your <strong>earning power divided by the whole network's</strong> — every real farm's power, read straight from the chain. Only plants still growing count toward your earning share; a finished plant stops earning until you harvest it.</p>
 
@@ -526,7 +526,7 @@
     <p>Levelling up raises the <em>cap</em> on every paid garden tier (see §2's table) — it never grants a plot outright beyond the free starter allotment, and never grants extra pack allowance beyond the daily-limit tables in §5 (which are themselves keyed off farm level).</p>
 
     <h3>Where SOL actually goes</h3>
-    <p>SOL paid for farm entry, upgrades, and plots routes through the LP-phase table, based on <strong>total pool depth</strong>, not market cap. (PRIMO and Raffle tickets bought with SOL go 100% to the treasury instead.)</p>
+    <p>SOL paid for farm entry, upgrades, and plots routes through the LP-phase table, based on <strong>total pool depth</strong>, not market cap. LP is added automatically. (PRIMO and Raffle tickets bought with SOL go 100% to the treasury instead.)</p>
     <div class="twrap"><table>
       <tr><th>Pool depth</th><th>Routing</th></tr>
       <tr><td>Under $25,000</td><td>100% to LP depth</td></tr>
@@ -719,7 +719,7 @@
       <span class="pill pill-green">SOL = $72 (game constant)</span>
       <span class="pill pill-gold">Farm entry = 0.25 SOL</span>
       <span class="pill pill-cyan">Emissions pool = 200B $GREEN</span>
-      <span class="pill pill-cyan">Decay = 0.05%/day (cap 2%)</span>
+      <span class="pill pill-cyan">Decay = 0.025%/day (cap 2%)</span>
       <span class="pill pill-purple">70% instant / 30% pot</span>
     </div>
 
