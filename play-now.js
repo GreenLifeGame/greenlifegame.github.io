@@ -5,10 +5,10 @@
    <script src="play-now.js" defer></script> on any page with the site's <nav> and it adds itself. */
 (() => {
   const GAMES = [
-    { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Launches Sat Dec 19", tag: "Easy · farming" },
-    { name: "Mother Lode", url: "https://motherlode.greenlifegame.com", icon: "img/mother-lode-brand/mother-lode-icon.jpg", when: "Launches Sun Dec 20", tag: "Mining · rigs" },
-    { name: "GREEN LIFE 420 Edition", url: "https://test.greenlifegame.com"   /* → https://greenlife.greenlifegame.com once its sign-up site is up */, icon: "img/logo.png", when: "Launches Mon Dec 21", tag: "Deep · raids & PvP" },
-    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Tue Dec 22", tag: "Battles · eggs" },
+    { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Launches Sat Dec 19", tag: "Easy · Farming · Breeding · Marketplace" },
+    { name: "Mother Lode", url: "https://motherlode.greenlifegame.com", icon: "img/mother-lode-brand/mother-lode-icon.jpg", when: "Launches Sun Dec 20", tag: "Medium · Farming · Raiding · Marketplace" },
+    { name: "GREEN LIFE 420 Edition", url: "https://test.greenlifegame.com"   /* → https://greenlife.greenlifegame.com once its sign-up site is up */, icon: "img/logo.png", when: "Launches Mon Dec 21", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
+    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Tue Dec 22", tag: "Medium · Farming · Hatching · Breeding · PvP Battles · Marketplace" },
   ];
   const css = `
   .pn-btn{flex:none;margin-left:14px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0a0a0f;background:linear-gradient(115deg,#c86bff,#4da6ff,#52e300);box-shadow:0 0 18px rgba(82,227,0,.25)}
