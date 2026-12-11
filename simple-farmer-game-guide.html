@@ -254,10 +254,10 @@
     <div class="twrap"><table>
       <tr><th>Tier</th><th>Multiplier</th><th>Free at start (Lv1)</th><th>Grows per level</th><th>Price / slot</th></tr>
       <tr><td>1X Garden</td><td class="mono">1×</td><td class="mono">4</td><td class="mono">+4 (free, auto)</td><td>Free forever</td></tr>
-      <tr><td>2X Garden</td><td class="mono">2×</td><td class="mono">3</td><td class="mono">+3 / level</td><td class="mono">0.025 SOL ($1.80)</td></tr>
-      <tr><td>5X Garden</td><td class="mono">5×</td><td class="mono">2</td><td class="mono">+2 / level</td><td class="mono">0.05 SOL ($3.60)</td></tr>
-      <tr><td>10X Garden</td><td class="mono">10×</td><td class="mono">1</td><td class="mono">+1 / level</td><td class="mono">0.1 SOL ($7.20)</td></tr>
-      <tr><td>☢️ Toxic Area</td><td class="mono">100×</td><td class="mono">0</td><td class="mono">never — flat 1, ever</td><td class="mono">0.25 SOL (≈ $18.00)</td></tr>
+      <tr><td>2X Garden</td><td class="mono">2×</td><td class="mono">3</td><td class="mono">+3 / level</td><td class="mono">0.025 SOL</td></tr>
+      <tr><td>5X Garden</td><td class="mono">5×</td><td class="mono">2</td><td class="mono">+2 / level</td><td class="mono">0.05 SOL</td></tr>
+      <tr><td>10X Garden</td><td class="mono">10×</td><td class="mono">1</td><td class="mono">+1 / level</td><td class="mono">0.1 SOL</td></tr>
+      <tr><td>☢️ Toxic Area</td><td class="mono">100×</td><td class="mono">0</td><td class="mono">never — flat 1, ever</td><td class="mono">0.25 SOL</td></tr>
     </table></div>
     <div class="tip warn"><b>☢️ Toxic Area harvests are a 50/50 coin flip.</b> Win and you collect the pot plus the free pack roll. Lose and the whole pot is burned and there is no pack roll. The 70% the plant streamed to your Claim while it grew is never at risk, and the card is used up either way.</div>
 
@@ -279,7 +279,7 @@
     <div class="tip warn"><b>The Toxic Area has no farm-level gate at all.</b> Every other tier's cap scales with farm level (<code>capPerLevel × farmLevel</code>), but Toxic is a flat single plot, buyable at Farm Level 1 for the same 0.25 SOL it costs at Farm Level 5. Nothing stops a day-one player from buying it immediately — the only real gate is having 0.25 SOL (or the same value in $GREEN — see below) on hand.</div>
 
     <h3>Plots: pay in SOL or $GREEN</h3>
-    <p>Every plot tier — 2X, 5X, 10X, and the Toxic Area — lets you choose at checkout: <strong>SOL</strong> (goes to liquidity — see §8) or the <strong>same dollar value in $GREEN</strong> at the live price (burned forever). Either way a plot carries no referral cut. The Toxic plot's 0.25 SOL is about $18, so its $GREEN price is $18 worth at the live price.</p>
+    <p>Every plot tier — 2X, 5X, 10X, and the Toxic Area — lets you choose at checkout: <strong>SOL</strong> (goes to liquidity — see §8) or the <strong>same dollar value in $GREEN</strong> at the live price (burned forever). Either way a plot carries no referral cut. The Toxic plot's $GREEN price is the same dollar value as its 0.25 SOL price, at the live prices of both.</p>
 
     <p>Full plot caps at a maxed Level 5 farm: <strong>20 / 15 / 10 / 5 / 1 = 51 total plots</strong> across all five tiers — the ceiling this game has, period. Buying a slot never plants anything in it; it only raises how many plots you're allowed to own in that tier. And crucially: <strong>a farm level never grants a plot for free</strong> beyond the starter 10 — you always buy the slot separately, even after levelling up unlocks the cap to buy it.</p>
   </div>
@@ -483,7 +483,7 @@
     <p>Admin can turn on a promo that makes any breed where <strong>both parents are Common, Uncommon, or Rare</strong> a guaranteed success — <em>only</em> the coin-flip is skipped; the offspring rarity table above still runs completely normally, so it removes the sting of a fail without inflating what comes out the other end. <em>Now that every breed succeeds, this promo has no effect.</em> It's <strong>hard-capped at Rare on purpose</strong> — any pair involving an Epic parent is always above the cap, so there is <strong>no free/insured path to a Legendary chase, ever</strong>, promo or not.</p>
 
     <h3>The math a serious breeder should actually run before burning an Epic</h3>
-    <p>Plugging in marketplace floor prices (Epic $10.80, Rare $3.60, Legendary $18 at $72/SOL — see §7), an Epic×Epic breed returns on average <code>0.55×$10.80 + 0.12×$3.60 + 0.33×$18 = $12.31</code> of card value, against two Epics ($21.60) plus the $10 fee going in — a loss in pure floor terms. The pull is the Legendary: a <strong>33%</strong> chance per Epic×Epic breed, about one Legendary per 3 breeds (6 Epics). By earning power (Epic ≈ 200k, Legendary 500k–750k) you keep roughly 80% of your power on average per breed.</p>
+    <p>Plugging in marketplace floor prices (Epic $10.80, Rare $3.60, Legendary $18 with SOL at $72 — dollar figures move with the SOL price; see §7), an Epic×Epic breed returns on average <code>0.55×$10.80 + 0.12×$3.60 + 0.33×$18 = $12.31</code> of card value, against two Epics plus the $10 fee going in — a loss in pure floor terms. The pull is the Legendary: a <strong>33%</strong> chance per Epic×Epic breed, about one Legendary per 3 breeds (6 Epics). By earning power (Epic ≈ 200k, Legendary 500k–750k) you keep roughly 80% of your power on average per breed.</p>
     <div class="tip">Every breed trades two cards for one, so at every tier the card value out is less than the two cards in (Common×Common keeps about 75% at floor prices, Rare×Rare about 80%). <strong>The practical rule: breed spares you'd otherwise sit on, and chase Legendaries with Epics you got from packs or earlier breeds.</strong></div>
 
     <h3>Breeding has no daily cap and no cooldown</h3>
@@ -501,11 +501,11 @@
     <p>Crop and boost cards each have their own floor ladder, one flat price per rarity (no scaling within a tier). Listing under the floor is structurally impossible — the price field goes red and the submit button disables in the UI, and the actual listing function clamps to the floor server-side too, so there's no way around it even by forcing a call.</p>
     <div class="twrap"><table>
       <tr><th>Rarity</th><th>Crop floor</th><th>Boost floor</th></tr>
-      <tr><td class="r-common">Common</td><td class="mono">0.01 SOL ($0.72)</td><td class="mono">0.005 SOL ($0.36)</td></tr>
-      <tr><td class="r-uncommon">Uncommon</td><td class="mono">0.025 SOL ($1.80)</td><td class="mono">0.01 SOL ($0.72)</td></tr>
-      <tr><td class="r-rare">Rare</td><td class="mono">0.05 SOL ($3.60)</td><td class="mono">0.025 SOL ($1.80)</td></tr>
-      <tr><td class="r-epic">Epic</td><td class="mono">0.15 SOL ($10.80)</td><td class="mono">0.05 SOL ($3.60)</td></tr>
-      <tr><td class="r-legendary">Legendary</td><td class="mono">0.25 SOL ($18.00)</td><td class="mono">0.10 SOL ($7.20)</td></tr>
+      <tr><td class="r-common">Common</td><td class="mono">0.01 SOL</td><td class="mono">0.005 SOL</td></tr>
+      <tr><td class="r-uncommon">Uncommon</td><td class="mono">0.025 SOL</td><td class="mono">0.01 SOL</td></tr>
+      <tr><td class="r-rare">Rare</td><td class="mono">0.05 SOL</td><td class="mono">0.025 SOL</td></tr>
+      <tr><td class="r-epic">Epic</td><td class="mono">0.15 SOL</td><td class="mono">0.05 SOL</td></tr>
+      <tr><td class="r-legendary">Legendary</td><td class="mono">0.25 SOL</td><td class="mono">0.10 SOL</td></tr>
     </table></div>
     <p>These floors are pinned deliberately to match GREEN LIFE's own — since both games share the same $GREEN and the same LP, an Epic crop here and an Epic strain there being worth wildly different SOL would be a real arbitrage, not just an inconsistency.</p>
 
@@ -735,7 +735,7 @@
     <h3>Core economy</h3>
     <div class="pill-row">
       <span class="pill pill-green">$GREEN = live market price</span>
-      <span class="pill pill-green">SOL = $72 (game constant)</span>
+      <span class="pill pill-green">SOL = live price (Pyth)</span>
       <span class="pill pill-gold">Farm entry = 25 USD of SOL (live price)</span>
       <span class="pill pill-cyan">Emissions pool = 200B $GREEN</span>
       <span class="pill pill-cyan">Decay = 0.025%/day (cap 2%)</span>
