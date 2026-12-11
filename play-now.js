@@ -7,7 +7,7 @@
   const GAMES = [
     { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Launches Sat Dec 19 · 8pm ET", at: "2026-12-20T01:00:00Z", tag: "Easy · Farming · Breeding · Marketplace" },
     { name: "Mother Lode", url: "https://motherlode.greenlifegame.com", icon: "img/mother-lode-brand/mother-lode-icon.jpg", when: "Launches Sun Dec 20 · 8pm ET", at: "2026-12-21T01:00:00Z", tag: "Medium · Farming · Raiding · Marketplace" },
-    { name: "GREEN LIFE 420 Edition", url: "https://test.greenlifegame.com"   /* → https://greenlife.greenlifegame.com once its sign-up site is up */, icon: "img/logo.png", when: "Launches Mon Dec 21 · 8pm ET", at: "2026-12-22T01:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
+    { name: "GREEN LIFE 420 Edition", url: "https://greenlife.greenlifegame.com", icon: "img/logo.png", when: "Launches Mon Dec 21 · 8pm ET", at: "2026-12-22T01:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
     { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Tue Dec 22 · 8pm ET", at: "2026-12-23T01:00:00Z", tag: "Medium · Collecting · Hatching · Breeding · 3D Battles · Marketplace" },
   ];
   const css = `
