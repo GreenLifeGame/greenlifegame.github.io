@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="img/farmer-brand/simple-farmer-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simple Farmer — Pro Game Guide</title>
 <!-- link previews + canonical (SEO pass 2026-12-11) -->
@@ -138,6 +139,7 @@
     th{background:#222!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
 </style>
+<style>/* phones: wide tables scroll inside themselves instead of widening the page (2026-12-11) */@media(max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}}</style>
 </head>
 <body>
 
@@ -181,7 +183,7 @@
       <li><b>📅 Daily Check-in (new).</b> Farm page: claim one prize per game day (UTC midnight reset), no streaks, 28-day card that restarts. Prizes: 2 raffle tickets most days in weeks 1–3, 3 tickets in week 4, and a 🎡 Pack Wheel spin twice a week (days 3, 7, 10, 14, 17, 21, 24, 28) that lands on a Seed, Mystery, Boost or PRIMO Pack — or Better Luck Next Time. The server picks and grants the pack before the wheel animates; the odds are not published.</li>
       <li><b>Season Pass is switched off</b> (free and paid). <b>Welcome Tasks stay</b>, now shown as a prize ladder: 35 points per tier — Mystery Pack, 5 tickets, Boost Pack, 10 tickets, Seed Pack.</li>
       <li><b>Daily pack limits are flat at every farm level:</b> 25 Seed, 15 Mystery, 5 Boost (Boost had no limit before), 1 PRIMO. Was Seed/Mystery 25–50 and PRIMO 1–5 by farm level.</li>
-      <li><b>Farm entry is a flat 0.25 SOL</b> (≈ $18 at today's SOL price; was $25). Gift a Farm is 0.25 SOL, or 0.30 SOL with the 0.05 SOL top-up. Every new farm still gets $5 of $GREEN. The game now prices SOL at <b>$72</b> (was $100), so dollar prices paid in SOL convert at $72 — older "$25" or "$100/SOL" mentions below are superseded.</li>
+      <li><b>Farm entry is back to 25 USD worth of SOL at the live price</b> (Dec 5; it was a flat 0.25 SOL from 27 Nov). Gift a Farm costs the same 25 USD, or 30 USD with the 5 USD SOL top-up. Every new farm still gets $5 of $GREEN.</li>
       <li><b>Farm upgrades take their real time:</b> 2 / 3 / 4 / 5 days for levels 2–5 (the 20-second testing timer is gone).</li>
       <li>Smaller fixes: raffle entry has a Confirm step; the lottery shows your ticket right after you buy; the Current Estimate ticks every second; clearer invite and payment screens.</li>
     </ul>
@@ -223,13 +225,13 @@
 
     <div class="tip"><b>How roulette works:</b> tapping it shows <strong>3 real active growers</strong>, drawn fresh on every re-roll (the team can also pin a grower to the top). Each one shows how many referrals they already have — the design nudges you toward the one with the fewest ("you'd be their first") instead of the biggest name. Whoever you pick becomes your real, permanent referrer; the game refuses any code that doesn't belong to a real player who owns a farm.</div>
 
-    <h3>Paying in — a flat 0.25 SOL</h3>
-    <p>Entry costs a flat <strong>0.25 SOL</strong> (since 27 Nov 2026; about $18 at the game's <code>SOL_USD = $72</code> — that constant is one number the whole game agrees on and only changes when it's deliberately reset). With a real wallet you pay in SOL, approving it in your own wallet before anything moves — every payment in this game works this way.</p>
+    <h3>Paying in — 25 USD of SOL</h3>
+    <p>Entry costs <strong>25 USD worth of SOL at the live price</strong> (read from the Pyth SOL/USD price feed when you pay; the game refuses to charge without a live price). With a real wallet you pay in SOL, approving it in your own wallet before anything moves — every payment in this game works this way.</p>
 
-    <p>That single 0.25 SOL does four things at once:</p>
+    <p>That single entry payment does four things at once:</p>
     <ul>
       <li><strong>Mints a Level 1 farm</strong> with <strong>10 free plots already unlocked</strong>, spread across four of the five garden tiers: 4 in the 1X Garden, 3 in the 2X, 2 in the 5X, 1 in the 10X. The fifth tier — the ☢️ Toxic Area — is never free, at any farm level; it's always a separate, one-time buy (see §2).</li>
-      <li>Grants <strong>$5.00 of $GREEN</strong>, bought at the live price the moment your farm mints (so the token count depends on the price that day). This comes <em>out of</em> the 0.25 SOL, not on top of it — it's a real market buy inside your own entry transaction (SOL in, $GREEN out).</li>
+      <li>Grants <strong>$5.00 of $GREEN</strong>, bought at the live price the moment your farm mints (so the token count depends on the price that day). This comes <em>out of</em> the 25 USD entry, not on top of it — it's a real market buy inside your own entry transaction (SOL in, $GREEN out).</li>
       <li>Auto-opens <strong>one Starter Pack</strong> — no sealed tile to hunt for first. The Starter Pack is deliberately <strong>always a crop card</strong> (it skips the Mystery-style 60/40 boost-or-crop roll every other mixed pack uses), specifically so a day-one farm always has something plantable. It still rolls the full 5-tier rarity table (Common 42% / Uncommon 35% / Rare 20% / Epic 2.5% / Legendary 0.5%) — no guaranteed floor, unlike PRIMO.</li>
       <li>Sets your <strong>permanent referral code</strong> (4 letters + 3 digits, e.g. <code>VIBE482</code> — the letter pool skips I and O so nobody misreads a code against 1 and 0) and records whichever code you typed or picked as your referrer.</li>
     </ul>
@@ -631,6 +633,7 @@
   <div class="sec" id="s12">
     <div class="sec-eyebrow">System 12</div>
     <h2>GLG Lottery</h2>
+    <p><strong>Switched off until Dino Island launches on Dec 22.</strong> The Simple Farmer Raffle runs from day one.</p>
 
     <p>Four standing pools, genuinely <strong>shared across every live GLG game</strong> — a ticket bought here and a ticket bought in GREEN LIFE or Mother Lode land in the exact same pool:</p>
     <div class="twrap"><table>
@@ -733,7 +736,7 @@
     <div class="pill-row">
       <span class="pill pill-green">$GREEN = live market price</span>
       <span class="pill pill-green">SOL = $72 (game constant)</span>
-      <span class="pill pill-gold">Farm entry = 0.25 SOL</span>
+      <span class="pill pill-gold">Farm entry = 25 USD of SOL (live price)</span>
       <span class="pill pill-cyan">Emissions pool = 200B $GREEN</span>
       <span class="pill pill-cyan">Decay = 0.025%/day (cap 2%)</span>
       <span class="pill pill-purple">70% instant / 30% pot</span>
@@ -783,5 +786,6 @@
   </div>
 
 </div>
+<div style="text-align:center;font:600 12.5px/1.6 system-ui,sans-serif;margin:24px 16px 32px"><a href="simple-farmer.html" style="color:#9a9aa8">Simple Farmer</a> · <a href="index.html" style="color:#9a9aa8">All GLG games</a> · <a href="terms.html" style="color:#9a9aa8">Terms &amp; Conditions</a> · Play at your own risk</div>
 </body>
 </html>

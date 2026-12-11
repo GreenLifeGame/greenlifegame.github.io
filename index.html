@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="img/glg/glg-icon.png">
 <title>GreenLifeGame (GLG) — The Platform</title>
 <!-- link previews + canonical (SEO pass 2026-12-11) -->
 <link rel="canonical" href="https://greenlifegame.com/">
@@ -333,6 +334,7 @@
   .foot-social .tag{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut2);
     background:rgba(255,255,255,.06);border-radius:999px;padding:2px 7px}
 </style>
+<style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
 </head>
 <body>
 
@@ -347,7 +349,7 @@
   <div class="glg-intro-tap">tap to enter</div>
 </div>
 <style>
-  #glgIntro{position:fixed;inset:0;z-index:9999;background:#050308;
+  #glgIntro{position:fixed;inset:0;z-index:9999;background:#050308;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
     transition:opacity .5s ease;text-align:center;padding:24px}
   #glgIntro.leaving{opacity:0;pointer-events:none}
@@ -393,6 +395,8 @@
       <a href="simple-farmer.html">🌾 Simple Farmer</a>
       <a href="mother-lode.html">⛏️ Mother Lode</a>
       <a href="green-life.html">🌿 GREEN LIFE 420 Edition</a>
+      <a href="dino-island.html">🦖 Dino Island</a>
+      <a href="#wallets">🔍 Public wallets</a>
     </div>
     <div class="nav-social">
       <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -441,7 +445,10 @@
     background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line2);
     color:var(--ink);transition:transform .16s,border-color .16s,color .16s}
   .glg-jump a:hover,.glg-jump button:hover{transform:translateY(-2px);border-color:var(--g);color:var(--g)}
-  .glg-jump .soon{opacity:.55}
+  .glg-jump a{flex-direction:column;gap:1px;line-height:1.25;padding:8px 16px}
+  .glg-jump .cd{display:block;font-size:11px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+  .glg-jump .cd.live{color:var(--g)}
+  .glg-jump .soon{opacity:.55;align-self:center}
   .glg-jump .soon:hover{transform:none;border-color:var(--line2);color:var(--ink)}
   .glg-jump-hint{font-size:11.5px;color:var(--mut2);margin-top:12px}
   /* Tokenomics band — sits ABOVE the game tiles so the supply story is the
@@ -501,12 +508,12 @@
     <img class="hub-icon" src="img/glg/glg-icon.png" alt="GreenLifeGame">
     <div class="badge"><i></i> The GLG Platform</div>
     <h1 class="wm">GREENLIFEGAME</h1>
-    <p class="hub-sub">One shared token, <b style="color:var(--ink)">$GREEN</b> — a growing lineup of play-to-earn games on Solana, from easy-to-learn to true degen. Pick a world below.</p>
+    <p class="hub-sub">One shared token, <b style="color:var(--ink)">$GREEN</b>. Four play-to-earn games on Solana, from easy to hardcore, opening one a day from Dec&nbsp;19. Pick a world below.</p>
     <nav class="glg-jump" aria-label="Jump to a game">
-      <a href="simple-farmer.html">🌾 Simple Farmer</a>
-      <a href="mother-lode.html">⛏️ Mother Lode</a>
-      <a href="green-life.html">🌿 GREEN LIFE 420 Edition</a>
-      <button class="soon" type="button" data-soon="Dino Island" data-desc="Raise and battle prehistoric creatures. Dino Island is in development, about 85% complete, launching Dec 22.">🦖 Dino Island</button>
+      <a href="simple-farmer.html"><span>🌾 Simple Farmer</span><small class="cd" data-launch="2026-12-20T01:00:00Z">Sat Dec 19 · 8pm ET</small></a>
+      <a href="mother-lode.html"><span>⛏️ Mother Lode</span><small class="cd" data-launch="2026-12-21T01:00:00Z">Sun Dec 20 · 8pm ET</small></a>
+      <a href="green-life.html"><span>🌿 GREEN LIFE 420 Edition</span><small class="cd" data-launch="2026-12-22T01:00:00Z">Mon Dec 21 · 8pm ET</small></a>
+      <a href="dino-island.html"><span>🦖 Dino Island</span><small class="cd" data-launch="2026-12-23T01:00:00Z">Tue Dec 22 · 8pm ET</small></a>
       <button class="soon" type="button" data-soon="Free Lounge Fun" data-desc="A casual, no-buy-in hangout of mini-games. Free Lounge Fun is on the GLG roadmap — check back soon.">🛋️ Free Lounge Fun</button>
     </nav>
     <!-- $GREEN TOKENOMICS — locked 2026-08-25. Every figure here matches
@@ -565,7 +572,7 @@
         <div class="tok-fact"><b>📉 Pools decay — the only way out</b><p>Each game's pool releases a small share of what's left every day, and that daily release is the ONLY way $GREEN ever leaves it — no admin withdraw, no other drain. It tapers instead of running dry on a cliff.</p></div>
         <div class="tok-fact"><b>🔥 Spending burns it</b><p>Every $GREEN spent inside any GLG game is destroyed. Supply only ever moves one direction.</p></div>
         <div class="tok-fact"><b>🔄 Marketplace &amp; swap</b><p>Every player-to-player trade runs through the in-game marketplace — a 10% fee splits 90% to the seller, 5% buyback-burn, 5% treasury. Need SOL ↔ $GREEN directly instead? The in-game swap widget routes through the same live pool, no other app required.</p></div>
-        <div class="tok-fact"><b>💱 SOL, USDC or USDT</b><p>Every SOL-priced purchase can be paid in any of the three — stablecoins auto-swap to SOL in the same transaction via Jupiter. Whichever you pay with, it lands in the same place: the LP Curve below, after the referral cut on packs.</p></div>
+        <div class="tok-fact"><b>💱 SOL or $GREEN</b><p>At launch every purchase is paid in SOL or $GREEN. $GREEN spent in a game is burned; SOL goes through the LP Curve below. Stablecoin payments are switched off for launch.</p></div>
         <div class="tok-fact wide centered">
           <b>💧 The LP Curve — depth first, then buyback-burn</b>
           <p>Every purchase's SOL is paired with $GREEN pulled from the platform's shared 50B LP Reserve, at the pool's live ratio, and added straight to the real on-chain pool. That's a balanced deposit, not a trade — it deepens the pool without moving price. If price ever moves outside the pool's range, that share buys $GREEN back and burns it instead. Where each dollar splits depends on how deep the pool already is, not market cap:</p>
@@ -591,32 +598,32 @@
     <div class="glg-tiles">
       <a class="glg-tile" href="simple-farmer.html">
         <span class="pill live">✅ Complete</span>
-        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🧪 Testing on Devnet</span>
+        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🧪 Testing on Devnet · Dec 19</span>
         <img class="art" src="img/farmer-brand/simple-farmer-icon.png" alt="Simple Farmer">
         <h3>SIMPLE FARMER</h3>
         <p>Grow real produce, keep it easy. The GLG platform's Easy-tier entry point — same $GREEN token.</p>
       </a>
       <a class="glg-tile" href="mother-lode.html">
         <span class="pill live">✅ Complete</span>
-        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🧪 Testing on Devnet</span>
+        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🧪 Testing on Devnet · Dec 20</span>
         <img class="art" src="img/mother-lode-brand/mother-lode-icon.jpg" alt="Mother Lode">
         <h3>MOTHER LODE</h3>
         <p>Mine deep across five sites, roll blind for crit-digs, and pull the rig to find out what it struck.</p>
       </a>
       <a class="glg-tile" href="green-life.html">
         <span class="pill live">✅ Complete</span>
-        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🧪 Testing on Devnet</span>
+        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🧪 Testing on Devnet · Dec 21</span>
         <img class="art" src="img/logo.png" alt="GREEN LIFE 420 Edition">
         <h3>GREEN LIFE 420 EDITION</h3>
         <p>Cannabis farming P2E — breed strains, defend your farm, raid rivals. The flagship game.</p>
       </a>
-      <button class="glg-tile locked" type="button" data-soon="Dino Island" data-desc="Raise and battle prehistoric creatures. Dino Island is in development, about 85% complete, launching Dec 22.">
+      <a class="glg-tile" href="dino-island.html">
         <span class="pill dev">In Development</span>
-        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🛠️ 80% Complete</span>
-        <span class="art-emoji">🦖</span>
+        <span style="display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin:-8px 0 10px">🛠️ About 85% complete · Dec 22</span>
+        <img class="art" src="img/dino/dino-island-logo.png" alt="Dino Island" style="object-fit:contain;background:#0a0a0f">
         <h3>DINO ISLAND</h3>
-        <p>A prehistoric P2E world. In development, about 85% complete. Launching Dec 22.</p>
-      </button>
+        <p>Collect 27 dino species and 6 Mythicals, hatch eggs, build your island and battle in 3D.</p>
+      </a>
       <button class="glg-tile locked" type="button" data-soon="Free Lounge Fun" data-desc="A casual, no-buy-in hangout of mini-games. Free Lounge Fun is on the GLG roadmap — check back soon.">
         <span class="pill soon">Coming Soon</span>
         <span class="art-emoji">🛋️</span>
@@ -626,6 +633,63 @@
     </div>
   </div>
 </section>
+<!-- PUBLIC WALLETS (2026-12-11). Mainnet addresses, shown so anyone can watch where platform money sits.
+     Labels only, never a person's name. Token mint, programs and the locked LP get added here at launch. -->
+<style>
+  #wallets{padding:clamp(30px,6vw,56px) 0 10px}
+  .wl-head{text-align:center;max-width:640px;margin:0 auto}
+  .wl-head h2{font-family:var(--disp);font-weight:900;font-size:clamp(24px,5vw,36px);margin:8px 0 10px;line-height:1.1}
+  .wl-head p{color:var(--mut);font-size:14px;margin:0}
+  .wl-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#0a0a0e;background:var(--g)}
+  .wl-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:24px}
+  .wl{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;text-align:left}
+  .wl.warn{border-color:rgba(255,120,90,.35)}
+  .wl h3{font-size:14.5px;margin:0 0 4px;font-weight:800}
+  .wl p{color:var(--mut);font-size:12.5px;margin:0 0 10px;line-height:1.5}
+  .wl code{display:block;font-family:var(--mono);font-size:clamp(10px,2.8vw,12.5px);letter-spacing:-.01em;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 10px;overflow-wrap:anywhere;word-break:break-all}
+  .wl-row{display:flex;gap:8px;margin-top:10px}
+  .wl-row a,.wl-row button{flex:1;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font:800 12.5px var(--body);cursor:pointer;text-decoration:none}
+  .wl-row button{border:1px solid var(--line2);background:transparent;color:var(--ink)}
+  .wl-row button.done{border-color:var(--g);color:var(--g)}
+  .wl-row a{border:0;background:var(--g);color:#0a0a0e}
+  .wl-note{max-width:720px;margin:18px auto 0;color:var(--mut2);font-size:12.5px;text-align:center}
+</style>
+<section id="wallets">
+  <div class="wrap">
+    <div class="wl-head">
+      <span class="wl-tag">Mainnet — active from launch Dec 19</span>
+      <h2>Public wallets</h2>
+      <p>These are the platform's own wallets. Anyone can look them up on Solscan and see what goes in and out. Check addresses here before you trust one posted anywhere else.</p>
+    </div>
+    <div class="wl-list">
+      <div class="wl"><h3>🏛️ Treasury</h3><p>The shared treasury: its 25B $GREEN allocation, 5% of every marketplace fee and its share of game purchases.</p><code>EUdWaDkCoica9Yg6qVeaySuC9GNvR5RBTUm2F2STTFix</code></div>
+      <div class="wl"><h3>🎁 Giveaway</h3><p>The shared 25B for giveaways, contests and prizes across every game.</p><code>BUUHGTiUtoL7QVcggfBsrHPEzDmAA9TxqUkPY3C4VTCN</code></div>
+      <div class="wl"><h3>🔥 Buyback &amp; burn (all games)</h3><p>Receives 5% of every marketplace fee, buys $GREEN on the market and burns it within minutes.</p><code>4UEq36xP6ygoNLokK8btZ7wxktZQAbTcpaK3W5EyDkrT</code></div>
+      <div class="wl"><h3>🎰 Lottery pot</h3><p>Holds GLG Lottery ticket money until each round is drawn and the winner is paid.</p><code>CokPW1UVf7k2Myshjae4BhApWMEVfYKxNQPPGxwJmFVi</code></div>
+      <div class="wl"><h3>👥 Team</h3><p>The team wallet.</p><code>3QVF4UysAtAGfdecCBNS39mGrzD7G5FwkaZrgWUBiQye</code></div>
+      <div class="wl"><h3>🚀 Genesis / deploy</h3><p>Deploys the game programs and runs the one-time launch mint.</p><code>2uYD7SNx5FCLmzcx1zbbWa3M96Ke83LwaxmytghR5GkN</code></div>
+      <div class="wl warn"><h3>⛔ Burn marker</h3><p>A marker at the very top of the referral tree. Referral cuts that reach it are burned by the game's contract. <b style="color:#ffb3a3">Never send coins to it:</b> coins sent there are not burned, just lost.</p><code>AnWTuRNNS3W9zN61afxHYbEWfKso9HvE9SYaLkVLMFZd</code></div>
+    </div>
+    <p class="wl-note">The $GREEN token address, each game's program and the locked liquidity pool will be listed here at launch. Only trust addresses shown on this page or posted by @GreenLifeGame.</p>
+  </div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll("#wallets .wl").forEach(function(card){
+    var addr = card.querySelector("code").textContent.trim();
+    var row = document.createElement("div"); row.className = "wl-row";
+    row.innerHTML = '<button type="button" aria-label="Copy address">⧉ Copy</button><a href="https://solscan.io/account/' + addr + '" target="_blank" rel="noopener">Solscan ↗</a>';
+    card.appendChild(row);
+    var b = row.querySelector("button");
+    b.addEventListener("click", function(){
+      var done = function(){ b.textContent = "✓ Copied"; b.classList.add("done"); setTimeout(function(){ b.textContent = "⧉ Copy"; b.classList.remove("done"); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, function(){ fallback(); });
+      else fallback();
+      function fallback(){ var t = document.createElement("textarea"); t.value = addr; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); done(); }
+    });
+  });
+})();
+</script>
 <div class="glg-modal" id="glgSoonModal">
   <div class="glg-modal-box">
     <button class="glg-modal-close" id="glgSoonClose" aria-label="Close">✕</button>

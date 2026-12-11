@@ -5,10 +5,10 @@
    <script src="play-now.js" defer></script> on any page with the site's <nav> and it adds itself. */
 (() => {
   const GAMES = [
-    { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Launches Sat Dec 19", tag: "Easy · Farming · Breeding · Marketplace" },
-    { name: "Mother Lode", url: "https://motherlode.greenlifegame.com", icon: "img/mother-lode-brand/mother-lode-icon.jpg", when: "Launches Sun Dec 20", tag: "Medium · Farming · Raiding · Marketplace" },
-    { name: "GREEN LIFE 420 Edition", url: "https://test.greenlifegame.com"   /* → https://greenlife.greenlifegame.com once its sign-up site is up */, icon: "img/logo.png", when: "Launches Mon Dec 21", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
-    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Tue Dec 22", tag: "Medium · Farming · Hatching · Breeding · PvP Battles · Marketplace" },
+    { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Launches Sat Dec 19 · 8pm ET", at: "2026-12-20T01:00:00Z", tag: "Easy · Farming · Breeding · Marketplace" },
+    { name: "Mother Lode", url: "https://motherlode.greenlifegame.com", icon: "img/mother-lode-brand/mother-lode-icon.jpg", when: "Launches Sun Dec 20 · 8pm ET", at: "2026-12-21T01:00:00Z", tag: "Medium · Farming · Raiding · Marketplace" },
+    { name: "GREEN LIFE 420 Edition", url: "https://test.greenlifegame.com"   /* → https://greenlife.greenlifegame.com once its sign-up site is up */, icon: "img/logo.png", when: "Launches Mon Dec 21 · 8pm ET", at: "2026-12-22T01:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
+    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Tue Dec 22 · 8pm ET", at: "2026-12-23T01:00:00Z", tag: "Medium · Collecting · Hatching · Breeding · 3D Battles · Marketplace" },
   ];
   const css = `
   .pn-btn{flex:none;margin-left:14px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0a0a0f;background:linear-gradient(115deg,#c86bff,#4da6ff,#52e300);box-shadow:0 0 18px rgba(82,227,0,.25)}
@@ -35,6 +35,9 @@
   .pn-open{border:0;color:#0a0a0f;background:#52e300}
   .pn-copy{border:1px solid rgba(255,255,255,.18);background:transparent;color:#eef0f5}
   .pn-copy.done{border-color:#52e300;color:#52e300}
+  .pn-cd{font-size:12px;font-weight:800;color:#eef0f5;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  [data-launch]{font-variant-numeric:tabular-nums}
+  [data-launch].live{color:#52e300}
   .pn-foot{margin-top:14px;font-size:12px;color:#9a9aa8;line-height:1.5}`;
   function init() {
     const nav = document.querySelector("nav .nav-in") || document.querySelector("nav");
@@ -45,7 +48,7 @@
     const back = document.createElement("div"); back.className = "pn-back"; back.setAttribute("role", "dialog"); back.setAttribute("aria-modal", "true"); back.setAttribute("aria-label", "Pick a game");
     back.innerHTML = `<div class="pn-box"><div class="pn-head"><h2>Pick a game</h2><button class="pn-x" type="button" aria-label="Close">✕</button></div>
       <div class="pn-grid">${GAMES.map((g, i) => `<div class="pn-tile">
-        <a class="pn-top" href="${g.url}" target="_blank" rel="noopener"><img src="${g.icon}" alt="${g.name}"><div><div class="pn-name">${g.name}</div><div class="pn-sub">${g.tag}</div><div class="pn-when">${g.when}</div></div></a>
+        <a class="pn-top" href="${g.url}" target="_blank" rel="noopener"><img src="${g.icon}" alt="${g.name}"><div><div class="pn-name">${g.name}</div><div class="pn-sub">${g.tag}</div><div class="pn-when">${g.when}</div><div class="pn-cd" data-launch="${g.at}">&nbsp;</div></div></a>
         <div class="pn-row"><a class="pn-open" href="${g.url}" target="_blank" rel="noopener">Open</a><button class="pn-copy" type="button" data-i="${i}">Copy link</button></div></div>`).join("")}</div>
       <div class="pn-foot">On a phone, the smoothest way in is your wallet's own browser: tap <b>Copy link</b>, open Phantom, tap the browser tab and paste it. By playing you agree to our <a href="terms.html" style="color:#52e300">Terms &amp; Conditions</a>.</div></div>`;
     document.body.appendChild(back);
@@ -61,5 +64,25 @@
     }));
     if (location.hash === "#play") open();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  // LAUNCH COUNTDOWN (Cody 2026-12-11): ONE ticker for every element with data-launch="<ISO time>" on the page —
+  // the pop-up tiles, the hub pills on index.html and the date boxes on the game pages all read from here.
+  const pad = (n) => String(n).padStart(2, "0");
+  function cdText(at, now) {
+    const ms = Date.parse(at) - now;
+    if (!(ms > 0)) return null;
+    const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+    return "Opens in " + (d ? d + "d " : "") + pad(h) + "h " + pad(m) + "m " + pad(s % 60) + "s";
+  }
+  function tick() {
+    const now = Date.now();
+    document.querySelectorAll("[data-launch]").forEach((el) => {
+      const t = cdText(el.dataset.launch, now);
+      const txt = t || "Live now";
+      if (el.textContent !== txt) el.textContent = txt;
+      el.classList.toggle("live", !t);
+    });
+  }
+  window.GLGCountdown = { tick, cdText };
+  function start() { init(); tick(); setInterval(tick, 1000); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

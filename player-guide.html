@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="img/logo.png">
 <title>GREEN LIFE — Player Guide (Full Rules &amp; Stats)</title>
 <!-- link previews + canonical (SEO pass 2026-12-11) -->
 <link rel="canonical" href="https://greenlifegame.com/player-guide.html">
@@ -117,6 +118,7 @@
   .gpills a:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--g)}
   .gpills a.cur{color:#0a0a0e;background:var(--grad);border-color:transparent}
 </style>
+<style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
 </head>
 <body>
 
@@ -178,7 +180,7 @@
     <h2><span class="num">1</span>Quick Start — the core loop</h2>
     <p>GREEN LIFE is a grow game where your plants earn <b class="k">$GREEN</b> for you over time. The basic loop:</p>
     <ol class="list">
-      <li><b class="k">Start a farm</b> — a one-time <b>$25</b> buy-in mints your Level 1 farm and hands you a welcome kit (2 plants + 1 boost + a free PRIMO 3-Pack that opens on the spot), plus <b>$5 of $GREEN</b> to start with.</li>
+      <li><b class="k">Start a farm</b> — a one-time <b>$25</b> buy-in mints your Level 1 farm and hands you a welcome kit (2 plants + 1 boost + a free welcome PRIMO Pack of 3 cards that opens on the spot), plus <b>$5 of $GREEN</b> to start with.</li>
       <li><b class="k">Plant strains</b> into your grow slots. Each strain has a <b>Grow Power (GP)</b> — that's your share of the daily earned rewards.</li>
       <li><b class="k">Water them</b> so they don't wilt and die, then wait out the grow cycle.</li>
       <li><b class="k">Harvest &amp; claim</b> your $GREEN.</li>
@@ -190,7 +192,7 @@
   <!-- 2 FARM -->
   <section id="farm">
     <h2><span class="num">2</span>Your Farm &amp; the 5 levels</h2>
-    <p>Your farm has <b>5 levels</b>. Higher levels unlock more grow slots and features. Buy-in is <b>$25</b> (0.25 SOL, priced in dollars so it doesn't swing with the SOL price); upgrades are paid in <b>SOL</b>. Maxing out costs roughly <b>1.65 SOL</b> total (0.25 entry + 1.40 in upgrades).</p>
+    <p>Your farm has <b>5 levels</b>. Higher levels unlock more grow slots and features. Buy-in is <b>25 USD worth of SOL at the live price</b>, so it doesn't swing with the SOL price; upgrades are paid in <b>SOL</b>. Maxing out costs about <b>1.40 SOL</b> in upgrades on top of the entry.</p>
     <div class="tw">
     <table>
       <caption>Everything each farm level unlocks</caption>
@@ -294,7 +296,7 @@
   <!-- 6 EARN -->
   <section id="earn">
     <h2><span class="num">6</span>Earning $GREEN — emissions &amp; the 70/30 split</h2>
-    <p>Rewards come out of GREEN LIFE's own fixed <b class="k">emissions pool</b> of <b>250 billion $GREEN</b>. Each day the pool releases <b>0.069% of whatever remains</b> — a slow geometric drain with about a <b>2.75-year half-life</b>. It never re-mints.</p>
+    <p>Rewards come out of GREEN LIFE's own fixed <b class="k">emissions pool</b> of <b>250 billion $GREEN</b>. At launch the pool releases <b>0.025% a day of whatever remains</b>, a slow drain that never runs out on a cliff. The rate can be raised later as the game grows (its long-run setting is 0.069% a day, about a 2.75-year half-life) and can never go above 2%. It never re-mints.</p>
     <p>Your cut of the day's emissions is your <b>share of total Grow Power</b>: the more GP you're growing versus the whole network, the more $GREEN you earn every second.</p>
     <h3>The 70 / 30 split</h3>
     <p>Every plant's fair earnings are split two ways, always adding up to 100% — never more:</p>
@@ -434,7 +436,7 @@
     <h2><span class="num">12</span>The Weedster Egg</h2>
     <p>The Egg is the <b>only non-breeding way to a Mythical</b>. You earn eggs with <b class="k">ticks</b>:</p>
     <ul>
-      <li>Post the daily tip on 𝕏: <b>+2 ticks</b> · Land a referral: <b>+1 tick</b> · Claim a Season Pass reward: <b>+1 tick</b> (once a day).</li>
+      <li>Claim your daily check-in: <b>+1 tick</b> · Land a referral: <b>+1 tick</b>. Posting about the game on 𝕏 gives a one-time free Seed Pack instead of ticks.</li>
       <li><b>15 ticks = 1 egg.</b> Ticks <b>stack and never reset</b> — 33 ticks = 2 eggs with 3 left over.</li>
     </ul>
     <p><b class="k">Cracking an egg</b> guarantees a strong pull — no weak cards:</p>
@@ -448,7 +450,6 @@
     </table></div>
     <ul>
       <li>Eggs are fully <b>sellable</b> on the marketplace.</li>
-      <li><b class="k">Anti-abuse on the 𝕏 tick:</b> the +2 is granted instantly. Posts will be re-checked; delete one and those ticks can be taken back. Honest posters never notice.</li>
     </ul>
   </section>
 
@@ -463,10 +464,10 @@
         <tr><td>❓ Mystery Pack</td><td class="n">$1.00</td><td>40% plant card · 30% boost · 30% defend item (weapon/shield)</td><td>25–50 by farm level</td></tr>
         <tr><td>⚡ Booster Pack</td><td class="n">$0.50</td><td>1 plant boost item</td><td>Unlimited</td></tr>
         <tr><td>🔫 Weapons / Defend Pack</td><td class="n">$0.50</td><td>1 weapon or shield</td><td>10–50 by farm level</td></tr>
-        <tr><td>⭐ PRIMO 3-Pack</td><td class="n">$9.99 <span style="opacity:.6">($14.99 list)</span></td><td>3 cards, guaranteed Rare+ (Rare 25% · Epic 50% · Legendary 25%)</td><td>1 per day</td></tr>
+        <tr><td>⭐ PRIMO Pack</td><td class="n">$7.99 <span style="opacity:.6">($11.99 list)</span></td><td>1 card, guaranteed Rare+ (Rare 25% · Epic 50% · Legendary 25%)</td><td>1 bought per day</td></tr>
       </tbody>
     </table></div>
-    <p>Instead of a free daily pack, the <b class="k">Season Pass</b> gives you a free track of rewards for everyday play, and claiming a tier also gives <b>+1 egg tick</b>. The premium <b class="k">PRIMO 3-Pack</b> is a flat one-per-day for every player — the fastest guaranteed path to high-rarity cards.</p>
+    <p>There is no free daily pack. The <b class="k">28-day check-in</b> gives a prize every day you claim (raffle tickets, packs, and Pack Wheel spins on set days), and each claim also gives <b>+1 egg tick</b>. The premium <b class="k">PRIMO Pack</b> can be bought once a day by every player — the fastest guaranteed path to a high-rarity card.</p>
     <h3>Plant card pull odds</h3>
     <p>Every plant-card pull is a two-step roll — first the rarity, then which card inside that tier:</p>
     <div class="tw"><table>
@@ -513,9 +514,9 @@
     <p>You can only feed in <b>Common / Uncommon / Rare</b> items — Epic and Legendary are the prizes, not the fuel, and <b>shields can never be fed in</b> (you can only win one). Every combine costs a flat <b>$0.25 in $GREEN</b>, and it's all burned.</p>
 
     <h3>🎫 Pass (Marketplace → 🎫 Pass)</h3>
-    <p>A separate row of Marketplace tabs above the item listings: <b>GLG Raffle</b> tickets, then the <b>GLG Master Pass</b> — a non-transferable, one-per-wallet-for-life pass shared across every GLG game.</p>
+    <p>A separate row of Marketplace tabs above the item listings: <b>GLG Raffle</b> tickets, then the <b>GLG Master Pass</b> — a non-transferable calendar-year pass shared across every GLG game (the 2027 pass is the first).</p>
     <ul>
-      <li><b class="k">Price</b> climbs as passes sell, up to a fixed maximum; the live price is shown on the tab. Unlimited supply, <b>one per wallet</b>.</li>
+      <li><b class="k">Price</b> climbs as passes sell, up to a fixed maximum; the live price is shown on the tab. Unlimited supply, <b>one per wallet per year</b>; the price ladder restarts each year.</li>
       <li><b class="k">What it grants</b> — your normal perk in every GLG game you're active in, plus eligibility for bonus packs reviewed and sent out by hand — how many of those games you actively play is what that review weighs, not an automatic in-game boost.</li>
       <li><b class="k">No resale</b> — the entire design point is that it can't be flipped, so it's a real perk, never a speculation vehicle.</li>
     </ul>
@@ -566,7 +567,7 @@
       <li>This money lands in its own separate balance, completely apart from your farmed $GREEN — so it can never be touched if you get raided.</li>
       <li>Every referral you land also gives <b>+1 Weedster Egg tick</b> once they activate (mint their own farm) — a referral that never becomes a real player earns nothing.</li>
       <li>No code? A <b>"random player's code"</b> button matches you with an active grower so you're never left out.</li>
-      <li>Your daily-tip tweet has your referral link baked in — posting it earns ticks and spreads your code at once.</li>
+      <li>The in-game Post on 𝕏 button bakes your referral link into the post, so sharing it spreads your code.</li>
     </ul>
   </section>
 
@@ -594,7 +595,7 @@
     <ul>
       <li><b class="k">2 plant cards</b> (standard pack odds).</li>
       <li><b class="k">1 boost item.</b></li>
-      <li><b class="k">1 free PRIMO 3-Pack</b> that opens right after you pick your avatar — 3 cards at Rare 25% / Epic 50% / Legendary 25%, no Commons or Uncommons, so <b>everyone starts with a strong opening hand</b>.</li>
+      <li><b class="k">1 free welcome PRIMO Pack</b> that opens right after you pick your avatar — 3 cards at Rare 25% / Epic 50% / Legendary 25%, no Commons or Uncommons, so <b>everyone starts with a strong opening hand</b>.</li>
     </ul>
   </section>
 
@@ -641,5 +642,6 @@
 <div style="text-align:center;font-size:12.5px;margin-top:16px"><a href="terms.html" style="color:#9a9aa8">Terms &amp; Conditions</a> · Play at your own risk</div>
 </footer>
 
+<script src="play-now.js" defer></script>
 </body>
 </html>

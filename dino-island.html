@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dino Island — Collect. Hatch. Battle. | GreenLifeGame</title>
+<link rel="canonical" href="https://greenlifegame.com/dino-island.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GreenLifeGame">
+<meta property="og:title" content="Dino Island — Collect. Hatch. Battle. | GreenLifeGame">
+<meta property="og:description" content="Dino Island is a play-to-earn dinosaur game on Solana. Open crates, hatch eggs, build your island, battle in 3D and earn GREEN. 27 species and 6 Mythicals. Launches Dec 22.">
+<meta property="og:url" content="https://greenlifegame.com/dino-island.html">
+<meta property="og:image" content="https://greenlifegame.com/img/og/dino-island.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@GreenLifeGame">
+<meta name="twitter:title" content="Dino Island — Collect. Hatch. Battle. | GreenLifeGame">
+<meta name="twitter:description" content="Dino Island is a play-to-earn dinosaur game on Solana. Open crates, hatch eggs, build your island, battle in 3D and earn GREEN. 27 species and 6 Mythicals. Launches Dec 22.">
+<meta name="twitter:image" content="https://greenlifegame.com/img/og/dino-island.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dino Island is a play-to-earn dinosaur game on Solana. Open crates, hatch eggs, build your island, battle in 3D and earn GREEN. 27 species and 6 Mythicals. Launches Dec 22.">
+<link rel="icon" href="img/dino/dino-island-logo.png">
+<style>
+  :root{
+    --bg:#08080c; --bg2:#0d0d13; --panel:#14141c; --panel2:#191922;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --ink:#eef0f5; --mut:#a3a3b1; --mut2:#767684;
+    --p:#c86bff; --b:#4da6ff; --g:#ffb42a;
+    --grad:linear-gradient(115deg,#c86bff,#4da6ff,#52e300);
+    --disp:"Arial Black","Archivo Black",Archivo,system-ui,sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1200px 700px at 50% -10%, #2a1606 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, #0b1e0a 0%, transparent 55%),
+      radial-gradient(900px 500px at 0% 40%, #10122e 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink); font-family:var(--body); line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--b);text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  :focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(8,8,12,.72);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:10px clamp(16px,4vw,40px);display:flex;align-items:center;gap:16px}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:16px;letter-spacing:.02em}
+  .nav-logo img{width:30px;height:30px;border-radius:8px}
+  .nav-logo .wm{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+  .nav-links a{color:var(--mut);font-size:13px;font-weight:600}
+  .nav-links a:hover,.nav-links a.cur{color:var(--ink)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  .gpills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:clamp(14px,3vw,22px) 0 0}
+  .gpills a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;min-height:40px;
+    padding:8px 15px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);color:var(--mut)}
+  .gpills a:hover{color:var(--ink);border-color:var(--g)}
+
+  .hero{text-align:center;padding:clamp(36px,8vw,80px) 0 clamp(26px,5vw,48px)}
+  .hero .logo{width:clamp(120px,24vw,168px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 0 40px rgba(255,180,42,.35))}
+  .badge{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:6px 15px;border-radius:99px;
+    background:rgba(255,180,42,.1);border:1px solid rgba(255,180,42,.4);color:#ffd28a;
+    font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px;max-width:100%}
+  .badge i{width:8px;height:8px;border-radius:99px;background:var(--g);box-shadow:0 0 10px var(--g);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.badge i{animation:none}*{scroll-behavior:auto!important}}
+  h1.wm{font-family:var(--disp);font-weight:900;font-size:clamp(40px,11vw,96px);letter-spacing:.01em;line-height:.9;margin:0 0 10px;
+    background:linear-gradient(115deg,#ffd28a,#ffb42a 40%,#52e300);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tagline{font-size:clamp(16px,2.6vw,21px);color:#e2e3ea;max-width:44ch;margin:6px auto 4px;font-weight:700}
+  .subline{font-size:clamp(14px,2vw,16px);color:var(--mut);max-width:58ch;margin:12px auto 0}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-family:var(--body);font-weight:800;font-size:14px;padding:12px 22px;border-radius:12px;cursor:pointer;border:none;transition:transform .12s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(115deg,#ffb42a,#52e300);color:#0a0a0e}
+  .btn-ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line2)}
+  .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:26px auto 0}
+  .dates div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+  .dates b{display:block;font-family:var(--disp);font-size:15px;color:var(--g)}
+  .dates span{font-size:12px;color:var(--mut)}
+  .dates small{display:block;font-size:11px;color:var(--mut2);margin-top:2px;overflow-wrap:anywhere}
+
+  section{padding:clamp(36px,7vw,68px) 0}
+  .eyebrow{font-family:var(--disp);letter-spacing:.24em;font-size:11px;color:var(--g);text-transform:uppercase;margin-bottom:10px}
+  h2{font-family:var(--disp);font-weight:900;font-size:clamp(24px,5vw,38px);line-height:1.08;margin:0 0 14px;letter-spacing:.01em}
+  h2 .g{background:linear-gradient(115deg,#ffb42a,#52e300);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lede{color:#c9cad3;font-size:clamp(15px,2.2vw,17px);max-width:64ch;margin:0}
+  .lede b{color:var(--ink)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:28px}
+  .stat{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center}
+  .stat .n{font-family:var(--disp);font-weight:900;font-size:clamp(24px,4vw,32px);color:var(--g);line-height:1}
+  .stat .l{color:var(--mut);font-size:12.5px;margin-top:8px;font-weight:600}
+
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden;min-width:0}
+  .card .ic{font-size:28px;margin-bottom:10px;display:block}
+  .card .step{position:absolute;top:16px;right:16px;font-family:var(--disp);font-size:12px;color:var(--mut2)}
+  .card h3{font-family:var(--disp);font-weight:900;font-size:16px;margin:0 0 8px;letter-spacing:.01em}
+  .card p{color:var(--mut);font-size:14px;margin:0}
+  .card p+p{margin-top:8px}
+  .card b{color:var(--ink)}
+
+  .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:24px}
+  .place{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:#000}
+  .place img{width:100%;height:100%;object-fit:cover}
+  .place div{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+  .place b{display:block;font-size:14px}
+  .place span{font-size:12px;color:#d6d7de}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:12px;margin-top:12px}
+  .gallery-group-label{font-family:var(--disp);letter-spacing:.18em;font-size:12px;color:var(--ink);text-transform:uppercase;margin:26px 0 4px}
+  .gallery-group-label span{color:var(--mut2);letter-spacing:.06em}
+  .gitem{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:2/3}
+  .gitem img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .gitem:hover img{transform:scale(1.05)}
+  .gitem span{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 8px;font-size:12px;font-weight:800;color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.9));overflow-wrap:anywhere}
+  .gitem .pw{display:block;font-style:normal;font-size:11px;font-weight:700;color:#d8d9e0;margin-top:1px}
+  .gitem .rc{position:absolute;top:7px;left:7px;z-index:2;font-size:10px;font-weight:900;letter-spacing:.04em;
+    text-transform:uppercase;padding:2px 7px;border-radius:6px;color:#0a0a0e;background:var(--c,#888)}
+  .rC{--c:#c79a6c}.rU{--c:#57d364}.rR{--c:#4da6ff}.rE{--c:#c98ae0}.rL{--c:#ffd700}
+  .rM{background:linear-gradient(115deg,#c86bff,#4da6ff,#52e300)!important}
+  .gitem.myth{border:1px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(115deg,#c86bff,#4da6ff,#52e300) border-box}
+
+  .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,150px),1fr));gap:12px;margin-top:24px}
+  .pack{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:2/3}
+  .pack img{width:100%;height:100%;object-fit:cover}
+  .pack div{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+  .pack b{display:block;font-size:13px}
+  .pack span{font-size:11.5px;color:#d6d7de;line-height:1.4;display:block}
+
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+  .mode{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px}
+  .mode h3{font-family:var(--disp);font-size:15px;margin:0 0 6px}
+  .mode p{margin:0;color:var(--mut);font-size:13.5px}
+  .mode .when{display:inline-block;margin-bottom:8px;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;color:#0a0a0e;background:#52e300}
+  .mode .when.later{background:#3a3a46;color:#d0d0da}
+  .arenas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .arenas span{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:center;margin-top:20px}
+  .split img{border-radius:18px;border:1px solid var(--line);width:100%;max-width:420px;margin:0 auto}
+
+  .cta-band{background:linear-gradient(115deg,rgba(255,180,42,.14),rgba(82,227,0,.1),rgba(200,107,255,.12));
+    border:1px solid var(--line2);border-radius:24px;padding:clamp(24px,6vw,52px);text-align:center;margin:10px 0}
+  .cta-band h3{font-family:var(--disp);font-size:clamp(20px,4vw,28px);margin:0 0 10px}
+  .cta-band p{color:#cfd0d8;max-width:58ch;margin:0 auto}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+  summary{cursor:pointer;font-weight:800;font-size:14.5px;min-height:24px}
+  details p{color:var(--mut);font-size:14px;margin:10px 0 0}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;margin-top:30px}
+  .disclaimer{background:rgba(255,178,77,.05);border:1px solid rgba(255,178,77,.2);border-radius:14px;padding:18px 20px;margin-bottom:26px}
+  .disclaimer h4{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffcf8f}
+  .disclaimer p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.6}
+  .foot-social{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .foot-social a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;min-height:40px;
+    border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink)}
+  .foot-social a:hover{border-color:var(--g);color:var(--g)}
+  .foot-b{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .foot-b .fm{font-family:var(--disp);font-weight:900;letter-spacing:.24em;font-size:13px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .foot-b .fine{color:var(--mut2);font-size:12px}
+</style>
+<style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html#glgHub"><img src="img/glg/glg-icon.png" alt="GLG"><span class="wm">GREENLIFEGAME</span></a>
+    <div class="nav-links">
+      <a href="index.html#glgHub">🎮 All Games</a>
+      <a class="cur" href="#top">Dino Island</a>
+      <a href="#island">The Island</a>
+      <a href="#dinos">Dinos</a>
+      <a href="#battles">Battles</a>
+      <a href="#economy">Earning</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <nav class="gpills" aria-label="Jump to a section">
+    <a href="#island">🌴 The Island</a>
+    <a href="#dinos">🦖 Dinos</a>
+    <a href="#battles">⚔️ Battles</a>
+    <a href="#economy">💚 Earning</a>
+    <a href="#faq">❓ FAQ</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="logo" src="img/dino/dino-island-logo.png" alt="Dino Island logo" width="256" height="312">
+    <div class="badge"><i></i> Launches Tue Dec 22 · 8pm ET</div>
+    <h1 class="wm">DINO ISLAND</h1>
+    <p class="tagline">Collect. Hatch. Battle. Earn.</p>
+    <p class="subline">Open crates, hatch eggs and build an island of 27 dinosaur species and 6 Mythicals. Put them in the right habitat to earn <b style="color:var(--ink)">$GREEN</b>, then take your team into turn-based 3D battles.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#dinos">🦖 Meet the dinos</a>
+      <a class="btn btn-ghost" href="#battles">⚔️ How battles work</a>
+    </div>
+    <div class="dates">
+      <div><b>Fri Dec 18</b><span>Early sign-up opens</span><small>dinoisland.greenlifegame.com</small></div>
+      <div><b>Tue Dec 22</b><span>Island opens · 8pm ET</span><small data-launch="2026-12-23T01:00:00Z">&nbsp;</small></div>
+    </div>
+  </header>
+
+  <!-- WHAT IS IT -->
+  <section id="about">
+    <div class="eyebrow">What is Dino Island</div>
+    <h2>A dino collection game <span class="g">that pays you to care for it.</span></h2>
+    <p class="lede">Dino Island is the fourth game on the GreenLifeGame platform. Every dino has <b>Earn Power</b>. The more Earn Power working on your island, the bigger your share of Dino Island's own <b>250B $GREEN</b> pool. There are <b>no raids and no jackpots</b>: nobody can take what your island earns, and everything it earns goes to your claim.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">27</div><div class="l">Dino species</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">Mythicals</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Habitats + Out N Wild</div></div>
+      <div class="stat"><div class="n">250B</div><div class="l">$GREEN pool for this game</div></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="eyebrow">How it works</div>
+    <h2>Open → Place → Hatch → <span class="g">Claim.</span></h2>
+    <div class="grid g4" style="margin-top:26px">
+      <div class="card"><span class="step">1</span><span class="ic">📦</span><h3>Open crates</h3><p>Dinos, eggs and boosts come out of crates. The odds for every crate are shown in the game before you open it.</p></div>
+      <div class="card"><span class="step">2</span><span class="ic">🌴</span><h3>Place your dinos</h3><p>Every new dino lands in <b>Out N Wild</b>. Move it to its home habitat to earn at full power. You can move dinos any time.</p></div>
+      <div class="card"><span class="step">3</span><span class="ic">🥚</span><h3>Hatch and breed</h3><p>Eggs hatch in incubators. Breed two dinos for a chance at a rarer egg. Breeds can fail, and each dino has a lifetime breed limit.</p></div>
+      <div class="card"><span class="step">4</span><span class="ic">💚</span><h3>Claim every day</h3><p>Your $GREEN builds up every second. Claim at least once a day: each missed day lowers your earn rate until you claim again.</p></div>
+    </div>
+  </section>
+
+  <!-- THE ISLAND -->
+  <section id="island">
+    <div class="eyebrow">The island</div>
+    <h2>Where a dino lives <span class="g">decides what it earns.</span></h2>
+    <p class="lede">Each species belongs to one habitat: Jungle, Desert, Water or Atrium. In its own <b>Show Area</b> it earns at full power and is safe. In <b>Out N Wild</b> it earns 10% and its 90-day clock runs. Mythicals live in their own Sanctuaries.</p>
+    <div class="places">
+      <div class="place"><img loading="lazy" src="img/dino/places/show-jungle.jpg" alt="Jungle Show Area" width="640" height="960"><div><b>🌿 Jungle</b><span>Show Area · full power</span></div></div>
+      <div class="place"><img loading="lazy" src="img/dino/places/show-desert.jpg" alt="Desert Show Area" width="640" height="960"><div><b>🏜️ Desert</b><span>Show Area · full power</span></div></div>
+      <div class="place"><img loading="lazy" src="img/dino/places/show-water.jpg" alt="Water Show Area" width="640" height="960"><div><b>🌊 Water</b><span>Show Area · full power</span></div></div>
+      <div class="place"><img loading="lazy" src="img/dino/places/show-atrium.jpg" alt="Atrium Show Area" width="640" height="960"><div><b>🦅 Atrium</b><span>Show Area · full power</span></div></div>
+      <div class="place"><img loading="lazy" src="img/dino/places/outnwild.jpg" alt="Out N Wild" width="640" height="960"><div><b>🌴 Out N Wild</b><span>10% power · 90-day clock</span></div></div>
+      <div class="place"><img loading="lazy" src="img/dino/places/sanctuary-dragrex.jpg" alt="Dragrex Sanctuary" width="640" height="960"><div><b>🔥 Sanctuaries</b><span>Mythicals only · no clock</span></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><span class="ic">🏞️</span><h3>Show Areas</h3><p>Each habitat starts with 2 spots and grows by 2 per level, up to 20 at level 10. A dino in a Show Area earns at full power and its clock is paused.</p></div>
+      <div class="card"><span class="ic">⏳</span><h3>Out N Wild</h3><p>Room for every dino, at 10% power. Prey here run a 90-day clock that pauses when they move out and never resets. When it runs out the dino leaves, with a 30% chance of leaving an egg of the same rarity.</p></div>
+      <div class="card"><span class="ic">🥚</span><h3>Incubators</h3><p>You start with 2. Each upgrade adds 2 more, up to level 10, with special incubators at levels 5 and 10. Every egg needs an incubator to hatch.</p></div>
+    </div>
+  </section>
+
+  <!-- DINOS -->
+  <section id="dinos">
+    <div class="eyebrow">The roster</div>
+    <h2>27 species, <span class="g">5 rarities, 4 habitats.</span></h2>
+    <p class="lede">Every card has its own art, and every species has its own 3D battle model. Rarer dinos carry more Earn Power, health and attack. Level a dino up to make it stronger: with $GREEN to level 7, and with battle points after that.</p>
+    <div class="gallery-group-label">Common <span>· 6 species</span></div>
+    <div class="gallery">
+      <div class="gitem"><b class="rc rC">Common</b><img loading="lazy" src="img/dino/cards/deinonychus.jpg" alt="Deinonychus" width="360" height="540"><span>Deinonychus<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rC">Common</b><img loading="lazy" src="img/dino/cards/diplodocus.jpg" alt="Diplodocus" width="360" height="540"><span>Diplodocus<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rC">Common</b><img loading="lazy" src="img/dino/cards/gallimimus.jpg" alt="Gallimimus" width="360" height="540"><span>Gallimimus<i class="pw">🏜️ Desert</i></span></div>
+      <div class="gitem"><b class="rc rC">Common</b><img loading="lazy" src="img/dino/cards/pachycephalosaurus.jpg" alt="Pachycephalosaurus" width="360" height="540"><span>Pachycephalosaurus<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rC">Common</b><img loading="lazy" src="img/dino/cards/suchomimus.jpg" alt="Suchomimus" width="360" height="540"><span>Suchomimus<i class="pw">🌊 Water</i></span></div>
+      <div class="gitem"><b class="rc rC">Common</b><img loading="lazy" src="img/dino/cards/torosaurus.jpg" alt="Torosaurus" width="360" height="540"><span>Torosaurus<i class="pw">🏜️ Desert</i></span></div>
+    </div>
+    <div class="gallery-group-label">Uncommon <span>· 6 species</span></div>
+    <div class="gallery">
+      <div class="gitem"><b class="rc rU">Uncommon</b><img loading="lazy" src="img/dino/cards/plesiosaurus.jpg" alt="Plesiosaurus" width="360" height="540"><span>Plesiosaurus<i class="pw">🌊 Water</i></span></div>
+      <div class="gitem"><b class="rc rU">Uncommon</b><img loading="lazy" src="img/dino/cards/microraptor.jpg" alt="Microraptor" width="360" height="540"><span>Microraptor<i class="pw">🦅 Atrium</i></span></div>
+      <div class="gitem"><b class="rc rU">Uncommon</b><img loading="lazy" src="img/dino/cards/dilophosaurus.jpg" alt="Dilophosaurus" width="360" height="540"><span>Dilophosaurus<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rU">Uncommon</b><img loading="lazy" src="img/dino/cards/archaeopteryx.jpg" alt="Archaeopteryx" width="360" height="540"><span>Archaeopteryx<i class="pw">🦅 Atrium</i></span></div>
+      <div class="gitem"><b class="rc rU">Uncommon</b><img loading="lazy" src="img/dino/cards/styracosaurus.jpg" alt="Styracosaurus" width="360" height="540"><span>Styracosaurus<i class="pw">🏜️ Desert</i></span></div>
+      <div class="gitem"><b class="rc rU">Uncommon</b><img loading="lazy" src="img/dino/cards/elasmosaurus.jpg" alt="Elasmosaurus" width="360" height="540"><span>Elasmosaurus<i class="pw">🌊 Water</i></span></div>
+    </div>
+    <div class="gallery-group-label">Rare <span>· 6 species</span></div>
+    <div class="gallery">
+      <div class="gitem"><b class="rc rR">Rare</b><img loading="lazy" src="img/dino/cards/ankylosaurus.jpg" alt="Ankylosaurus" width="360" height="540"><span>Ankylosaurus<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rR">Rare</b><img loading="lazy" src="img/dino/cards/brachiosaurus.jpg" alt="Brachiosaurus" width="360" height="540"><span>Brachiosaurus<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rR">Rare</b><img loading="lazy" src="img/dino/cards/allosaurus.jpg" alt="Allosaurus" width="360" height="540"><span>Allosaurus<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rR">Rare</b><img loading="lazy" src="img/dino/cards/baryonyx.jpg" alt="Baryonyx" width="360" height="540"><span>Baryonyx<i class="pw">🌊 Water</i></span></div>
+      <div class="gitem"><b class="rc rR">Rare</b><img loading="lazy" src="img/dino/cards/carcharodontosaurus.jpg" alt="Carcharodontosaurus" width="360" height="540"><span>Carcharodontosaurus<i class="pw">🏜️ Desert</i></span></div>
+      <div class="gitem"><b class="rc rR">Rare</b><img loading="lazy" src="img/dino/cards/stegosaurus.jpg" alt="Stegosaurus" width="360" height="540"><span>Stegosaurus<i class="pw">🌿 Jungle</i></span></div>
+    </div>
+    <div class="gallery-group-label">Epic <span>· 5 species</span></div>
+    <div class="gallery">
+      <div class="gitem"><b class="rc rE">Epic</b><img loading="lazy" src="img/dino/cards/pteranodon.jpg" alt="Pteranodon" width="360" height="540"><span>Pteranodon<i class="pw">🦅 Atrium</i></span></div>
+      <div class="gitem"><b class="rc rE">Epic</b><img loading="lazy" src="img/dino/cards/giganotosaurus.jpg" alt="Giganotosaurus" width="360" height="540"><span>Giganotosaurus<i class="pw">🏜️ Desert</i></span></div>
+      <div class="gitem"><b class="rc rE">Epic</b><img loading="lazy" src="img/dino/cards/triceratops.jpg" alt="Triceratops" width="360" height="540"><span>Triceratops<i class="pw">🏜️ Desert</i></span></div>
+      <div class="gitem"><b class="rc rE">Epic</b><img loading="lazy" src="img/dino/cards/velociraptor.jpg" alt="Velociraptor" width="360" height="540"><span>Velociraptor<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rE">Epic</b><img loading="lazy" src="img/dino/cards/spinosaurus.jpg" alt="Spinosaurus" width="360" height="540"><span>Spinosaurus<i class="pw">🌊 Water</i></span></div>
+    </div>
+    <div class="gallery-group-label">Legendary <span>· 4 species</span></div>
+    <div class="gallery">
+      <div class="gitem"><b class="rc rL">Legendary</b><img loading="lazy" src="img/dino/cards/quetzalcoatlus.jpg" alt="Quetzalcoatlus" width="360" height="540"><span>Quetzalcoatlus<i class="pw">🦅 Atrium</i></span></div>
+      <div class="gitem"><b class="rc rL">Legendary</b><img loading="lazy" src="img/dino/cards/carnotaurus.jpg" alt="Carnotaurus" width="360" height="540"><span>Carnotaurus<i class="pw">🏜️ Desert</i></span></div>
+      <div class="gitem"><b class="rc rL">Legendary</b><img loading="lazy" src="img/dino/cards/trex.jpg" alt="T-Rex" width="360" height="540"><span>T-Rex<i class="pw">🌿 Jungle</i></span></div>
+      <div class="gitem"><b class="rc rL">Legendary</b><img loading="lazy" src="img/dino/cards/mosasaurus.jpg" alt="Mosasaurus" width="360" height="540"><span>Mosasaurus<i class="pw">🌊 Water</i></span></div>
+    </div>
+    <div class="gallery-group-label">Mythical <span>· Sanctuary only</span></div>
+    <div class="gallery">
+      <div class="gitem myth"><b class="rc rM">Mythical</b><img loading="lazy" src="img/dino/cards/dragrex-original.jpg" alt="Dragrex" width="360" height="540"><span>Dragrex<i class="pw">🔥 5 skins: Original, Crimson, Frost, Storm, Desert</i></span></div>
+      <div class="gitem myth"><b class="rc rM">Mythical</b><img loading="lazy" src="img/dino/cards/embyrex.jpg" alt="Embyrex" width="360" height="540"><span>Embyrex<i class="pw">🔥 The rarest dino on the island</i></span></div>
+    </div>
+    <p class="lede" style="margin-top:18px;font-size:14px">Mythicals cannot breed and never go into Out N Wild. They live in their Sanctuary with no clock.</p>
+  </section>
+
+  <!-- SOULBOUND -->
+  <section id="soulbound">
+    <div class="split">
+      <img loading="lazy" src="img/dino/cards/soulbound.jpg" alt="The Soulbound" width="360" height="540" style="max-width:300px">
+      <div>
+        <div class="eyebrow">Your partner</div>
+        <h2>One Soulbound <span class="g">per island, for good.</span></h2>
+        <p class="lede">Every island comes with a Soulbound. It cannot be sold or traded. It starts out like a Deinonychus and grows with you, level by level, up to level 50.</p>
+        <div class="grid" style="margin-top:18px;gap:10px">
+          <div class="card" style="padding:16px"><p><b>🎨 Pick its look.</b> Switch it between its own green-rune look and any of the 27 species, any time, at no cost. The look never changes its stats.</p></div>
+          <div class="card" style="padding:16px"><p><b>✨ Soulbound Duels.</b> It fights only other Soulbounds, one on one, with its own trophy count. Its stats are capped by level band, so every duel starts fair.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRATES -->
+  <section id="crates">
+    <div class="eyebrow">Crates</div>
+    <h2>Five crates. <span class="g">Every odd shown first.</span></h2>
+    <p class="lede">Crates are how dinos, eggs and boosts enter the game. Each one shows its odds in the game before you open it, and the server rolls against that same table. $GREEN spent on crates is burned.</p>
+    <div class="packs">
+      <div class="pack"><img loading="lazy" src="img/dino/packs/dino.jpg" alt="Dino crate" width="360" height="540"><div><b>Dino Pack</b><span>1 dino, any rarity up to Mythical</span></div></div>
+      <div class="pack"><img loading="lazy" src="img/dino/packs/egg.jpg" alt="Egg crate" width="360" height="540"><div><b>Egg Pack</b><span>1 egg to hatch in an incubator</span></div></div>
+      <div class="pack"><img loading="lazy" src="img/dino/packs/mystery.jpg" alt="Mystery crate" width="360" height="540"><div><b>Mystery Pack</b><span>Rolls a Dino, Egg or Boost pack</span></div></div>
+      <div class="pack"><img loading="lazy" src="img/dino/packs/boost.jpg" alt="Boost crate" width="360" height="540"><div><b>Boost Pack</b><span>1 boost for Earn Power or hatching</span></div></div>
+      <div class="pack"><img loading="lazy" src="img/dino/packs/primo.jpg" alt="Primo crate" width="360" height="540"><div><b>Primo Pack</b><span>Rare or better · 1 a day</span></div></div>
+    </div>
+  </section>
+
+  <!-- BATTLES -->
+  <section id="battles">
+    <div class="eyebrow">Battles</div>
+    <h2>Turn-based 3D battles, <span class="g">sizes and all.</span></h2>
+    <p class="lede">Pick a team, then choose each dino's move every turn: <b>Attack</b>, <b>Defend</b> (blocks half the damage until its next turn) or save up for a <b>Special</b> that hits four times as hard. Teams have a points cap, so a squad of Mythicals is off the table. Dinos keep their real sizes in battle, which makes it fun when a small one beats a big one.</p>
+    <div class="modes">
+      <div class="mode"><span class="when">At launch</span><h3>🎮 Fun Play</h3><p>Practice as much as you like. Win battle points to level your dinos.</p></div>
+      <div class="mode"><span class="when">At launch</span><h3>🏆 Ranked Play</h3><p>Win trophies and climb six arenas. Trophies go up on a win and down on a loss.</p></div>
+      <div class="mode"><span class="when">At launch</span><h3>✨ Soulbound Duel</h3><p>Your Soulbound against another Soulbound at your level, free or ranked.</p></div>
+      <div class="mode"><span class="when later">After launch</span><h3>💰 High Stakes &amp; 🏟️ Tournaments</h3><p>Wagered battles and hosted brackets, with the standard 5% fee (2.5% burned, 2.5% treasury). Soulbound tournaments come first.</p></div>
+    </div>
+    <div class="arenas" aria-label="Ranked arenas">
+      <span>🥚 Hatchling Grounds</span><span>🌿 Fern Valley</span><span>🕳️ Tar Pits</span><span>🌋 Volcano Ridge</span><span>⛰️ Apex Plateau</span><span>👑 Titan's Crown</span>
+    </div>
+    <p class="lede" style="margin-top:16px;font-size:14px">At launch you battle rival teams the server builds to match yours. Live player-vs-player matches open as the player base grows. The server decides every result, using the same rules you see.</p>
+  </section>
+
+  <!-- ECONOMY -->
+  <section id="economy">
+    <div class="eyebrow">Earning</div>
+    <h2>One shared token, <span class="g">its own fixed pool.</span></h2>
+    <p class="lede">Dino Island pays from its own <b>250B $GREEN</b> pool, part of the platform's fixed 1 trillion supply. The pool opens at <b>0.025% a day</b> of what is left, so it shrinks slowly and never runs out on a cliff. Your share is your island's Earn Power out of everyone's.</p>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><span class="ic">🛡️</span><h3>No raids, no jackpots</h3><p>Nobody can take what your island earns. All of it goes to your claim, not into a pot.</p></div>
+      <div class="card"><span class="ic">📅</span><h3>Show up daily</h3><p>Each day you skip claiming lowers your earn rate. Claim again and it comes back.</p></div>
+      <div class="card"><span class="ic">🔥</span><h3>Spend it, burn it</h3><p>Every $GREEN spent in the game (crates, levels, breeding) is burned forever.</p></div>
+      <div class="card"><span class="ic">🏪</span><h3>Player marketplace</h3><p>List dinos, eggs and boosts for SOL. A 10% fee: 90% to the seller, 5% buyback-and-burn, 5% treasury. Floors are set per rarity.</p></div>
+      <div class="card"><span class="ic">🤝</span><h3>Referrals</h3><p>Entry is by invite code or the "match me" button. Your referrers get 3%, 1% and 0.01% of your claims. That cut comes out of the claim, never out of the pool.</p></div>
+      <div class="card"><span class="ic">💬</span><h3>No chat</h3><p>Emotes and preset sayings only, so there is nothing to moderate and nobody to harass you.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="eyebrow">FAQ</div>
+    <h2>Straight answers.</h2>
+    <details><summary>When does Dino Island open?</summary><p>Early sign-up opens Fri Dec 18 at dinoisland.greenlifegame.com. Signing up holds your spot and gives you your own referral code. The island opens Tue Dec 22 at 8pm ET.</p></details>
+    <details><summary>Do I need the other GLG games?</summary><p>No. Each game stands on its own. They share only the $GREEN token, its liquidity pool and a few platform extras like the Master Pass.</p></details>
+    <details><summary>Can someone raid my island?</summary><p>No. Dino Island has no raids. The only ways a dino leaves your island are selling it, feeding it to another dino, or letting its Out N Wild clock run out.</p></details>
+    <details><summary>Are the odds fair?</summary><p>Every crate, egg and breed shows its odds before you commit, and the server rolls against that same table. Battle results come from the server using the rules shown on screen.</p></details>
+    <details><summary>Which wallet should I use?</summary><p>Any Solana wallet that supports Wallet Standard, such as Phantom. On a phone, open the game inside your wallet's own browser for the smoothest connection.</p></details>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-band">
+      <h3>Opens Tue Dec 22, 8pm ET.</h3>
+      <p>Sign up early from Fri Dec 18 to hold your spot and get your referral code. Until then, nothing here is for sale.</p>
+      <div class="cta" style="margin-top:20px">
+        <a class="btn btn-primary" href="games.html">🆚 Compare the four games</a>
+        <a class="btn btn-ghost" href="index.html#glgHub">🎮 See the whole platform</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <h4>⚠️ Important — please read</h4>
+      <p>Dino Island is a play-to-earn video game for Solana, part of the GreenLifeGame (GLG) platform. It has not launched yet. Details on this page come from the current build and may change before launch. This page is for information only. It is not financial, investment or legal advice, and not an offer to buy or sell any token, security or asset. Only trust links and the token address posted by @GreenLifeGame.</p>
+    </div>
+    <div class="foot-social">
+      <a href="index.html#glgHub">🎮 All GLG Games</a>
+      <a href="simple-farmer.html">🌾 Simple Farmer</a>
+      <a href="mother-lode.html">⛏️ Mother Lode</a>
+      <a href="green-life.html">🌿 GREEN LIFE</a>
+      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener">𝕏 @GreenLifeGame</a>
+      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener">✈️ Telegram</a>
+    </div>
+    <div class="foot-b">
+      <div class="fm">GREENLIFEGAME</div>
+      <div class="fine">$GREEN · shared across the GLG platform · built on Solana</div>
+    </div>
+  </div>
+<div style="text-align:center;font-size:12.5px;margin-top:16px"><a href="terms.html" style="color:#9a9aa8">Terms &amp; Conditions</a> · Play at your own risk</div>
+</footer>
+
+<script src="play-now.js" defer></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="img/mother-lode-brand/mother-lode-icon.jpg">
 <title>Mother Lode — Dig Deep. Strike Rich. | GreenLifeGame</title>
 <!-- link previews + canonical (SEO pass 2026-12-11) -->
 <link rel="canonical" href="https://greenlifegame.com/mother-lode.html">
@@ -89,8 +90,8 @@
   .stat .l{color:var(--mut);font-size:12.5px;margin-top:8px;font-weight:600}
 
   .grid{display:grid;gap:18px}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
   .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
   .card .ic{font-size:28px;margin-bottom:12px;display:block}
   .card h3{font-family:var(--disp);font-weight:900;font-size:16px;margin:0 0 8px;letter-spacing:.01em}
@@ -167,6 +168,7 @@
       <a href="green-life.html">GREEN LIFE</a>
       <a href="simple-farmer.html">Simple Farmer</a>
       <a class="cur" href="#top">Mother Lode</a>
+      <a href="dino-island.html">Dino Island</a>
       <a href="#rigs">Rigs</a>
       <a href="#sites">Sites</a>
       <a href="#moon">The Moon</a>
@@ -179,8 +181,8 @@
 
   <!-- HERO -->
   <header class="hero">
-    <div class="logo" style="display:grid;place-items:center;font-size:clamp(52px,10vw,72px);background:linear-gradient(150deg,#2b2011,#0d0a06);border:1px solid rgba(255,201,77,.35)">⛏️</div>
-    <div class="badge"><i></i> Complete · Testing on Devnet · GLG Platform · Medium Tier</div>
+    <img class="logo" src="img/mother-lode-brand/mother-lode-icon.jpg" alt="Mother Lode logo" width="132" height="132" style="object-fit:cover;box-shadow:0 0 60px rgba(255,201,77,.35)">
+    <div class="badge"><i></i> Launches Sun Dec 20 · 8pm ET · Testing on Devnet · Medium Tier</div>
     <h1 class="wm">MOTHER LODE</h1>
     <p class="tagline">Dig deep. Strike rich.</p>
     <p class="subline">Five sites. Eighteen machines. A fixed pool of <b style="color:var(--ink)">$GREEN</b> that shrinks a little every day — and a jackpot you can't see until you pull the rig. The same token every GreenLifeGame title shares, inside its own mining economy.</p>
@@ -299,19 +301,21 @@
   <section id="economy">
     <div class="eyebrow">The economy</div>
     <h2>One shared token, <span class="g">its own fixed pool.</span></h2>
-    <p class="lede">Mother Lode earns from a <b style="color:var(--ink)">200B $GREEN</b> emissions pool — its own slice of the platform's fixed 1 trillion supply, in its own vault. The pool releases 0.05% of whatever remains each day, so it decays smoothly and never quite empties. Your earnings are your share of total network Mining Power, which means a bigger rig helps you and not the pool: making every machine more powerful would just raise the denominator too.</p>
+    <p class="lede">Mother Lode earns from a <b style="color:var(--ink)">200B $GREEN</b> emissions pool — its own slice of the platform's fixed 1 trillion supply, in its own vault. At launch the pool releases 0.025% of whatever remains each day (the rate can be raised later as the game grows, never above 2%), so it decays smoothly and never quite empties. Your earnings are your share of total network Mining Power, which means a bigger rig helps you and not the pool: making every machine more powerful would just raise the denominator too.</p>
     <div class="grid g3" style="margin-top:30px">
       <div class="card"><span class="ic">🔒</span><h3>Fixed and shared</h3><p>1 trillion $GREEN minted once across the whole platform, then never again. Mother Lode's 200B is its own vault — no game's contract ever touches another's.</p></div>
       <div class="card"><span class="ic">🔥</span><h3>Spend it, burn it</h3><p>Every $GREEN spent inside the game is burned forever. Supply only ever shrinks.</p></div>
       <div class="card"><span class="ic">⏱️</span><h3>Mining takes time to cash in</h3><p>Earnings accrue every second, but the Claim button waits three hours between uses — the one mechanic that's Mother Lode's alone.</p></div>
+      <div class="card"><span class="ic">⚔️</span><h3>Raids, with limits</h3><p>Other miners can raid you. A win takes 20% of what you are holding, not all of it. Shields keep you safe for a while, and jackpot winnings and referral earnings can never be raided.</p></div>
     </div>
   </section>
 
   <!-- CTA -->
   <section>
     <div class="cta-band">
-      <h3>Not live yet — and we won't pretend otherwise.</h3>
-      <p>Mother Lode is in active development. Nothing here touches Solana yet, there is no $GREEN token in existence, and no part of this game takes real money today. When that changes, it will change here first.</p>
+      <h3>Opens Sun Dec 20, 8pm ET.</h3>
+      <p>Early sign-up opens Fri Dec 18 at motherlode.greenlifegame.com and holds your spot. Until launch the game runs on Solana devnet with test tokens that have no value, and nothing is for sale.</p>
+      <p style="margin-top:10px;font-weight:800;font-variant-numeric:tabular-nums" data-launch="2026-12-21T01:00:00Z">&nbsp;</p>
       <div class="cta" style="margin-top:20px">
         <a class="btn btn-primary" href="index.html#glgHub">🎮 See the whole platform</a>
         <a class="btn btn-ghost" href="green-life.html">🌿 GREEN LIFE</a>
@@ -325,12 +329,13 @@
   <div class="wrap">
     <div class="disclaimer">
       <h4>⚠️ Important — please read</h4>
-      <p>Mother Lode is a play-to-earn video game in development for Solana, part of the GreenLifeGame (GLG) platform. It is not live, and no $GREEN token exists yet. This page is for informational purposes only — it is not financial, investment, or legal advice, and not an offer or solicitation to buy or sell any token, security, or asset. Do your own research.</p>
+      <p>Mother Lode is a play-to-earn video game in development for Solana, part of the GreenLifeGame (GLG) platform. It opens Sun Dec 20; until then it runs on Solana devnet with test tokens that have no value. This page is for informational purposes only — it is not financial, investment, or legal advice, and not an offer or solicitation to buy or sell any token, security, or asset. Do your own research.</p>
     </div>
     <div class="foot-social">
       <a href="index.html#glgHub">🎮 All GLG Games</a>
       <a href="green-life.html">🌿 GREEN LIFE</a>
       <a href="simple-farmer.html">🌾 Simple Farmer</a>
+      <a href="dino-island.html">🦖 Dino Island</a>
     </div>
     <div class="foot-b">
       <div class="fm">GREENLIFEGAME</div>

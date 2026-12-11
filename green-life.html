@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="img/logo.png">
 <title>GREEN LIFE 420 Edition — Fixed-Supply P2E on Solana</title>
 <!-- link previews + canonical (SEO pass 2026-12-11) -->
 <link rel="canonical" href="https://greenlifegame.com/green-life.html">
@@ -100,8 +101,8 @@
 
   /* cards grid */
   .grid{display:grid;gap:18px}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
   .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
   .card .ic{font-size:30px;margin-bottom:12px;display:block}
   .card h3{font-family:var(--disp);font-weight:900;font-size:17px;margin:0 0 8px;letter-spacing:.01em}
@@ -310,6 +311,7 @@
   .gpills a:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--g)}
   .gpills a.cur{color:#0a0a0e;background:var(--grad);border-color:transparent}
 </style>
+<style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
 </head>
 <body>
 
@@ -318,6 +320,7 @@
     <a class="nav-logo" href="index.html#glgHub"><img src="img/glg/glg-icon.png" alt="GreenLifeGame"><span class="wm">GREENLIFEGAME</span></a>
     <div class="nav-links">
       <a href="index.html#glgHub">🎮 All Games</a>
+      <a href="dino-island.html">Dino Island</a>
       <a href="#about">Overview</a>
       <a href="#play">How to Play</a>
       <a href="#token">Tokenomics</a>
@@ -353,7 +356,7 @@
        one. -->
   <header class="hero">
     <img class="logo" src="img/logo.png" alt="GREEN LIFE logo">
-    <div class="badge"><i></i> Complete · Testing on Devnet · GLG Platform · Easy / Medium / Degen</div>
+    <div class="badge"><i></i> Launches Mon Dec 21 · 8pm ET · Testing on Devnet · Easy / Medium / Degen</div>
     <h1 class="wm">GREEN&nbsp;LIFE</h1>
     <p class="tagline" style="margin-top:-6px;letter-spacing:.18em">420 EDITION</p>
     <p class="tagline">Grow. Breed. Raid. Earn.</p>
@@ -489,7 +492,7 @@
     <div class="grid g3" style="margin-top:34px">
       <div class="card"><span class="ic">🔒</span><h3>Minted once</h3><p>1 trillion $GREEN created at launch, shared across every GreenLifeGame title. The mint authority is burned — no team faucet, no surprise inflation, ever.</p></div>
       <div class="card"><span class="ic">🔥</span><h3>Deflationary by design</h3><p>Breeding, combines, $GREEN pack buys and PvP fees are burned forever, not recycled — and half of every marketplace fee buys $GREEN back and burns it.</p></div>
-      <div class="card"><span class="ic">🌊</span><h3>Slow, fair emissions</h3><p>Rewards flow from GREEN LIFE's own 250B pool, which decays ~0.069%/day (about a 2.75-year half-life), so early growers don't drain it and there's runway for years.</p></div>
+      <div class="card"><span class="ic">🌊</span><h3>Slow, fair emissions</h3><p>Rewards flow from GREEN LIFE's own 250B pool, which opens at 0.025% a day of what is left (it can be raised later as the game grows, never above 2%), so early growers don't drain it and there's runway for years.</p></div>
     </div>
   </section>
 
@@ -648,9 +651,9 @@
     <h2>A whole game, <span class="g">not just a farm.</span></h2>
     <div class="grid g3" style="margin-top:30px">
       <div class="card"><span class="ic">🧬</span><h3>Breeding</h3><p>Cross two strains to chase a one-of-a-kind Mythical. Rarer parents, better odds — the only way to mint the top tier.</p></div>
-      <div class="card"><span class="ic">🎴</span><h3>Packs &amp; Reveals</h3><p>Rip Seed, Mystery, Booster, Weapons/Defend, and the premium daily PRIMO 3-Pack — every one with its own cinematic reveal. Mystery packs roll plants, boosts, or defend gear.</p></div>
+      <div class="card"><span class="ic">🎴</span><h3>Packs &amp; Reveals</h3><p>Rip Seed, Mystery, Booster, Weapons/Defend, and the premium PRIMO Pack (one a day) — every one with its own cinematic reveal. Mystery packs roll plants, boosts, or defend gear.</p></div>
       <div class="card"><span class="ic">🔧</span><h3>The Combine Bench</h3><p>Trade a stack of your lowest cards up into a top-tier prize — forge a Mystery Serum, a THC IV Line, a Gator Pit, or a shield from your spare commons.</p></div>
-      <div class="card"><span class="ic">🥚</span><h3>Weedster Egg</h3><p>Earn eggs by posting and referring friends. Crack them for guaranteed Epic+ pulls — the only non-breed path to a Mythical.</p></div>
+      <div class="card"><span class="ic">🥚</span><h3>Weedster Egg</h3><p>Earn egg ticks from the daily check-in and from friends you refer. Crack an egg for a guaranteed Epic or better pull, the only non-breed path to a Mythical.</p></div>
       <div class="card"><span class="ic">🎮</span><h3>PvP — Rob &amp; Raid</h3><p>Send crews to raid rival farms for 20% of their unclaimed $GREEN — a 3-hour shield after every raid stops anyone being hit back to back.</p></div>
       <div class="card"><span class="ic">🎰</span><h3>PvP — Spin The Bong</h3><p>2–10 growers ante up and the bong spins to pick winners across three game modes. Winner takes the pot.</p></div>
       <div class="card"><span class="ic">🍳</span><h3>The Kitchen</h3><p>Cook plant cards into grower boosts — premium, scarce consumables that multiply your whole operation.</p></div>
@@ -681,17 +684,17 @@
       <div class="phase now" style="--pc:rgba(82,227,0,.12)">
         <div class="dot">✅</div>
         <div><div class="when">Now · In progress</div><h3>The game is built &amp; in testing</h3>
-          <p>Core farming loop, three plant types, breeding, five pack types (incl. the daily PRIMO 3-Pack), the Weedster Egg, PvP (Rob/Raid &amp; Spin The Bong), Weapons &amp; shields to defend your farm, the Combine bench, the Kitchen, the player marketplace, referrals, 3D grow rooms, and original art for every strain, boost, weapon, and shield — all playable today on the public devnet test build.</p></div>
+          <p>Core farming loop, three plant types, breeding, five pack types (incl. the premium PRIMO Pack), the Weedster Egg, PvP (Rob/Raid &amp; Spin The Bong), Weapons &amp; shields to defend your farm, the Combine bench, the Kitchen, the player marketplace, referrals, 3D grow rooms, and original art for every strain, boost, weapon, and shield — all playable today on the public devnet test build.</p></div>
       </div>
       <div class="phase" style="--pc:rgba(77,166,255,.12)">
         <div class="dot">⚙️</div>
-        <div><div class="when">Now on devnet · Next: audits</div><h3>Solana smart contracts &amp; audits</h3>
-          <p>Now on devnet: emissions, referral payouts, PvP and lottery escrow, and the locked LP Reserve run as live Solana programs; farm, breeding and market logic runs on our server with real wallet-to-wallet payments. Next: hardening, audits, mainnet.</p></div>
+        <div><div class="when">On devnet now · Mainnet at launch</div><h3>Solana smart contracts</h3>
+          <p>Now on devnet: emissions, referral payouts, PvP and lottery escrow, and the locked LP Reserve run as live Solana programs; farm, breeding and market logic runs on our server with real wallet-to-wallet payments. Next: mainnet at launch.</p></div>
       </div>
       <div class="phase" style="--pc:rgba(200,107,255,.14)">
         <div class="dot">🚀</div>
-        <div><div class="when">Launch · Dec 21, 2026</div><h3>Public launch &amp; token generation</h3>
-          <p>The one-time mint of 1 trillion $GREEN and the public opening of GREEN LIFE. This is an estimated window, not a fixed date — <b>the game is not live yet and there is nothing to buy today.</b></p></div>
+        <div><div class="when">Dec 19 token · Dec 21 game, 8pm ET</div><h3>Token launch, then GREEN LIFE opens</h3>
+          <p>The one-time mint of 1 trillion $GREEN happens with Simple Farmer's launch on Sat Dec 19. GREEN LIFE opens Mon Dec 21 at 8pm ET, with early sign-up from Fri Dec 18 at greenlife.greenlifegame.com. <b>Nothing is for sale today.</b></p></div>
       </div>
       <div class="phase" style="--pc:rgba(255,178,77,.12)">
         <div class="dot">🍄</div>
@@ -706,7 +709,8 @@
     <div class="cta-band">
       <div class="eyebrow" style="color:#d7c4ff">Follow the grow</div>
       <h2 style="margin-bottom:12px">Early, but <span class="g">real.</span></h2>
-      <p class="lede center" style="max-width:52ch">GREEN LIFE isn't live yet — but the game is built and the genetics are ready. Dig into every strain while we finish the on-chain build.</p>
+      <p class="lede center" style="max-width:52ch">GREEN LIFE opens Mon Dec 21 at 8pm ET. The game is built and testing on devnet. Dig into every strain before day one.</p>
+      <p class="lede center" style="font-weight:800;font-variant-numeric:tabular-nums;margin-top:8px" data-launch="2026-12-22T01:00:00Z">&nbsp;</p>
       <div class="cta">
         <!-- DISABLED 2026-09-19 alongside #headstart above.
         <a class="btn btn-primary" href="#headstart" style="display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3">

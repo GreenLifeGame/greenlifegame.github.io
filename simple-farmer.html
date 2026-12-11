@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="img/farmer-brand/simple-farmer-icon.png">
 <title>Simple Farmer — Grow. Harvest. Earn. | GreenLifeGame</title>
 <!-- link previews + canonical (SEO pass 2026-12-11) -->
 <link rel="canonical" href="https://greenlifegame.com/simple-farmer.html">
@@ -89,8 +90,8 @@
   .stat .l{color:var(--mut);font-size:12.5px;margin-top:8px;font-weight:600}
 
   .grid{display:grid;gap:18px}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
   .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
   .card .ic{font-size:28px;margin-bottom:12px;display:block}
   .card h3{font-family:var(--disp);font-weight:900;font-size:16px;margin:0 0 8px;letter-spacing:.01em}
@@ -152,6 +153,7 @@
   .gpills a:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--g)}
   .gpills a.cur{color:#0a0a0e;background:var(--grad);border-color:transparent}
 </style>
+<style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
 </head>
 <body>
 
@@ -160,9 +162,10 @@
     <a class="nav-logo" href="index.html#glgHub"><img src="img/glg/glg-icon.png" alt="GreenLifeGame"><span class="wm">GREENLIFEGAME</span></a>
     <div class="nav-links">
       <a href="index.html#glgHub">🎮 All Games</a>
-      <a href="green-life.html">GREEN LIFE</a>
       <a class="cur" href="#top">Simple Farmer</a>
       <a href="mother-lode.html">Mother Lode</a>
+      <a href="green-life.html">GREEN LIFE</a>
+      <a href="dino-island.html">Dino Island</a>
       <a href="#crops">Crops</a>
       <a href="#boosts">Boosts</a>
       <a href="#tiers">Gardens</a>
@@ -181,7 +184,7 @@
   <!-- HERO -->
   <header class="hero">
     <img class="logo" src="img/farmer-brand/simple-farmer-icon.png" alt="Simple Farmer">
-    <div class="badge"><i></i> Complete · Testing on Devnet · GLG Platform · Easy Tier</div>
+    <div class="badge"><i></i> Launches Sat Dec 19 · 8pm ET · Testing on Devnet · Easy Tier</div>
     <h1 class="wm">SIMPLE FARMER</h1>
     <p class="tagline">Grow. Harvest. Earn.</p>
     <p class="subline">Plant real crops, wait out the grow, cash the harvest. Runs on <b style="color:var(--ink)">$GREEN</b> — the same token every GreenLifeGame title shares — inside its own farm economy, built as the easy on-ramp to the whole platform.</p>
@@ -318,9 +321,10 @@
   <!-- CTA -->
   <section>
     <div class="cta-band">
-      <div class="eyebrow center">In development</div>
-      <h2 class="center">Simple Farmer is <span class="g">being built in the open.</span></h2>
-      <p class="lede center">Live on Solana devnet with real wallets — test tokens only, mainnet comes later.</p>
+      <div class="eyebrow center">Launch</div>
+      <h2 class="center">Opens <span class="g">Sat Dec 19, 8pm ET.</span></h2>
+      <p class="lede center">The $GREEN token goes live the same day. Early sign-up opens Fri Dec 18 at simplefarmer.greenlifegame.com and holds your spot. Until launch you can try the test build on Solana devnet, with test tokens that have no value.</p>
+      <p class="lede center" style="font-weight:800;font-variant-numeric:tabular-nums;margin-top:8px" data-launch="2026-12-20T01:00:00Z">&nbsp;</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://test.simplefarmer.greenlifegame.com/" target="_blank" rel="noopener">▶ Play on Devnet</a>
         <a class="btn btn-ghost" href="index.html#glgHub">🎮 See all GLG games</a>
