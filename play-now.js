@@ -14,6 +14,8 @@
   .pn-btn{flex:none;margin-left:14px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0a0a0f;background:linear-gradient(115deg,#c86bff,#4da6ff,#52e300);box-shadow:0 0 18px rgba(82,227,0,.25)}
   .pn-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
   @media(max-width:760px){.pn-btn{margin-left:auto}}
+  /* phones: the wordmark + Play now + two icons were wider than the screen, which zoomed the whole page out (Cody 2026-12-11) */
+  @media(max-width:560px){nav .nav-logo .wm,nav .nav-logo span{display:none}.pn-btn{padding:8px 13px;font-size:12.5px;margin-left:auto}.nav-in{gap:10px}.nav-social{margin-left:0}}
   .pn-back{position:fixed;inset:0;z-index:1000;background:rgba(4,4,8,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
   .pn-back.on{display:flex}
   .pn-box{width:100%;max-width:720px;max-height:calc(100vh - 32px);overflow:auto;background:#101016;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;color:#eef0f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -45,7 +47,7 @@
       <div class="pn-grid">${GAMES.map((g, i) => `<div class="pn-tile">
         <a class="pn-top" href="${g.url}" target="_blank" rel="noopener"><img src="${g.icon}" alt="${g.name}"><div><div class="pn-name">${g.name}</div><div class="pn-sub">${g.tag}</div><div class="pn-when">${g.when}</div></div></a>
         <div class="pn-row"><a class="pn-open" href="${g.url}" target="_blank" rel="noopener">Open</a><button class="pn-copy" type="button" data-i="${i}">Copy link</button></div></div>`).join("")}</div>
-      <div class="pn-foot">On a phone, the smoothest way in is your wallet's own browser: tap <b>Copy link</b>, open Phantom, tap the browser tab and paste it.</div></div>`;
+      <div class="pn-foot">On a phone, the smoothest way in is your wallet's own browser: tap <b>Copy link</b>, open Phantom, tap the browser tab and paste it. By playing you agree to our <a href="terms.html" style="color:#52e300">Terms &amp; Conditions</a>.</div></div>`;
     document.body.appendChild(back);
     const open = () => { back.classList.add("on"); back.querySelector(".pn-x").focus(); };
     const close = () => { back.classList.remove("on"); btn.focus(); };
