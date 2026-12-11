@@ -439,14 +439,16 @@
   /* Game jump-pills — a second, unmissable way into each game's page.
      The tiles below are clickable, but nothing about a card says "click me"
      to someone who hasn't used the site before; these read as buttons. */
-  .glg-jump{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:26px}
+  .glg-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:460px;margin:26px auto 0}
   .glg-jump a,.glg-jump button{display:inline-flex;align-items:center;gap:7px;font:inherit;cursor:pointer;
     font-size:13px;font-weight:800;letter-spacing:.01em;padding:9px 16px;border-radius:999px;
     background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line2);
     color:var(--ink);transition:transform .16s,border-color .16s,color .16s}
   .glg-jump a:hover,.glg-jump button:hover{transform:translateY(-2px);border-color:var(--g);color:var(--g)}
-  .glg-jump a{flex-direction:column;gap:1px;line-height:1.25;padding:8px 16px}
-  .glg-jump .cd{display:block;font-size:11px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+  .glg-jump a{flex-direction:column;justify-content:center;gap:2px;line-height:1.2;padding:8px 10px;font-size:12px;border-radius:16px;text-align:center;min-width:0}
+  .glg-jump a span{white-space:normal}
+  .glg-jump .soon{grid-column:1/-1;justify-self:center}
+  .glg-jump .cd{display:block;font-size:10.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
   .glg-jump .cd.live{color:var(--g)}
   .glg-jump .soon{opacity:.55;align-self:center}
   .glg-jump .soon:hover{transform:none;border-color:var(--line2);color:var(--ink)}
@@ -514,7 +516,7 @@
       <a href="mother-lode.html"><span>⛏️ Mother Lode</span><small class="cd" data-launch="2026-12-21T01:00:00Z">Sun Dec 20 · 8pm ET</small></a>
       <a href="green-life.html"><span>🌿 GREEN LIFE 420 Edition</span><small class="cd" data-launch="2026-12-22T01:00:00Z">Mon Dec 21 · 8pm ET</small></a>
       <a href="dino-island.html"><span>🦖 Dino Island</span><small class="cd" data-launch="2026-12-23T01:00:00Z">Tue Dec 22 · 8pm ET</small></a>
-      <button class="soon" type="button" data-soon="Free Lounge Fun" data-desc="A casual, no-buy-in hangout of mini-games. Free Lounge Fun is on the GLG roadmap — check back soon.">🛋️ Free Lounge Fun</button>
+      <button class="soon" type="button" data-soon="GLG Lounge" data-desc="A casual, no-buy-in hangout of mini-games. The GLG Lounge is on the GLG roadmap — check back soon.">🛋️ GLG Lounge</button>
     </nav>
     <!-- $GREEN TOKENOMICS — locked 2026-08-25. Every figure here matches
          GLG-PLATFORM.md, which is the single source of truth. If they ever
@@ -624,7 +626,7 @@
         <h3>DINO ISLAND</h3>
         <p>Collect 27 dino species and 6 Mythicals, hatch eggs, build your island and battle in 3D.</p>
       </a>
-      <button class="glg-tile locked" type="button" data-soon="Free Lounge Fun" data-desc="A casual, no-buy-in hangout of mini-games. Free Lounge Fun is on the GLG roadmap — check back soon.">
+      <button class="glg-tile locked" type="button" data-soon="GLG Lounge" data-desc="A casual, no-buy-in hangout of mini-games. The GLG Lounge is on the GLG roadmap — check back soon.">
         <span class="pill soon">Coming Soon</span>
         <span class="art-emoji">🛋️</span>
         <h3>FREE LOUNGE FUN</h3>
